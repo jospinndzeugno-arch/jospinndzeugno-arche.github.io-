@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap"><title>Professeur J2 · Quiz des monnaies du monde</title>
+<style>
+:root{--bg:#f6f4ee;--fg:#1b1b1f;--cd:#fff;--ac:#1f6feb;--mu:#6b6b76;--ok:#1a7f37;--bd:#d8d6cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ececf1;--cd:#22242b;--ac:#6ea8ff;--mu:#9a9aa6;--ok:#4ac26b;--bd:#383a44}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ececf1;--cd:#22242b;--ac:#6ea8ff;--mu:#9a9aa6;--ok:#4ac26b;--bd:#383a44}
+html,body{margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:880px;margin:0 auto;padding:14px}h1{font-size:1.5rem;margin:.2em 0 .6em}h2{font-size:1.05rem;margin:.2em 0 .6em}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.pl{display:flex;gap:6px;align-items:center}.fl{font-size:1.8rem}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;min-width:0}
+input[type=number]{width:70px}.pl input{flex:1}.pl select{width:42px;padding:6px 0}
+button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:600}button.s{background:var(--bg);color:var(--fg);border:1px solid var(--bd)}
+button:disabled{cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mu)}
+.big{font-size:min(38vw,230px);line-height:1.1;text-align:center;margin:6px 0}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width 1s linear}
+.tm{text-align:center;font-weight:700;font-size:1.3rem;margin:4px 0 10px}
+.it{background:var(--cd);color:var(--fg);border:1px solid var(--bd);text-align:left;padding:10px}.it small{display:block;color:var(--mu);font-weight:400}.it b{font-size:1.1rem}.it.m{border-color:var(--ac);border-width:2px}
+.it:disabled{background:var(--bg);border-color:var(--ok)}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:14px 0;text-align:center}
+.pod div{flex:1;max-width:180px;background:var(--cd);border:1px solid var(--bd);border-radius:12px 12px 0 0;padding:8px 4px}
+textarea{width:100%;min-height:300px;font:12px/1.4 monospace;box-sizing:border-box}
+body,button,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,"Noto Color Emoji"}.big{font-family:"Noto Color Emoji",system-ui,sans-serif}
+.brand{text-align:center;padding:18px 10px 16px;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#2563eb 55%,#06b6d4);color:#fff;box-shadow:0 8px 26px #7c3aed55;margin-bottom:12px;position:relative;overflow:hidden}.brand:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff4,transparent);transform:skewX(-20deg);animation:sh 4s infinite}@keyframes sh{to{left:130%}}.brand .live{display:inline-block;background:#ef4444;padding:2px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:8px;animation:pl 1.4s infinite}@keyframes pl{50%{opacity:.5}}.brand .pj{font-size:clamp(32px,10vw,60px);font-weight:900;letter-spacing:.05em;line-height:1;text-shadow:0 3px 0 #0005,0 0 20px #fff5}.brand .pj b{color:#facc15}.brand .sub{margin-top:10px;font-size:clamp(13px,3.8vw,19px);font-weight:700;letter-spacing:.14em;text-transform:uppercase}.brand .tag{margin-top:4px;font-size:13px;opacity:.9}.brand2{text-align:center;font-weight:900;letter-spacing:.1em;color:#fff;background:linear-gradient(90deg,#7c3aed,#2563eb,#06b6d4);border-radius:12px;padding:6px;margin-bottom:8px;font-size:15px}.brand2 b{color:#facc15}
+.brand{background:linear-gradient(120deg,#ff2d75,#7c3aed,#2563eb,#06b6d4,#7c3aed);background-size:300% 300%;animation:bg 8s ease infinite;border:3px solid #ffd60a;box-shadow:0 0 0 3px #7c3aed55,0 10px 34px #7c3aed88;padding:22px 10px 18px}
+@keyframes bg{50%{background-position:100% 50%}}
+.brand .pj{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:clamp(36px,12vw,72px);letter-spacing:.04em;color:#fff;text-shadow:0 4px 0 #3b0a8f,0 8px 0 #1e0a5c,0 0 28px #fff8;-webkit-text-stroke:1px #3b0a8f}
+.brand .pj b{color:#ffd60a;font-weight:400;text-shadow:0 4px 0 #b45309,0 8px 0 #7c2d12,0 0 24px #ffd60a}
+.brand .rib{display:inline-block;margin-top:14px;padding:6px 16px;background:#ffd60a;color:#3b0a8f;font:700 clamp(12px,3.6vw,18px) system-ui,sans-serif;letter-spacing:.1em;border-radius:6px;transform:rotate(-1.5deg);box-shadow:0 4px 0 #b45309}
+.brand .tag{margin-top:10px;font-weight:700;font-size:clamp(13px,3.8vw,17px)}
+.brand .orb{position:absolute;font-size:clamp(22px,6vw,34px);opacity:.85;animation:fl 3.5s ease-in-out infinite}
+.o1{left:4%;top:18%}.o2{right:5%;top:14%;animation-delay:.8s}.o3{left:9%;bottom:12%;animation-delay:1.6s}.o4{right:10%;bottom:10%;animation-delay:2.4s}
+@keyframes fl{50%{transform:translateY(-9px) rotate(10deg)}}
+.brand .live,.brand .pj,.brand .rib,.brand .tag{position:relative;z-index:1}
+.brand2{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:20px;letter-spacing:.06em;border:2px solid #ffd60a;background:linear-gradient(90deg,#ff2d75,#7c3aed,#06b6d4)}
+#lt{width:100%;border-collapse:collapse;font-size:.85rem}#lt td,#lt th{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}#lt th{position:sticky;top:0;background:var(--cd)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;max-height:68vh;overflow:auto}.lc{border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg);overflow-wrap:anywhere}.lf{font-size:3rem;line-height:1.1;text-align:center}.ln{font-weight:800;text-align:center;font-size:1.05rem;margin:2px 0 6px}.lm{background:#ffd60a;color:#3b0a8f;font-weight:800;text-align:center;border-radius:8px;padding:6px 8px;margin-bottom:6px;line-height:1.25}.lr{padding:3px 0;border-top:1px dashed var(--bd);font-size:.9rem}.lr small{display:block;color:var(--mu);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;max-height:68vh;overflow:auto}.lk{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;font-size:.9rem;line-height:1.5;word-break:break-word}.lf{font-size:2.6rem;line-height:1}.ln{display:flex;justify-content:space-between;align-items:center}.lv{font-size:.7rem;background:var(--ac);color:#fff;border-radius:10px;padding:1px 8px}.lm{margin:4px 0;padding:4px 8px;border-radius:8px;background:#ffd60a;color:#3b0a8f;font-weight:700}.lk small{color:var(--mu);margin-right:4px}
+.lm{font-size:1.05rem;font-weight:700;color:var(--ac);word-break:break-word}.lk small{display:block;color:var(--mu)}
+</style></head><body><main id="app"></main>
+<script>
+const DEF=`FR|France|E|Paris|Français|Président Emmanuel Macron|Euro|551695|1
+DE|Allemagne|E|Berlin|Allemands|Président Frank-Walter Steinmeier|Euro|357022|1
+IT|Italie|E|Rome|Italiens|Président Sergio Mattarella|Euro|301340|1
+ES|Espagne|E|Madrid|Espagnols|Roi Felipe VI|Euro|505990|1
+PT|Portugal|E|Lisbonne|Portugais|Président António José Seguro|Euro|92212|1
+GB|Royaume-Uni|E|Londres|Britanniques|Roi Charles III|Livre sterling|243610|1
+IE|Irlande|E|Dublin|Irlandais|Présidente Catherine Connolly|Euro|70273|2
+BE|Belgique|E|Bruxelles|Belges|Roi Philippe|Euro|30528|1
+NL|Pays-Bas|E|Amsterdam|Néerlandais|Roi Willem-Alexander|Euro|41543|2
+LU|Luxembourg|E|Luxembourg|Luxembourgeois|Grand-duc Guillaume V|Euro|2586|3
+CH|Suisse|E|Berne|Suisses|Conseil fédéral (président Guy Parmelin)|Franc suisse|41285|1
+AT|Autriche|E|Vienne|Autrichiens|Président Alexander Van der Bellen|Euro|83879|2
+DK|Danemark|E|Copenhague|Danois|Roi Frederik X|Couronne danoise|42924|2
+SE|Suède|E|Stockholm|Suédois|Roi Carl XVI Gustaf|Couronne suédoise|450295|2
+NO|Norvège|E|Oslo|Norvégiens|Roi Haakon VIII|Couronne norvégienne|385207|2
+FI|Finlande|E|Helsinki|Finlandais|Président Alexander Stubb|Euro|338424|2
+IS|Islande|E|Reykjavik|Islandais|Présidente Halla Tómasdóttir|Couronne islandaise|103000|3
+PL|Pologne|E|Varsovie|Polonais|Président Karol Nawrocki|Zloty|312696|2
+CZ|Tchéquie|E|Prague|Tchèques|Président Petr Pavel|Couronne tchèque|78871|3
+HU|Hongrie|E|Budapest|Hongrois|Président András Baka|Forint|93030|3
+RO|Roumanie|E|Bucarest|Roumains|Président Nicușor Dan|Leu roumain|238397|3
+GR|Grèce|E|Athènes|Grecs|Président Konstantínos Tasoúlas|Euro|131957|2
+RS|Serbie|E|Belgrade|Serbes|Président Aleksandar Vučić|Dinar serbe|88361|3
+UA|Ukraine|E|Kiev|Ukrainiens|Président Volodymyr Zelensky|Hryvnia|603550|2
+RU|Russie|E|Moscou|Russes|Président Vladimir Poutine|Rouble|17098246|1
+MC|Monaco|E|Monaco|Monégasques|Prince souverain Albert II|Euro|2|4
+LI|Liechtenstein|E|Vaduz|Liechtensteinois|Prince Hans-Adam II (régent Alois)|Franc suisse|160|4
+SM|Saint-Marin|E|Saint-Marin|Saint-Marinais|Capitaines-régents Alice Mina et Vladimiro Selva|Euro|61|4
+VA|Vatican|E|Vatican|Vaticanais|Pape Léon XIV|Euro|0.44|4
+AD|Andorre|E|Andorre-la-Vieille|Andorrans|Coprinces Josep-Lluís Serrano Pentinat et Emmanuel Macron|Euro|468|4
+MT|Malte|E|La Valette|Maltais|Présidente Myriam Spiteri Debono|Euro|316|4
+MD|Moldavie|E|Chisinau|Moldaves|Présidente Maia Sandu|Leu moldave|33846|4
+JP|Japon|A|Tokyo|Japonais|Empereur Naruhito|Yen|377975|1
+CN|Chine|A|Pékin|Chinois|Président Xi Jinping|Yuan renminbi|9596961|1
+IN|Inde|A|New Delhi|Indiens|Présidente Droupadi Murmu|Roupie indienne|3287263|1
+KR|Corée du Sud|A|Séoul|Sud-Coréens|Président Lee Jae-myung|Won|100210|2
+KP|Corée du Nord|A|Pyongyang|Nord-Coréens|Kim Jong-un (président de la Commission des affaires d’État)|Won nord-coréen|120538|3
+TH|Thaïlande|A|Bangkok|Thaïlandais|Roi Vajiralongkorn|Baht|513120|2
+VN|Vietnam|A|Hanoï|Vietnamiens|Président Tô Lâm|Dông|331212|2
+ID|Indonésie|A|Jakarta|Indonésiens|Président Prabowo Subianto|Roupie indonésienne|1904569|2
+PH|Philippines|A|Manille|Philippins|Président Ferdinand Marcos Jr|Peso philippin|300000|2
+MY|Malaisie|A|Kuala Lumpur|Malaisiens|Roi Ibrahim Iskandar|Ringgit|330803|3
+SG|Singapour|A|Singapour|Singapouriens|Président Tharman Shanmugaratnam|Dollar de Singapour|728|3
+TR|Turquie|A|Ankara|Turcs|Président Recep Tayyip Erdoğan|Livre turque|783562|1
+SA|Arabie saoudite|A|Riyad|Saoudiens|Roi Salmane (prince héritier Mohammed ben Salmane)|Riyal saoudien|2149690|2
+AE|Émirats arabes unis|A|Abou Dabi|Émiriens|Président Mohammed ben Zayed|Dirham des EAU|83600|2
+IL|Israël|A|Jérusalem|Israéliens|Président Isaac Herzog|Shekel|22072|2
+IR|Iran|A|Téhéran|Iraniens|Guide suprême Mojtaba Khamenei (président Masoud Pezeshkian)|Rial iranien|1648195|2
+PK|Pakistan|A|Islamabad|Pakistanais|Président Asif Ali Zardari|Roupie pakistanaise|881913|2
+BD|Bangladesh|A|Dacca|Bangladais|Président Mirza Fakhrul Islam Alamgir|Taka|147570|3
+NP|Népal|A|Katmandou|Népalais|Président Ram Chandra Paudel|Roupie népalaise|147181|3
+BT|Bhoutan|A|Thimphou|Bhoutanais|Roi Jigme Khesar Namgyel Wangchuck|Ngultrum|38394|4
+MV|Maldives|A|Malé|Maldiviens|Président Mohamed Muizzu|Rufiyaa|298|4
+QA|Qatar|A|Doha|Qatariens|Émir Tamim ben Hamad Al Thani|Riyal qatarien|11586|3
+KZ|Kazakhstan|A|Astana|Kazakhs|Président Kassym-Jomart Tokaïev|Tenge|2724900|3
+JO|Jordanie|A|Amman|Jordaniens|Roi Abdallah II|Dinar jordanien|89342|3
+LB|Liban|A|Beyrouth|Libanais|Président Joseph Aoun|Livre libanaise|10452|3
+BN|Brunei|A|Bandar Seri Begawan|Brunéiens|Sultan Hassanal Bolkiah|Dollar de Brunei|5765|4
+EG|Égypte|F|Le Caire|Égyptiens|Président Abdel Fattah al-Sissi|Livre égyptienne|1002450|1
+MA|Maroc|F|Rabat|Marocains|Roi Mohammed VI|Dirham marocain|446550|1
+DZ|Algérie|F|Alger|Algériens|Président Abdelmadjid Tebboune|Dinar algérien|2381741|1
+TN|Tunisie|F|Tunis|Tunisiens|Président Kaïs Saïed|Dinar tunisien|163610|1
+SN|Sénégal|F|Dakar|Sénégalais|Président Bassirou Diomaye Faye|Franc CFA (XOF)|196722|1
+CI|Côte d’Ivoire|F|Yamoussoukro|Ivoiriens|Président Alassane Ouattara|Franc CFA (XOF)|322463|2
+NG|Nigeria|F|Abuja|Nigérians|Président Bola Tinubu|Naira|923768|2
+GH|Ghana|F|Accra|Ghanéens|Président John Mahama|Cedi|238533|3
+ZA|Afrique du Sud|F|Pretoria|Sud-Africains|Président Cyril Ramaphosa|Rand|1221037|1
+KE|Kenya|F|Nairobi|Kényans|Président William Ruto|Shilling kényan|580367|2
+ET|Éthiopie|F|Addis-Abeba|Éthiopiens|Président Taye Atske Selassie|Birr|1104300|2
+CM|Cameroun|F|Yaoundé|Camerounais|Président Paul Biya|Franc CFA (XAF)|475442|2
+CD|RD Congo|F|Kinshasa|Congolais|Président Félix Tshisekedi|Franc congolais|2344858|2
+MG|Madagascar|F|Antananarivo|Malgaches|Président Michael Randrianirina|Ariary|587041|2
+TZ|Tanzanie|F|Dodoma|Tanzaniens|Présidente Samia Suluhu Hassan|Shilling tanzanien|945087|3
+AO|Angola|F|Luanda|Angolais|Président João Lourenço|Kwanza|1246700|3
+LY|Libye|F|Tripoli|Libyens|Mohamed al-Menfi (Conseil présidentiel)|Dinar libyen|1759540|3
+MU|Maurice|F|Port-Louis|Mauriciens|Président Dharam Gokhool|Roupie mauricienne|2040|3
+SC|Seychelles|F|Victoria|Seychellois|Président Patrick Herminie|Roupie seychelloise|457|4
+CV|Cap-Vert|F|Praia|Cap-Verdiens|Président José Maria Neves|Escudo cap-verdien|4033|4
+KM|Comores|F|Moroni|Comoriens|Président Azali Assoumani|Franc comorien|1861|4
+ST|Sao Tomé-et-Principe|F|São Tomé|Santoméens|Président Carlos Vila Nova|Dobra|964|4
+DJ|Djibouti|F|Djibouti|Djiboutiens|Président Ismaïl Omar Guelleh|Franc djiboutien|23200|4
+SZ|Eswatini|F|Mbabane|Swazis|Roi Mswati III|Lilangeni|17364|4
+LS|Lesotho|F|Maseru|Lesothans|Roi Letsie III|Loti|30355|4
+US|États-Unis|N|Washington|Américains|Président Donald Trump|Dollar américain|9833517|1
+CA|Canada|N|Ottawa|Canadiens|Roi Charles III (gouverneure générale Louise Arbour)|Dollar canadien|9984670|1
+MX|Mexique|N|Mexico|Mexicains|Présidente Claudia Sheinbaum|Peso mexicain|1964375|1
+CU|Cuba|N|La Havane|Cubains|Président Miguel Díaz-Canel|Peso cubain|109884|2
+JM|Jamaïque|N|Kingston|Jamaïcains|Roi Charles III (gouverneur général Patrick Allen)|Dollar jamaïcain|10991|3
+HT|Haïti|N|Port-au-Prince|Haïtiens|Poste de président vacant (Premier ministre par intérim Alix Didier Fils-Aimé)|Gourde|27750|3
+DO|République dominicaine|N|Saint-Domingue|Dominicains|Président Luis Abinader|Peso dominicain|48671|3
+CR|Costa Rica|N|San José|Costaricains|Présidente Laura Fernández|Colón|51100|3
+PA|Panama|N|Panama|Panaméens|Président José Raúl Mulino|Balboa|75320|3
+BS|Bahamas|N|Nassau|Bahamiens|Roi Charles III (gouverneure générale Cynthia Pratt)|Dollar bahaméen|13943|4
+BB|Barbade|N|Bridgetown|Barbadiens|Président Jeffrey Bostic|Dollar barbadien|430|4
+LC|Sainte-Lucie|N|Castries|Saint-Luciens|Roi Charles III (gouverneur général par intérim Felix Finisterre)|Dollar des Caraïbes orientales|616|4
+TT|Trinité-et-Tobago|N|Port-d’Espagne|Trinidadiens|Présidente Christine Kangaloo|Dollar de Trinité-et-Tobago|5130|4
+GL|Groenland (territoire)|N|Nuuk|Groenlandais|Roi Frederik X (Premier ministre Jens-Frederik Nielsen)|Couronne danoise|2166086|4
+PR|Porto Rico (territoire)|N|San Juan|Portoricains|Donald Trump (gouverneure Jenniffer González)|Dollar américain|9104|4
+BR|Brésil|S|Brasilia|Brésiliens|Président Luiz Inácio Lula da Silva|Real|8515767|1
+AR|Argentine|S|Buenos Aires|Argentins|Président Javier Milei|Peso argentin|2780400|1
+CL|Chili|S|Santiago|Chiliens|Président José Antonio Kast|Peso chilien|756102|2
+CO|Colombie|S|Bogota|Colombiens|Président Abelardo de la Espriella|Peso colombien|1141748|2
+PE|Pérou|S|Lima|Péruviens|Présidente Keiko Fujimori|Sol|1285216|2
+VE|Venezuela|S|Caracas|Vénézuéliens|Présidente par intérim Delcy Rodríguez|Bolivar|916445|3
+UY|Uruguay|S|Montevideo|Uruguayens|Président Yamandú Orsi|Peso uruguayen|176215|3
+EC|Équateur|S|Quito|Équatoriens|Président Daniel Noboa|Dollar américain|283561|3
+BO|Bolivie|S|Sucre|Boliviens|Président Rodrigo Paz|Boliviano|1098581|3
+PY|Paraguay|S|Asunción|Paraguayens|Président Santiago Peña|Guaraní|406752|3
+SR|Suriname|S|Paramaribo|Surinamiens|Présidente Jennifer Geerlings-Simons|Dollar surinamais|163820|4
+GY|Guyana|S|Georgetown|Guyaniens|Président Irfaan Ali|Dollar guyanien|214969|4
+AU|Australie|O|Canberra|Australiens|Roi Charles III (gouverneure générale Sam Mostyn)|Dollar australien|7692024|1
+NZ|Nouvelle-Zélande|O|Wellington|Néo-Zélandais|Roi Charles III (gouverneure générale Cindy Kiro)|Dollar néo-zélandais|268021|2
+FJ|Fidji|O|Suva|Fidjiens|Président Naiqama Lalabalavu|Dollar fidjien|18274|3
+PG|Papouasie-Nouvelle-Guinée|O|Port Moresby|Papouasiens|Roi Charles III (gouverneur général Bob Dadae)|Kina|462840|3
+WS|Samoa|O|Apia|Samoans|O le Ao o le Malo Tuimalealiʻifano Vaʻaletoʻa Sualauvi II|Tala|2842|4
+TO|Tonga|O|Nuku’alofa|Tongiens|Roi Tupou VI|Pa’anga|747|4
+VU|Vanuatu|O|Port-Vila|Vanuatais|Président Nikenike Vurobaravu|Vatu|12189|4
+NR|Nauru|O|Yaren|Nauruans|Président David Adeang|Dollar australien|21|4
+TV|Tuvalu|O|Funafuti|Tuvaluans|Roi Charles III (gouverneur général Tofiga Vaevalu Falani)|Dollar australien|26|4
+KI|Kiribati|O|Tarawa|Kiribatiens|Président Taneti Maamau|Dollar australien|811|4
+PW|Palaos|O|Ngerulmud|Palaosiens|Président Surangel Whipps Jr.|Dollar américain|459|4
+PF|Polynésie française (territoire)|O|Papeete|Polynésiens|Emmanuel Macron (haut-commissaire Alexandre Rochatte)|Franc CFP|4167|4
+NC|Nouvelle-Calédonie (territoire)|O|Nouméa|Calédoniens|Emmanuel Macron (haut-commissaire Jacques Billant)|Franc CFP|18575|4
+AL|Albanie|E|Tirana|Albanais|Président Bajram Begaj|Lek|28748|3
+BA|Bosnie-Herzégovine|E|Sarajevo|Bosniens|Présidence tripartite (Denis Bećirović, président)|Mark convertible|51209|3
+BG|Bulgarie|E|Sofia|Bulgares|Présidente Iliana Iotova|Euro|110994|3
+BY|Biélorussie|E|Minsk|Biélorusses|Président Alexandre Loukachenko|Rouble biélorusse|207600|3
+HR|Croatie|E|Zagreb|Croates|Président Zoran Milanović|Euro|56594|2
+EE|Estonie|E|Tallinn|Estoniens|Président Alar Karis|Euro|45228|3
+LV|Lettonie|E|Riga|Lettons|Président Edgars Rinkēvičs|Euro|64589|3
+LT|Lituanie|E|Vilnius|Lituaniens|Président Gitanas Nausėda|Euro|65300|3
+ME|Monténégro|E|Podgorica|Monténégrins|Président Jakov Milatović|Euro|13812|3
+MK|Macédoine du Nord|E|Skopje|Macédoniens|Présidente Gordana Siljanovska-Davkova|Denar|25713|3
+SI|Slovénie|E|Ljubljana|Slovènes|Présidente Nataša Pirc Musar|Euro|20273|3
+SK|Slovaquie|E|Bratislava|Slovaques|Président Peter Pellegrini|Euro|49035|3
+CY|Chypre|E|Nicosie|Chypriotes|Président Níkos Christodoulídis|Euro|9251|3
+XK|Kosovo|E|Pristina|Kosovars|Présidente par intérim Albulena Haxhiu|Euro|10887|4
+FO|Îles Féroé (territoire)|E|Tórshavn|Féroïens|Roi Frederik X (Premier ministre Aksel V. Johannesen)|Couronne féroïenne|1393|4
+GI|Gibraltar (territoire)|E|Gibraltar|Gibraltariens|Roi Charles III (gouverneur Sir Ben Bathurst)|Livre de Gibraltar|7|4
+JE|Jersey (dépendance)|E|Saint-Hélier|Jersiais|Roi Charles III (lieutenant-gouverneur Jerry Kyd)|Livre de Jersey|118|4
+GG|Guernesey (dépendance)|E|Saint-Pierre-Port|Guernesiais|Roi Charles III (représenté par un lieutenant-gouverneur)|Livre de Guernesey|78|4
+IM|Île de Man (dépendance)|E|Douglas|Manxois|Roi Charles III (lieutenant-gouverneur John Lorimer)|Livre de l’île de Man|572|4
+AX|Åland (territoire)|E|Mariehamn|Ålandais|Président finlandais Alexander Stubb (région autonome)|Euro|1580|4
+AF|Afghanistan|A|Kaboul|Afghans|Guide suprême Hibatullah Akhundzada|Afghani|652864|3
+AM|Arménie|A|Erevan|Arméniens|Président Vahagn Khachaturyan|Dram|29743|3
+AZ|Azerbaïdjan|A|Bakou|Azerbaïdjanais|Président Ilham Aliyev|Manat azerbaïdjanais|86600|3
+GE|Géorgie|A|Tbilissi|Géorgiens|Président Mikheil Kavelashvili|Lari|69700|3
+IQ|Irak|A|Bagdad|Irakiens|Président Nizar Amidi|Dinar irakien|438317|3
+SY|Syrie|A|Damas|Syriens|Président Ahmed al-Charaa|Livre syrienne|185180|3
+YE|Yémen|A|Sanaa|Yéménites|Rashad al-Alimi (Conseil présidentiel)|Rial yéménite|527968|3
+OM|Oman|A|Mascate|Omanais|Sultan Haitham ben Tariq|Rial omanais|309500|3
+KW|Koweït|A|Koweït|Koweïtiens|Émir Mishal al-Ahmad al-Jaber al-Sabah|Dinar koweïtien|17818|3
+BH|Bahreïn|A|Manama|Bahreïnis|Roi Hamad ben Issa Al Khalifa|Dinar bahreïni|765|3
+LK|Sri Lanka|A|Sri Jayawardenapura Kotte|Sri-Lankais|Président Anura Kumara Dissanayake|Roupie sri-lankaise|65610|3
+MM|Myanmar|A|Naypyidaw|Birmans|Président Min Aung Hlaing|Kyat|676578|3
+KH|Cambodge|A|Phnom Penh|Cambodgiens|Roi Norodom Sihamoni|Riel|181035|2
+LA|Laos|A|Vientiane|Laotiens|Président Thongloun Sisoulith|Kip|236800|3
+MN|Mongolie|A|Oulan-Bator|Mongols|Président Ukhnaagiin Khürelsükh|Tugrik|1564116|3
+TL|Timor oriental|A|Dili|Timorais|Président José Ramos-Horta|Dollar américain|14919|4
+UZ|Ouzbékistan|A|Tachkent|Ouzbeks|Président Shavkat Mirziyoyev|Sum|448978|3
+TM|Turkménistan|A|Achgabat|Turkmènes|Président Serdar Berdimouhamedov|Manat turkmène|488100|4
+TJ|Tadjikistan|A|Douchanbé|Tadjiks|Président Emomali Rahmon|Somoni|143100|4
+KG|Kirghizistan|A|Bichkek|Kirghizes|Président Sadyr Japarov|Som|199951|4
+TW|Taïwan|A|Taipei|Taïwanais|Président Lai Ching-te|Nouveau dollar taïwanais|36193|3
+PS|Palestine|A|Ramallah|Palestiniens|Président Mahmoud Abbas|Shekel|6020|3
+HK|Hong Kong (territoire)|A|Hong Kong|Hongkongais|Chef de l’exécutif John Lee Ka-chiu (Xi Jinping, chef de l’État)|Dollar de Hong Kong|1106|3
+MO|Macao (territoire)|A|Macao|Macanais|Chef de l’exécutif Sam Hou Fai (Xi Jinping, chef de l’État)|Pataca|33|4
+ML|Mali|F|Bamako|Maliens|Président Assimi Goïta|Franc CFA (XOF)|1240192|3
+BF|Burkina Faso|F|Ouagadougou|Burkinabés|Capitaine Ibrahim Traoré|Franc CFA (XOF)|272967|3
+NE|Niger|F|Niamey|Nigériens|Général Abdourahamane Tiani|Franc CFA (XOF)|1267000|3
+TD|Tchad|F|N’Djamena|Tchadiens|Président Mahamat Idriss Déby|Franc CFA (XAF)|1284000|3
+MR|Mauritanie|F|Nouakchott|Mauritaniens|Président Mohamed Ould Ghazouani|Ouguiya|1030700|3
+GN|Guinée|F|Conakry|Guinéens|Président Mamadi Doumbouya|Franc guinéen|245857|3
+GW|Guinée-Bissau|F|Bissau|Bissau-Guinéens|Président de transition Horta Inta-A|Franc CFA (XOF)|36125|4
+GM|Gambie|F|Banjul|Gambiens|Président Adama Barrow|Dalasi|10689|4
+SL|Sierra Leone|F|Freetown|Sierra-Léonais|Président Julius Maada Bio|Leone|71740|3
+LR|Libéria|F|Monrovia|Libériens|Président Joseph Boakai|Dollar libérien|111369|3
+TG|Togo|F|Lomé|Togolais|Président Jean-Lucien Savi de Tové|Franc CFA (XOF)|56785|3
+BJ|Bénin|F|Porto-Novo|Béninois|Président Romuald Wadagni|Franc CFA (XOF)|114763|3
+GQ|Guinée équatoriale|F|Malabo|Équato-Guinéens|Président Teodoro Obiang Nguema|Franc CFA (XAF)|28051|4
+GA|Gabon|F|Libreville|Gabonais|Président Brice Oligui Nguema|Franc CFA (XAF)|267668|3
+CG|Congo|F|Brazzaville|Congolais|Président Denis Sassou-Nguesso|Franc CFA (XAF)|342000|3
+CF|Centrafrique|F|Bangui|Centrafricains|Président Faustin-Archange Touadéra|Franc CFA (XAF)|622984|3
+SD|Soudan|F|Khartoum|Soudanais|Abdel Fattah al-Burhan (Conseil de souveraineté)|Livre soudanaise|1861484|3
+SS|Soudan du Sud|F|Djouba|Sud-Soudanais|Président Salva Kiir|Livre sud-soudanaise|644329|4
+ER|Érythrée|F|Asmara|Érythréens|Président Isaias Afwerki|Nakfa|117600|4
+SO|Somalie|F|Mogadiscio|Somaliens|Président Hassan Cheikh Mohamoud|Shilling somalien|637657|4
+UG|Ouganda|F|Kampala|Ougandais|Président Yoweri Museveni|Shilling ougandais|241038|3
+RW|Rwanda|F|Kigali|Rwandais|Président Paul Kagame|Franc rwandais|26338|3
+BI|Burundi|F|Gitega|Burundais|Président Évariste Ndayishimiye|Franc burundais|27834|3
+ZM|Zambie|F|Lusaka|Zambiens|Président Hakainde Hichilema|Kwacha zambien|752612|3
+ZW|Zimbabwe|F|Harare|Zimbabwéens|Président Emmerson Mnangagwa|Dollar zimbabwéen (ZiG)|390757|3
+MW|Malawi|F|Lilongwe|Malawites|Président Peter Mutharika|Kwacha malawien|118484|3
+MZ|Mozambique|F|Maputo|Mozambicains|Président Daniel Chapo|Metical|801590|3
+NA|Namibie|F|Windhoek|Namibiens|Présidente Netumbo Nandi-Ndaitwah|Dollar namibien|824292|3
+BW|Botswana|F|Gaborone|Botswanais|Président Duma Boko|Pula|581730|3
+RE|La Réunion (DROM)|F|Saint-Denis|Réunionnais|Emmanuel Macron (préfet Patrice Latron)|Euro|2512|3
+YT|Mayotte (DROM)|F|Mamoudzou|Mahorais|Emmanuel Macron (préfet Jean-François Colombet)|Euro|374|4
+EH|Sahara occidental (territoire)|F|Laâyoune|Sahraouis|Statut contesté : Brahim Ghali (RASD) / Mohammed VI (Maroc)|Dirham marocain|266000|4
+SH|Sainte-Hélène (territoire)|F|Jamestown|Saint-Héléniens|Roi Charles III (gouverneur Nigel Phillips)|Livre de Sainte-Hélène|394|4
+GT|Guatemala|N|Guatemala|Guatémaltèques|Président Bernardo Arévalo|Quetzal|108889|3
+BZ|Belize|N|Belmopan|Béliziens|Roi Charles III (gouverneure générale Froyla Tzalam)|Dollar bélizien|22966|4
+HN|Honduras|N|Tegucigalpa|Honduriens|Président Nasry Asfura|Lempira|112492|3
+SV|Salvador|N|San Salvador|Salvadoriens|Président Nayib Bukele|Dollar américain|21041|3
+NI|Nicaragua|N|Managua|Nicaraguayens|Coprésidents Daniel Ortega et Rosario Murillo|Córdoba|130373|3
+AG|Antigua-et-Barbuda|N|Saint John’s|Antiguais|Roi Charles III (gouverneur général Rodney Williams)|Dollar des Caraïbes orientales|442|4
+DM|Dominique|N|Roseau|Dominiquais|Présidente Sylvanie Burton|Dollar des Caraïbes orientales|751|4
+GD|Grenade|N|Saint-Georges|Grenadiens|Roi Charles III (gouverneure générale Cécile La Grenade)|Dollar des Caraïbes orientales|344|4
+KN|Saint-Christophe-et-Niévès|N|Basseterre|Kittitiens|Roi Charles III (gouverneure générale Marcella Liburd)|Dollar des Caraïbes orientales|261|4
+VC|Saint-Vincent-et-les-Grenadines|N|Kingstown|Vincentais|Roi Charles III (gouverneur général Stanley John)|Dollar des Caraïbes orientales|389|4
+GP|Guadeloupe (DROM)|N|Basse-Terre|Guadeloupéens|Emmanuel Macron (préfet Thierry Devimeux)|Euro|1628|3
+MQ|Martinique (DROM)|N|Fort-de-France|Martiniquais|Emmanuel Macron (préfet Étienne Desplanques)|Euro|1128|3
+KY|Îles Caïmans (territoire)|N|George Town|Caïmanais|Roi Charles III (gouverneure Jane Owen)|Dollar des îles Caïmans|264|4
+BM|Bermudes (territoire)|N|Hamilton|Bermudiens|Roi Charles III (gouverneur Andrew Murdoch)|Dollar bermudien|54|4
+VG|Îles Vierges britanniques|N|Road Town|Vierge-Britanniques|Roi Charles III (gouverneur Daniel Pruce)|Dollar américain|151|4
+VI|Îles Vierges américaines|N|Charlotte Amalie|Vierge-Américains|Donald Trump (gouverneur Albert Bryan Jr.)|Dollar américain|347|4
+AW|Aruba (pays constitutif)|N|Oranjestad|Arubais|Roi Willem-Alexander (gouverneur Alfonso Boekhoudt)|Florin arubais|180|4
+CW|Curaçao (pays constitutif)|N|Willemstad|Curaçaoans|Roi Willem-Alexander (gouverneure Lucille George-Wout)|Florin des Antilles néerlandaises|444|4
+SX|Saint-Martin (partie néerlandaise)|N|Philipsburg|Sint-Maartenois|Roi Willem-Alexander (gouverneur Ajamu Baly)|Florin des Antilles néerlandaises|34|4
+TC|Îles Turques-et-Caïques|N|Cockburn Town|Turcos-Caïquois|Roi Charles III (gouverneure Dileeni Daniel-Selvaratnam)|Dollar américain|948|4
+AI|Anguilla (territoire)|N|The Valley|Anguillais|Roi Charles III (gouverneure Julia Crouch)|Dollar des Caraïbes orientales|91|4
+MS|Montserrat (territoire)|N|Plymouth|Montserratiens|Roi Charles III (gouverneure Harriet Cross)|Dollar des Caraïbes orientales|102|4
+BL|Saint-Barthélemy (COM)|N|Gustavia|Saint-Barthélemois|Emmanuel Macron (représenté par un préfet)|Euro|21|4
+MF|Saint-Martin (COM)|N|Marigot|Saint-Martinois|Emmanuel Macron (représenté par un préfet)|Euro|53|4
+PM|Saint-Pierre-et-Miquelon (COM)|N|Saint-Pierre|Saint-Pierrais|Emmanuel Macron (représenté par un préfet)|Euro|242|4
+GF|Guyane (DROM)|S|Cayenne|Guyanais|Emmanuel Macron (préfet Antoine Poussier)|Euro|83534|3
+FK|Îles Malouines (territoire)|S|Stanley|Falklandais|Roi Charles III (gouverneur Colin Martin-Reynolds)|Livre des Malouines|12173|4
+MH|Îles Marshall|O|Majuro|Marshallais|Présidente Hilda Heine|Dollar américain|181|4
+FM|Micronésie|O|Palikir|Micronésiens|Président Wesley Simina|Dollar américain|702|4
+SB|Îles Salomon|O|Honiara|Salomonais|Roi Charles III (gouverneur général David Tiva Kapu)|Dollar des îles Salomon|28896|4
+WF|Wallis-et-Futuna (COM)|O|Mata-Utu|Wallisiens|Emmanuel Macron (représenté par un administrateur supérieur)|Franc CFP|142|4
+GU|Guam (territoire)|O|Hagåtña|Guamiens|Donald Trump (gouverneure Lou Leon Guerrero)|Dollar américain|544|4
+AS|Samoa américaines|O|Pago Pago|Samoans américains|Donald Trump (gouverneur Pula Nikolao Pula)|Dollar américain|199|4
+CK|Îles Cook|O|Avarua|Cookiens|Roi Charles III (représentant Tom Marsters)|Dollar néo-zélandais|236|4
+NU|Niue|O|Alofi|Niuéens|Roi Charles III (gouverneure générale Cindy Kiro)|Dollar néo-zélandais|260|4
+MP|Mariannes du Nord|O|Saipan|Mariannais|Donald Trump (gouverneur Arnold Palacios)|Dollar américain|464|4
+PN|Îles Pitcairn (territoire)|O|Adamstown|Pitcairnais|Roi Charles III (gouverneure Iona Thomas)|Dollar néo-zélandais|47|4
+TK|Tokelau (territoire)|O|Atafu|Tokélaouans|Roi Charles III (administrateur néo-zélandais)|Dollar néo-zélandais|12|4
+NF|Île Norfolk (territoire)|O|Kingston|Norfolkais|Roi Charles III (administrateur australien)|Dollar australien|36|4`;
+const $=s=>document.querySelector(s),app=$('#app');
+const CN={E:'Europe',A:'Asie',F:'Afrique',N:'Amérique du Nord',S:'Amérique du Sud',O:'Océanie'},LV=['','Facile','Moyen','Difficile','Expert'],B=[1,1,1,1,1,3];
+const ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const parse=t=>t.trim().split('\n').map(l=>l.split('|')).filter(a=>a.length>=9).map(a=>({i:a[0].trim().toUpperCase(),n:a[1].trim(),c:a[2].trim(),cap:a[3].trim(),h:a[4].trim(),t:a[5].trim(),m:a[6].trim(),k:+a[7],l:Math.min(4,Math.max(1,+a[8]||1))}));
+const SP={FR:"V:00a,fff,e22",DE:"H:000,d00,fc0",IT:"V:093,fff,d22",ES:"H:c22,fc0,fc0,c22",PT:"V:060,060,d22,d22,d22/D:fc0:3:12:10",GB:"H:125/X:fff:3/X:c22:1/N:fff:6:15/N:c22:3:15",IE:"V:093,fff,f80",BE:"V:000,fd0,d22",NL:"H:a22,fff,24a",LU:"H:e22,fff,4ae",CH:"H:d22/R:fff:13:4:4:12/R:fff:9:8:12:4",AT:"H:d22,fff,d22",DK:"H:c22/N:fff:4:11",SE:"H:06a/N:fc0:4:11",NO:"H:d22/N:fff:6:11/N:124:3:11",FI:"H:fff/N:036:4:11",IS:"H:036/N:fff:5:11/N:d22:3:11",PL:"H:fff,d22",CZ:"H:fff,d22/T:14a:15",HU:"H:c43,fff,484",RO:"V:24a,fd0,d22",GR:"H:25a,fff,25a,fff,25a,fff,25a,fff,25a/R:25a:0:0:11:11/R:fff:4:0:3:11/R:fff:0:4:11:3",RS:"H:c22,24a,fff",UA:"H:25d,fd0",RU:"H:fff,24a,d22",MC:"H:d22,fff",LI:"H:24a,d22/S:fd0:5:7:5",SM:"H:fff,6bf",VA:"V:fd0,fff",AD:"V:24a,fd0,d22",MT:"V:fff,d22",MD:"V:24a,fd0,d22",JP:"H:fff/D:c02:5",CN:"H:d22/S:fd0:7:6:6",IN:"H:f93,fff,183/D:008:1.8",KR:"H:fff/D:c33:4/D:039:2:15:12",KP:"H:24a,fff,c22,c22,c22,fff,24a/D:fff:3:8:10/S:c22:5:8:10",TH:"H:a22,fff,24a,24a,fff,a22",VN:"H:d22/S:fd0:10",ID:"H:e22,fff",PH:"H:24a,d22/T:fff:12/D:fd0:2:4:10",MY:"H:c22,fff,c22,fff,c22,fff,c22,fff,c22,fff,c22,fff,c22,fff/R:136:0:0:15:10",SG:"H:e22,fff/D:fff:3:6:5",TR:"H:e22/D:fff:5:11:10/D:e22:4:12.3:10/S:fff:5:17:10",SA:"H:063/R:fff:6:13:18:2",AE:"H:0a5,fff,000/R:d22:0:0:8:20",IL:"H:fff/R:24a:0:2:30:3/R:24a:0:15:30:3/S:24a:7",IR:"H:293,fff,d22",PK:"H:063/R:fff:0:0:7:20/D:fff:4:19:10",BD:"H:063/D:d22:6:13:10",MV:"H:d22/R:063:5:4:20:12/D:fff:3.5",QA:"H:824/R:fff:0:0:8:20",KZ:"H:09b/D:fc0:4",JO:"H:000,fff,063/T:d22:15",LB:"H:d22,fff,fff,d22/S:063:6",EG:"H:d22,fff,000/D:fc0:1.5",MA:"H:c22/S:063:8",DZ:"V:063,fff/D:d22:4",TN:"H:e22/D:fff:5/D:e22:3",SN:"V:093,fd0,d22/S:093:6",CI:"V:f80,fff,093",NG:"V:093,fff,093",GH:"H:d22,fd0,063/S:000:6",ZA:"H:d22,fff,24a/T:063:10/T:000:5",KE:"H:000,d22,063",ET:"H:093,fd0,d22/D:24a:5",CM:"V:063,d22,fd0/S:fd0:6",CD:"H:3af/S:fd0:5:5:5",MG:"H:d22,063/R:fff:0:0:10:20",AO:"H:d22,000/D:fd0:3",LY:"H:d22,000,063",MU:"H:d22,24a,fd0,093",ST:"H:093,fd0,093/T:d22:10",DJ:"H:6ad,093/T:fff:14/S:d22:5:5:10",US:"H:b22,fff,b22,fff,b22,fff,b22,fff,b22,fff,b22,fff,b22/R:339:0:0:12:10.8",CA:"V:d22,fff,fff,d22/S:d22:11",MX:"V:063,fff,d22/D:a70:2",CU:"H:24a,fff,24a,fff,24a/T:d22:13/S:fff:6:4:10",JM:"H:093/X:fd0:3",HT:"H:00a,d22",DO:"H:fff/R:24a:0:0:13:8/R:d22:17:0:13:8/R:d22:0:12:13:8/R:24a:17:12:13:8",CR:"H:24a,fff,d22,d22,fff,24a",PA:"H:fff/R:d22:15:0:15:10/R:24a:0:10:15:10/S:24a:5:7.5:5/S:d22:5:22.5:15",BS:"H:3cd,fd0,3cd/T:000:12",BB:"V:025,fd0,025",GL:"H:fff,d22/D:d22:5:11:10",PR:"H:d22,fff,d22,fff,d22/T:24a:13/S:fff:7:3.5:10",BR:"H:093/L:fd0:15,2 27,10 15,18 3,10/D:24a:4",AR:"H:7bd,fff,7bd/D:fc0:2",CL:"H:fff,d22/R:24a:0:0:10:10/S:fff:6:5:5",CO:"H:fd0,fd0,24a,d22",PE:"V:d22,fff,d22",VE:"H:fd0,24a,d22",UY:"H:fff,24a,fff,24a,fff,24a,fff,24a,fff/R:fff:0:0:11:11/S:fd0:6:5:5",EC:"H:fd0,fd0,24a,d22",BO:"H:d22,fd0,063",PY:"H:d22,fff,24a",SR:"H:063,fff,b22,b22,fff,063/S:fd0:8",AU:"H:125/S:fff:9:8:14/S:fff:3:22:6",NZ:"H:125/S:d22:4:22:5/S:d22:4:25:11",WS:"H:d22/R:24a:0:0:15:11/S:fff:5:7:5",TO:"H:d22/R:fff:0:0:12:10/R:d22:5:1:2:8/R:d22:3:4:6:2",PW:"H:6af/D:fe0:6:13:10",PF:"H:d22,fff,fff,d22/D:fd0:3.5"};
+const fe=i=>String.fromCodePoint(...[...i].map(c=>127397+c.charCodeAt()));
+let EM=(()=>{try{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.font='32px sans-serif';x.textBaseline='top';x.fillText('🇫🇷',0,0);const d=x.getImageData(0,0,48,48).data;for(let i=0;i<d.length;i+=4)if(d[i+3]>100&&Math.abs(d[i]-d[i+2])>60)return 1}catch(e){}return 0})();
+function svg(s){let o='';for(const l of s.split('/')){const[t,a,b,c,d,e]=l.split(':');
+if(t=='H'||t=='V'){const k=a.split(',');o+=k.map((x,j)=>t=='H'?`<rect y="${20/k.length*j}" width="30" height="${20/k.length+.1}" fill="#${x}"/>`:`<rect x="${30/k.length*j}" width="${30/k.length+.1}" height="20" fill="#${x}"/>`).join('')}
+else if(t=='N'){const x=+(c||11),w=+b;o+=`<rect x="${x-w/2}" width="${w}" height="20" fill="#${a}"/><rect y="${10-w/2}" width="30" height="${w}" fill="#${a}"/>`}
+else if(t=='D')o+=`<circle cx="${c||15}" cy="${d||10}" r="${b}" fill="#${a}"/>`;
+else if(t=='T')o+=`<path d="M0 0L${b} 10L0 20z" fill="#${a}"/>`;
+else if(t=='S')o+=`<text x="${c||15}" y="${+(d||10)+ +b*.36}" font-size="${b}" fill="#${a}" text-anchor="middle">★</text>`;
+else if(t=='X')o+=`<path d="M0 0L30 20M30 0L0 20" stroke="#${a}" stroke-width="${b}"/>`;
+else if(t=='R')o+=`<rect x="${b}" y="${c}" width="${d}" height="${e}" fill="#${a}"/>`;
+else if(t=='L')o+=`<polygon points="${b}" fill="#${a}"/>`}
+return `<svg viewBox="0 0 30 20" style="height:.72em;width:1.08em;vertical-align:-.08em;border-radius:3px;box-shadow:0 0 0 1px #0004">${o}</svg>`}
+let cur=()=>{};try{document.fonts.load('32px "Noto Color Emoji"','\u{1F1EB}\u{1F1F7}').then(f=>{if(f.length){EM=1;cur()}})}catch(e){}
+const fl=i=>EM||!SP[i]?fe(i):svg(SP[i]);
+let LIB=parse(ld('lib')||DEF);if(!LIB.length)LIB=parse(DEF);
+if(ld('v')!='4'){const D2=parse(DEF),mp=new Map(D2.map(x=>[x.i,x]));LIB.forEach(x=>{const d=mp.get(x.i);if(d)x.t=d.t});const ex=new Set(LIB.map(x=>x.i));D2.forEach(x=>{if(!ex.has(x.i))LIB.push(x)});sv('v','4');sv('lib',LIB.map(x=>[x.i,x.n,x.c,x.cap,x.h,x.t,x.m,x.k,x.l].join('|')).join('\n'))}
+const nm=['Candidat 1','Candidat 2','Candidat 3','Candidat 4','Candidat 5','Candidat 6','Candidat 7','Candidat 8'],fi=['FR','CA','BE','CH','MA','SN','US','JP'];
+const A=()=>{const a=P.map((p,i)=>i).filter(i=>P[i].on!==false);return a.length?a:[0]};
+let P=nm.map((n,i)=>({n,i:fi[i],s:0,on:true})),C={c:'',l:0,n:10,t:{1:30,2:25,3:20,4:15},timer:true,mode:'ind'},G,LF={q:'',c:'',v:'p'};
+try{const z=JSON.parse(ld('cfg')||'{}');if(z.C)C=Object.assign(C,z.C);if(z.P)z.P.forEach((p,i)=>P[i]&&Object.assign(P[i],p))}catch(e){}
+let AX;const S=Object.assign({on:1,vol:.6,su:1},(()=>{try{return JSON.parse(ld('snd'))||{}}catch(e){return{}}})());
+const save=()=>{sv('cfg',JSON.stringify({C,P:P.map(({n,i,on})=>({n,i,on}))}));sv('snd',JSON.stringify(S))};
+function tone(f,d,t='sine',v=.3,w=0){if(!S.on)return;try{AX=AX||new(window.AudioContext||window.webkitAudioContext)();const o=AX.createOscillator(),g=AX.createGain(),s=AX.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v*S.vol,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AX.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+const snd={go:()=>[392,523,659,784].forEach((f,i)=>tone(f,.3,'triangle',.4,i*.12)),ok:()=>{tone(880,.2,'sine',.4);tone(1175,.4,'sine',.4,.12)},ko:()=>{tone(130,.6,'sawtooth',.35);tone(98,.8,'sawtooth',.35,.15)},tick:r=>{if(!S.su)return;const h=r<=5?.9:.6;tone(60,.2,'sine',h);tone(52,.2,'sine',h*.8,.18);if(r<=10)tone(900+(10-r)*70,.05,'square',.1,.02)},win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.35,'triangle',.4,i*.14))};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function home(){cur=home;clearInterval(G&&G.iv);const o=[...LIB].sort((a,b)=>a.n.localeCompare(b.n)).map(x=>`<option value="${x.i}">${fe(x.i)} ${x.n}</option>`).join('');
+app.innerHTML=`<div class="brand" onclick="snd.go()"><span class="orb o1">🪙</span><span class="orb o2">🌍</span><span class="orb o3">💶</span><span class="orb o4">💴</span><div class="live">● LIVE TIKTOK</div><div class="pj">🎓 PROFESSEUR <b>J2</b></div><div class="rib">🌍 LE GRAND QUIZ DES MONNAIES 💱</div><div class="tag">Devine le pays grâce au drapeau !</div></div>
+<div class="card"><h2>8 candidats (cochez ceux qui jouent · nom et pays modifiables)</h2><div class="g">${P.map((p,i)=>`<div class="pl"><input type="checkbox" style="width:auto;flex:none" ${p.on!==false?'checked':''} onchange="P[${i}].on=this.checked"><span class="fl">${fl(p.i)}</span><input value="${p.n}" oninput="P[${i}].n=this.value"><select onchange="P[${i}].i=this.value;home()"><option value="${p.i}">▾</option>${o}</select></div>`).join('')}</div></div>
+<div class="card"><h2>Paramètres</h2><div class="row"><select onchange="C.c=this.value"><option value="">Tous les continents</option>${Object.entries(CN).map(([k,v])=>`<option value="${k}" ${C.c==k?'selected':''}>${v}</option>`).join('')}</select>
+<select onchange="C.l=+this.value"><option value="0">Tous niveaux</option>${[1,2,3,4].map(l=>`<option value="${l}" ${C.l==l?'selected':''}>${LV[l]}</option>`).join('')}</select>
+<label>Questions <input type="number" min="1" value="${C.n}" onchange="C.n=+this.value"></label></div>
+<div class="row"><select onchange="C.mode=this.value"><option value="ind" ${C.mode=='ind'?'selected':''}>👤 Individuel (un candidat par question, à tour de rôle)</option><option value="col" ${C.mode=='col'?'selected':''}>👥 Collectif (je choisis qui a trouvé)</option></select>
+<label><input type="checkbox" style="width:auto" ${C.timer?'checked':''} onchange="C.timer=this.checked;home()"> ⏱ Gestion du temps</label></div>
+${C.timer?`<h2 style="margin-top:10px">Temps par question (secondes)</h2><div class="row">${[1,2,3,4].map(l=>`<label>${LV[l]} <input type="number" min="5" value="${C.t[l]}" onchange="C.t[${l}]=+this.value"></label>`).join('')}</div>`:'<p style="color:var(--mu)">Jeu sans limite de temps.</p>'}
+<h2 style="margin-top:10px">🔊 Sons et suspense</h2><div class="row"><label><input type="checkbox" style="width:auto" ${S.on?'checked':''} onchange="S.on=this.checked?1:0;save()"> Sons</label><label><input type="checkbox" style="width:auto" ${S.su?'checked':''} onchange="S.su=this.checked?1:0;save()"> Suspense</label><label>Volume <input type="range" min="0" max="1" step=".05" value="${S.vol}" oninput="S.vol=+this.value;save()"></label><button class="s" onclick="snd.go();setTimeout(()=>snd.tick(4),700)">🔊 Tester</button></div>
+<div class="row"><button onclick="start()">▶ Démarrer</button><button class="s" onclick="lib()">📚 Bibliothèque (${LIB.length} pays)</button></div></div>
+<p style="color:var(--mu);font-size:.85rem">Le drapeau apparaît seul. Quand le candidat trouve une réponse, touchez la case pour la dévoiler et lui donner les points (×niveau ; la monnaie vaut 3).</p>`}
+function start(){let p=LIB.filter(x=>(!C.c||x.c==C.c)&&(!C.l||x.l==C.l));if(!p.length)return alert('Aucun pays pour ce filtre.');P.forEach(x=>x.s=0);save();G={p:p.sort(()=>Math.random()-.5).slice(0,C.n),q:0,st:[],who:null};snd.go();go(0)}
+function go(n){clearInterval(G.iv);G.q=n;if(!G.st[n]){const q=G.p[n],a=A(),T=C.t[q.l];G.st[n]={r:[0,0,0,0,0,0],d:false,t:T,T,o:C.mode=='ind'?a[n%a.length]:null}}draw();run()}
+function run(){clearInterval(G.iv);const s=G.st[G.q];if(s.d)return;G.iv=setInterval(()=>{if(C.timer){s.t--;if(s.t<=0){snd.ko();return end()}}snd.tick(C.timer?s.t:99);tm()},1000)}
+function tm(){const t=$('#tm');if(!t)return;const s=G.st[G.q];t.textContent=s.t+' s';$('#bar').style.width=s.t/s.T*100+'%'}
+function end(){clearInterval(G.iv);const s=G.st[G.q];s.d=true;s.r=[1,1,1,1,1,1];draw()}
+function hit(j){const s=G.st[G.q],q=G.p[G.q];if(s.r[j])return;let o=s.o;if(o==null){o=G.who;if(o==null)return alert('Touchez d’abord le candidat qui a trouvé.')}s.r[j]=1;P[o].s+=B[j]*q.l;snd.ok();if(s.r.every(x=>x)){s.d=true;clearInterval(G.iv)}draw()}
+function nx(){const s=G.st[G.q];if(!s.d)return end();G.q+1>=G.p.length?res():go(G.q+1)}
+function pv(){if(G.q>0)go(G.q-1)}
+function adj(d){const s=G.st[G.q],o=s.o!=null?s.o:G.who;if(o==null)return alert('Choisissez un candidat.');P[o].s=Math.max(0,P[o].s+d);draw()}
+function draw(){cur=draw;const q=G.p[G.q],s=G.st[G.q],ow=s.o!=null?P[s.o]:null,V=[q.n,q.cap,q.h,q.t,q.k.toLocaleString('fr-FR')+' km²',q.m],L=['Pays','Capitale','Habitants','Dirigeant','Superficie','Monnaie'];
+app.innerHTML=`<div class="brand2">🎓 PROFESSEUR <b>J2</b> · 🌍 Quiz des monnaies</div><div class="top"><span>Question ${G.q+1}/${G.p.length} · ${LV[q.l]}</span><span>${ow?`${fl(ow.i)} <b>${ow.n}</b> · ${ow.s} pts`:'👥 Collectif'}</span></div>
+${C.mode=='col'?`<div class="row" style="flex-wrap:wrap">Qui a trouvé ? ${A().map(i=>`<button class="${G.who===i?'':'s'}" onclick="G.who=${i};draw()">${fl(P[i].i)} ${P[i].n} · ${P[i].s}</button>`).join('')}</div>`:''}
+<div class="big">${fl(q.i)}</div>${C.timer?`<div class="bar"><i id="bar"></i></div><div class="tm" id="tm"></div>`:''}
+<div class="g">${V.map((v,j)=>`<button class="it${j==5?' m':''}" onclick="hit(${j})" ${s.r[j]?'disabled':''}><small>${L[j]} · +${B[j]*q.l}</small><b>${s.r[j]?v:'???'}</b></button>`).join('')}</div>
+<div class="row" style="flex-wrap:wrap"><button class="s" onclick="pv()" ${G.q?'':'disabled'}>◀ Précédent</button><button onclick="nx()">${s.d?'Suivant ▶':'Révéler tout'}</button><button class="s" onclick="adj(-1)">−1 pt</button><button class="s" onclick="adj(1)">+1 pt</button><button class="s" onclick="res()">🏁 Résultats</button><button class="s" onclick="if(confirm('Quitter la partie ?'))home()">Quitter</button></div>`;tm()}
+function res(){cur=res;clearInterval(G&&G.iv);snd.win();const r=P.filter(p=>p.on!==false).sort((a,b)=>b.s-a.s),h=[70,100,50],m=['🥈','🥇','🥉'],o=[1,0,2];
+app.innerHTML=`<div class="brand2">🎓 PROFESSEUR <b>J2</b></div><h1>🏆 Podium</h1>${r.length>=3?`<div class="pod">${o.map(k=>`<div style="height:${h[o.indexOf(k)]+60}px"><div style="border:0;padding:0;max-width:none;background:none;font-size:2rem">${fl(r[k].i)}</div>${m[o.indexOf(k)]}<br><b>${r[k].n}</b><br>${r[k].s} pts</div>`).join('')}</div>`:''}
+<div class="card">${r.slice(r.length>=3?3:0).map((p,i)=>`<div class="pl" style="justify-content:space-between"><span>${i+(r.length>=3?4:1)}. ${fl(p.i)} ${p.n}</span><b>${p.s} pts</b></div>`).join('')}</div><div class="row" style="flex-wrap:wrap">${G&&G.st.length?`<button class="s" onclick="go(Math.min(G.q,G.p.length-1))">◀ Revenir aux questions</button>`:''}<button onclick="start()">Rejouer</button><button class="s" onclick="home()">Accueil</button></div>`}
+const fmtL=t=>{const m=String(t).match(/^(.*?)\s*\((.*)\)\s*$/);return m?`<b>${m[1]}</b><br><small>${m[2]}</small>`:`<b>${t}</b>`};
+function lt(){const q=norm(LF.q),r=[...LIB].filter(x=>(!LF.c||x.c==LF.c)&&(!q||norm([x.n,x.cap,x.h,x.t,x.m].join(' ')).includes(q))).sort((a,b)=>a.n.localeCompare(b.n));if(LF.v=='m'){const g={};r.forEach(x=>(g[x.m]=g[x.m]||[]).push(x));const e=Object.entries(g).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));$('#lc').textContent=e.length+' monnaies · '+r.length+' pays';$('#lt').innerHTML=e.map(([m,a])=>`<div class="lk"><div class="lm">💱 ${m}</div><div><small>${a.length} pays</small></div><div>${a.map(x=>`<span style="white-space:nowrap;margin-right:8px">${fl(x.i)} ${x.n}</span>`).join(' ')}</div></div>`).join('');return}
+$('#lc').textContent=r.length+' pays';
+$('#lt').innerHTML=r.map(x=>`<div class="lk"><div class="ln"><span class="lf">${fl(x.i)}</span><span class="lv">${LV[x.l]}</span></div><div><b>${x.n}</b></div><div class="lm">💱 ${x.m}</div><div>🏛 <small>Capitale</small>${x.cap}</div><div>👥 <small>Habitants</small>${x.h}</div><div>👑 <small>Dirigeant</small>${fmtL(x.t)}</div><div>📐 <small>Superficie</small>${x.k.toLocaleString('fr-FR')} km²</div></div>`).join('')}
+function lib(ed){cur=lib;clearInterval(G&&G.iv);app.innerHTML=`<div class="brand2">🎓 PROFESSEUR <b>J2</b> · 📚 Bibliothèque</div><h1>📚 Toutes les réponses (<span id="lc"></span>)</h1><div class="card"><div class="row"><input id="lq" placeholder="🔎 Pays, capitale, monnaie…" value="${LF.q}" oninput="LF.q=this.value;lt()"><select onchange="LF.c=this.value;lt()"><option value="">Tous les continents</option>${Object.entries(CN).map(([k,v])=>`<option value="${k}" ${LF.c==k?'selected':''}>${v}</option>`).join('')}</select></div><div class="row"><button class="${LF.v=='m'?'s':''}" onclick="LF.v='p';lib(${ed?1:0})">🌍 Par pays</button><button class="${LF.v=='m'?'':'s'}" onclick="LF.v='m';lib(${ed?1:0})">💱 Par monnaie</button></div><div id="lt" class="lg"></div></div>
+<div class="row"><button class="s" onclick="lib(${ed?0:1})">✏️ ${ed?'Masquer':'Modifier / ajouter'}</button><button class="s" onclick="G&&G.st&&G.st.length?draw():home()">◀ Retour</button></div>
+${ed?`<div class="card"><p>Une ligne par pays :<br><code>ISO|Nom|Continent(E,A,F,N,S,O)|Capitale|Habitants|Dirigeant|Monnaie|km²|Niveau(1-4)</code></p><textarea id="ta">${LIB.map(x=>[x.i,x.n,x.c,x.cap,x.h,x.t,x.m,x.k,x.l].join('|')).join('\n')}</textarea><div class="row"><button onclick="const l=parse($('#ta').value);if(l.length){LIB=l;sv('lib',$('#ta').value);lib(1)}else alert('Format invalide')">Enregistrer</button><button class="s" onclick="if(confirm('Réinitialiser ?')){LIB=parse(DEF);sv('lib',DEF);lib(1)}">Réinitialiser</button></div></div>`:''}`;lt()}
+home();
+</script><a href="../index.html#jeux" id="retour-site" style="position:fixed;left:12px;bottom:12px;z-index:99999;padding:8px 14px;border-radius:999px;background:rgba(15,15,26,.85);color:#ecd27a;border:1px solid #d4af37;font:600 13px/1 system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(4px)">← Retour au site</a>
+</body></html>
