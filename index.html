@@ -318,6 +318,13 @@
       .reveal { opacity: 1; transform: none; transition: none; }
       * { animation: none !important; }
     }
+  
+    /* ===== JEUX & QUIZ ===== */
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 40px; }
+    .app-card { display: flex; flex-direction: column; }
+    .app-card .icon { font-size: 2.6rem; }
+    .app-card p { flex: 1; margin: 8px 0 18px; }
+    .app-tag { display: inline-block; align-self: flex-start; font-size: .75rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--violet-light); margin-bottom: 10px; }
   </style>
 </head>
 
@@ -338,6 +345,7 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#univers">Affiches</a></li>
         <li><a href="#portfolio">Réalisations</a></li>
+        <li><a href="#jeux">Jeux</a></li>
         <li><a href="#evenements">Événements</a></li>
         <li><a href="#temoignages">Avis</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -615,6 +623,53 @@
               <h3>Atelier « Platon pour tous »</h3>
               <p>Une initiation ludique à la philosophie, sans jargon.</p>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         JEUX & QUIZ — ✏️ Copie un bloc <article> pour ajouter un jeu
+         ============================================================ -->
+    <section id="jeux">
+      <div class="container">
+        <h2 class="section-title reveal">Jeux &amp; Quiz</h2>
+        <p class="section-intro reveal">Les jeux que j’anime sur écran : lance-les directement depuis le site.</p>
+        <div class="apps-grid">
+          <article class="card app-card reveal">
+            <div class="icon" aria-hidden="true">🌍</div>
+            <span class="app-tag">Culture générale</span>
+            <h3>Quiz Live — Culture générale</h3>
+            <p>Le grand quiz sur écran : capitales, drapeaux et questions pour toute la famille.</p>
+            <a href="apps/quiz-live.html" class="btn btn-gold">Jouer</a>
+          </article>
+          <article class="card app-card reveal">
+            <div class="icon" aria-hidden="true">💻</div>
+            <span class="app-tag">Informatique</span>
+            <h3>Quiz Informatique</h3>
+            <p>Un quiz live sur le monde de l’informatique, du matériel aux réseaux.</p>
+            <a href="apps/quiz-informatique.html" class="btn btn-gold">Jouer</a>
+          </article>
+          <article class="card app-card reveal">
+            <div class="icon" aria-hidden="true">🔮</div>
+            <span class="app-tag">Jeu de mots</span>
+            <h3>Les Mots Mystères</h3>
+            <p>Devinez le mot caché ! Un jeu de lettres en direct, avec classement.</p>
+            <a href="apps/mots-mysteres.html" class="btn btn-gold">Jouer</a>
+          </article>
+          <article class="card app-card reveal">
+            <div class="icon" aria-hidden="true">🚗</div>
+            <span class="app-tag">Quiz</span>
+            <h3>Quiz des marques</h3>
+            <p>Voitures et vêtements : reconnaissez-vous toutes les marques ? Podium à la fin.</p>
+            <a href="apps/quiz-marques.html" class="btn btn-gold">Jouer</a>
+          </article>
+          <article class="card app-card reveal">
+            <div class="icon" aria-hidden="true">💱</div>
+            <span class="app-tag">Quiz</span>
+            <h3>Quiz des monnaies du monde</h3>
+            <p>Quelle monnaie dans quel pays ? Un tour du monde en quiz.</p>
+            <a href="apps/quiz-monnaies.html" class="btn btn-gold">Jouer</a>
           </article>
         </div>
       </div>
