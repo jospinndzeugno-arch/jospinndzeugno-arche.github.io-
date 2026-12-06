@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="fr"><head>
+<!-- © ProfesseurJ2 — Tous droits réservés. Copie, redistribution et hébergement ailleurs interdits. -->
+<script id="protection">
+(function(){
+  /* ✏️ Si tu as un jour un nom de domaine à toi, ajoute-le dans cette liste */
+  var OK=['jospinndzeugno-arch.github.io'];
+  var HOME='https://jospinndzeugno-arch.github.io/jospinndzeugno-arche.github.io-/';
+  if(OK.indexOf(location.hostname)<0){
+    try{window.stop();}catch(e){}
+    document.documentElement.style.display='none';
+    location.replace(HOME);
+    return;
+  }
+  document.addEventListener('contextmenu',function(e){e.preventDefault();});
+  document.addEventListener('dragstart',function(e){e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+    if(e.key==='F12'||(c&&(k==='u'||k==='s'))||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))){e.preventDefault();}
+  });
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap"><title>Professeur J2 · Quiz des marques</title>
+<style>
+:root{--bg:#f6f4ee;--fg:#1b1b1f;--cd:#fff;--ac:#1f6feb;--mu:#6b6b76;--ok:#1a7f37;--bd:#d8d6cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ececf1;--cd:#22242b;--ac:#6ea8ff;--mu:#9a9aa6;--ok:#4ac26b;--bd:#383a44}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ececf1;--cd:#22242b;--ac:#6ea8ff;--mu:#9a9aa6;--ok:#4ac26b;--bd:#383a44}
+html,body{margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:880px;margin:0 auto;padding:14px}h1{font-size:1.5rem;margin:.2em 0 .6em}h2{font-size:1.05rem;margin:.2em 0 .6em}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.pl{display:flex;gap:6px;align-items:center}.fl{font-size:1.8rem}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;min-width:0}
+input[type=number]{width:70px}.pl input{flex:1}.pl select{width:42px;padding:6px 0}
+button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:600}button.s{background:var(--bg);color:var(--fg);border:1px solid var(--bd)}
+button:disabled{cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mu)}
+.big{font-size:min(38vw,230px);line-height:1.1;text-align:center;margin:6px 0}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width 1s linear}
+.tm{text-align:center;font-weight:700;font-size:1.3rem;margin:4px 0 10px}
+.it{background:var(--cd);color:var(--fg);border:1px solid var(--bd);text-align:left;padding:10px}.it small{display:block;color:var(--mu);font-weight:400}.it b{font-size:1.1rem}.it.m{border-color:var(--ac);border-width:2px}
+.it:disabled{background:var(--bg);border-color:var(--ok)}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:14px 0;text-align:center}
+.pod div{flex:1;max-width:180px;background:var(--cd);border:1px solid var(--bd);border-radius:12px 12px 0 0;padding:8px 4px}
+textarea{width:100%;min-height:300px;font:12px/1.4 monospace;box-sizing:border-box}
+body,button,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,"Noto Color Emoji"}.big{font-family:"Noto Color Emoji",system-ui,sans-serif}
+.brand{text-align:center;padding:18px 10px 16px;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#2563eb 55%,#06b6d4);color:#fff;box-shadow:0 8px 26px #7c3aed55;margin-bottom:12px;position:relative;overflow:hidden}.brand:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff4,transparent);transform:skewX(-20deg);animation:sh 4s infinite}@keyframes sh{to{left:130%}}.brand .live{display:inline-block;background:#ef4444;padding:2px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:8px;animation:pl 1.4s infinite}@keyframes pl{50%{opacity:.5}}.brand .pj{font-size:clamp(32px,10vw,60px);font-weight:900;letter-spacing:.05em;line-height:1;text-shadow:0 3px 0 #0005,0 0 20px #fff5}.brand .pj b{color:#facc15}.brand .sub{margin-top:10px;font-size:clamp(13px,3.8vw,19px);font-weight:700;letter-spacing:.14em;text-transform:uppercase}.brand .tag{margin-top:4px;font-size:13px;opacity:.9}.brand2{text-align:center;font-weight:900;letter-spacing:.1em;color:#fff;background:linear-gradient(90deg,#7c3aed,#2563eb,#06b6d4);border-radius:12px;padding:6px;margin-bottom:8px;font-size:15px}.brand2 b{color:#facc15}
+.brand{background:linear-gradient(120deg,#ff2d75,#7c3aed,#2563eb,#06b6d4,#7c3aed);background-size:300% 300%;animation:bg 8s ease infinite;border:3px solid #ffd60a;box-shadow:0 0 0 3px #7c3aed55,0 10px 34px #7c3aed88;padding:22px 10px 18px}
+@keyframes bg{50%{background-position:100% 50%}}
+.brand .pj{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:clamp(36px,12vw,72px);letter-spacing:.04em;color:#fff;text-shadow:0 4px 0 #3b0a8f,0 8px 0 #1e0a5c,0 0 28px #fff8;-webkit-text-stroke:1px #3b0a8f}
+.brand .pj b{color:#ffd60a;font-weight:400;text-shadow:0 4px 0 #b45309,0 8px 0 #7c2d12,0 0 24px #ffd60a}
+.brand .rib{display:inline-block;margin-top:14px;padding:6px 16px;background:#ffd60a;color:#3b0a8f;font:700 clamp(12px,3.6vw,18px) system-ui,sans-serif;letter-spacing:.1em;border-radius:6px;transform:rotate(-1.5deg);box-shadow:0 4px 0 #b45309}
+.brand .tag{margin-top:10px;font-weight:700;font-size:clamp(13px,3.8vw,17px)}
+.brand .orb{position:absolute;font-size:clamp(22px,6vw,34px);opacity:.85;animation:fl 3.5s ease-in-out infinite}
+.o1{left:4%;top:18%}.o2{right:5%;top:14%;animation-delay:.8s}.o3{left:9%;bottom:12%;animation-delay:1.6s}.o4{right:10%;bottom:10%;animation-delay:2.4s}
+@keyframes fl{50%{transform:translateY(-9px) rotate(10deg)}}
+.brand .live,.brand .pj,.brand .rib,.brand .tag{position:relative;z-index:1}
+.brand2{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:20px;letter-spacing:.06em;border:2px solid #ffd60a;background:linear-gradient(90deg,#ff2d75,#7c3aed,#06b6d4)}
+#lt{width:100%;border-collapse:collapse;font-size:.85rem}#lt td,#lt th{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}#lt th{position:sticky;top:0;background:var(--cd)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;max-height:68vh;overflow:auto}.lc{border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg);overflow-wrap:anywhere}.lf{font-size:3rem;line-height:1.1;text-align:center}.ln{font-weight:800;text-align:center;font-size:1.05rem;margin:2px 0 6px}.lm{background:#ffd60a;color:#3b0a8f;font-weight:800;text-align:center;border-radius:8px;padding:6px 8px;margin-bottom:6px;line-height:1.25}.lr{padding:3px 0;border-top:1px dashed var(--bd);font-size:.9rem}.lr small{display:block;color:var(--mu);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;max-height:68vh;overflow:auto}.lk{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;font-size:.9rem;line-height:1.5;word-break:break-word}.lf{font-size:2.6rem;line-height:1}.ln{display:flex;justify-content:space-between;align-items:center}.lv{font-size:.7rem;background:var(--ac);color:#fff;border-radius:10px;padding:1px 8px}.lm{margin:4px 0;padding:4px 8px;border-radius:8px;background:#ffd60a;color:#3b0a8f;font-weight:700}.lk small{color:var(--mu);margin-right:4px}
+.lm{font-size:1.05rem;font-weight:700;color:var(--ac);word-break:break-word}.lk small{display:block;color:var(--mu)}
+</style></head><body><main id="app"></main>
+<script>
+const DEF=`DE|Volkswagen|V|Wolfsburg|Ferdinand Porsche|Groupe Volkswagen|Golf|1937|1
+DE|BMW|V|Munich|Karl Rapp, Gustav Otto|BMW Group|Série 3|1916|1
+DE|Mercedes-Benz|V|Stuttgart|Carl Benz, Gottlieb Daimler|Mercedes-Benz Group|Classe S|1926|1
+DE|Audi|V|Ingolstadt|August Horch|Groupe Volkswagen|A4|1909|1
+DE|Porsche|V|Stuttgart|Ferdinand Porsche|Groupe Volkswagen|911|1931|1
+DE|Opel|V|Rüsselsheim|Adam Opel|Stellantis|Corsa|1862|2
+FR|Renault|V|Boulogne-Billancourt|Louis Renault et ses frères|Groupe Renault|Clio|1899|1
+FR|Peugeot|V|Poissy|Armand Peugeot|Stellantis|208|1810|1
+FR|Citroën|V|Poissy|André Citroën|Stellantis|2 CV|1919|1
+FR|Bugatti|V|Molsheim|Ettore Bugatti|Bugatti Rimac|Veyron|1909|2
+FR|Alpine|V|Dieppe|Jean Rédélé|Groupe Renault|A110|1955|3
+FR|DS Automobiles|V|Poissy|Groupe Citroën|Stellantis|DS 7|2014|3
+IT|Ferrari|V|Maranello|Enzo Ferrari|Exor (famille Agnelli)|F40|1947|1
+IT|Lamborghini|V|Sant’Agata Bolognese|Ferruccio Lamborghini|Groupe Volkswagen|Countach|1963|1
+IT|Fiat|V|Turin|Giovanni Agnelli|Stellantis|500|1899|1
+IT|Maserati|V|Modène|Frères Maserati|Stellantis|Ghibli|1914|2
+IT|Alfa Romeo|V|Milan|Nicola Romeo|Stellantis|Giulia|1910|2
+IT|Pagani|V|San Cesario sul Panaro|Horacio Pagani|Indépendant|Huayra|1992|4
+JP|Toyota|V|Toyota (Aichi)|Kiichiro Toyoda|Toyota Motor|Corolla|1937|1
+JP|Honda|V|Tokyo|Soichiro Honda|Honda Motor|Civic|1948|1
+JP|Nissan|V|Yokohama|Yoshisuke Aikawa|Alliance Renault-Nissan|GT-R|1933|1
+JP|Mazda|V|Hiroshima|Jujiro Matsuda|Mazda Motor|MX-5|1920|2
+JP|Subaru|V|Tokyo|Kenji Kita|Subaru Corp.|Impreza|1953|2
+JP|Suzuki|V|Hamamatsu|Michio Suzuki|Suzuki Motor|Swift|1909|2
+JP|Lexus|V|Nagoya|Eiji Toyoda|Toyota Motor|LS|1989|2
+JP|Mitsubishi|V|Tokyo|Yataro Iwasaki|Mitsubishi Motors|Pajero|1870|3
+KR|Hyundai|V|Séoul|Chung Ju-yung|Hyundai Motor Group|Tucson|1967|1
+KR|Kia|V|Séoul|Kim Chul-ho|Hyundai Motor Group|Sportage|1944|2
+US|Ford|V|Dearborn|Henry Ford|Ford Motor|Mustang|1903|1
+US|Chevrolet|V|Détroit|Louis Chevrolet, William Durant|General Motors|Corvette|1911|1
+US|Tesla|V|Austin|Martin Eberhard, Marc Tarpenning|Tesla Inc.|Model 3|2003|1
+US|Jeep|V|Toledo|Willys-Overland|Stellantis|Wrangler|1941|2
+US|Cadillac|V|Détroit|Henry Leland|General Motors|Escalade|1902|3
+US|Dodge|V|Auburn Hills|Frères Dodge|Stellantis|Challenger|1900|3
+GB|Rolls-Royce|V|Goodwood|Charles Rolls, Henry Royce|BMW Group|Phantom|1906|2
+GB|Bentley|V|Crewe|W. O. Bentley|Groupe Volkswagen|Continental GT|1919|2
+GB|Aston Martin|V|Gaydon|Lionel Martin, Robert Bamford|Aston Martin Lagonda|DB5|1913|2
+GB|McLaren|V|Woking|Bruce McLaren|McLaren Group|F1|1963|3
+GB|Mini|V|Oxford|British Motor Corporation|BMW Group|Cooper|1959|2
+GB|Land Rover|V|Gaydon|Maurice Wilks|Jaguar Land Rover (Tata)|Defender|1948|2
+GB|Jaguar|V|Coventry|William Lyons|Jaguar Land Rover (Tata)|E-Type|1922|2
+SE|Volvo|V|Göteborg|Assar Gabrielsson, Gustaf Larson|Geely|XC90|1927|1
+SE|Koenigsegg|V|Ängelholm|Christian von Koenigsegg|Indépendant|Jesko|1994|4
+CN|BYD|V|Shenzhen|Wang Chuanfu|BYD Company|Seal|1995|2
+CN|Geely|V|Hangzhou|Li Shufu|Zhejiang Geely|Zeekr|1986|3
+IN|Tata Motors|V|Mumbai|J. R. D. Tata|Tata Group|Nexon|1945|3
+CZ|Škoda|V|Mladá Boleslav|Václav Laurin, Václav Klement|Groupe Volkswagen|Octavia|1895|2
+ES|SEAT|V|Martorell|INI (État espagnol)|Groupe Volkswagen|Ibiza|1950|3
+RO|Dacia|V|Mioveni|État roumain|Groupe Renault|Duster|1966|2
+HR|Rimac|V|Sveta Nedelja|Mate Rimac|Bugatti Rimac|Nevera|2009|4
+MY|Proton|V|Shah Alam|Mahathir Mohamad|Geely / DRB-HICOM|Saga|1983|4
+RU|Lada|V|Togliatti|État soviétique|AvtoVAZ|Niva|1966|3
+US|Nike|S|Beaverton|Phil Knight, Bill Bowerman|Nike Inc.|Air Force 1|1964|1
+DE|Adidas|S|Herzogenaurach|Adolf « Adi » Dassler|Adidas AG|Stan Smith|1949|1
+DE|Puma|S|Herzogenaurach|Rudolf Dassler|Puma SE|Suede|1948|1
+US|Levi’s|M|San Francisco|Levi Strauss, Jacob Davis|Levi Strauss & Co.|Jean 501|1853|1
+US|Ralph Lauren|M|New York|Ralph Lauren|Ralph Lauren Corp.|Polo|1967|1
+US|Tommy Hilfiger|M|New York|Tommy Hilfiger|PVH|Polo à drapeau|1985|2
+US|Calvin Klein|M|New York|Calvin Klein, Barry Schwartz|PVH|Boxer CK|1968|2
+US|Gap|M|San Francisco|Don et Doris Fisher|Gap Inc.|Sweat à capuche|1969|2
+US|The North Face|S|San Francisco|Douglas Tompkins|VF Corporation|Doudoune Nuptse|1966|2
+US|Under Armour|S|Baltimore|Kevin Plank|Under Armour Inc.|T-shirt HeatGear|1996|3
+US|Converse|S|Boston|Marquis Mills Converse|Nike Inc.|Chuck Taylor|1908|2
+US|Champion|S|Winston-Salem|Frères Feinbloom|Authentic Brands|Reverse Weave|1919|3
+US|Vans|S|Cypress|Paul Van Doren|VF Corporation|Old Skool|1966|2
+US|New Balance|S|Boston|William J. Riley|New Balance|574|1906|2
+US|Carhartt|M|Dearborn|Hamilton Carhartt|Carhartt Inc.|Veste Detroit|1889|3
+GB|Reebok|S|Boston|Joseph William Foster|Authentic Brands|Classic Leather|1958|3
+FR|Lacoste|M|Paris|René Lacoste, André Gillier|Maus Frères|Polo L.12.12|1933|1
+FR|Louis Vuitton|M|Paris|Louis Vuitton|LVMH|Speedy|1854|1
+FR|Chanel|M|Paris|Gabrielle « Coco » Chanel|Chanel SAS|Tailleur Chanel|1910|1
+FR|Dior|M|Paris|Christian Dior|LVMH|Sac Lady Dior|1946|1
+FR|Hermès|M|Paris|Thierry Hermès|Hermès International|Sac Birkin|1837|2
+FR|Yves Saint Laurent|M|Paris|Yves Saint Laurent, Pierre Bergé|Kering|Smoking|1961|2
+FR|Givenchy|M|Paris|Hubert de Givenchy|LVMH|Petite robe noire|1952|3
+FR|Celine|M|Paris|Céline Vipiana|LVMH|Sac Triomphe|1945|3
+FR|Kenzo|M|Paris|Kenzo Takada|LVMH|Pull au tigre|1970|3
+FR|Kiabi|M|Lezennes|Patrick Mulliez|Famille Mulliez|Jeans basique|1978|2
+FR|Petit Bateau|M|Troyes|Étienne Valton|Groupe Rocher|Marinière|1893|3
+FR|Le Coq Sportif|S|Paris|Émile Camuset|Airesis|Maillot du Tour|1882|3
+FR|Decathlon|S|Villeneuve-d’Ascq|Michel Leclercq|Famille Mulliez|Quechua|1976|2
+IT|Gucci|M|Florence|Guccio Gucci|Kering|Mocassin Horsebit|1921|1
+IT|Prada|M|Milan|Mario Prada|Prada Group|Sac Re-Nylon|1913|1
+IT|Armani|M|Milan|Giorgio Armani|Giorgio Armani S.p.A.|Costume Armani|1975|1
+IT|Versace|M|Milan|Gianni Versace|Prada Group|Tête de Méduse|1978|2
+IT|Dolce & Gabbana|M|Milan|Domenico Dolce, Stefano Gabbana|Dolce & Gabbana|Sac Sicily|1985|2
+IT|Fendi|M|Rome|Edoardo et Adele Fendi|LVMH|Baguette|1925|2
+IT|Benetton|M|Ponzano Veneto|Luciano Benetton|Edizione|Pull coloré|1965|2
+IT|Diesel|M|Breganze|Renzo Rosso|OTB Group|Jean Diesel|1978|3
+IT|Moncler|M|Milan|René Ramillon, André Vincent|Moncler Group|Doudoune|1952|2
+IT|Fila|S|Biella|Frères Fila|ANTA Sports|Disruptor|1911|3
+IT|Superga|S|Turin|Walter Martiny|BasicNet|2750|1911|3
+ES|Zara|M|Arteixo|Amancio Ortega|Inditex|Robe fluide|1975|1
+ES|Mango|M|Palau-solità i Plegamans|Isak Andic|Mango|Blazer|1984|2
+ES|Desigual|M|Barcelone|Thomas Meyer|Desigual|Robe colorée|1984|3
+ES|Bershka|M|Arteixo|Inditex|Inditex|Jean oversize|1998|3
+SE|H&M|M|Stockholm|Erling Persson|H&M Group|Basiques|1947|1
+JP|Uniqlo|M|Yamaguchi|Tadashi Yanai|Fast Retailing|Heattech|1984|1
+JP|Asics|S|Kobe|Kihachiro Onitsuka|Asics Corp.|Gel-Kayano|1949|2
+JP|Comme des Garçons|M|Tokyo|Rei Kawakubo|Comme des Garçons Co.|Play (cœur)|1969|3
+JP|Issey Miyake|M|Tokyo|Issey Miyake|Miyake Design Studio|Pleats Please|1970|3
+GB|Burberry|M|Londres|Thomas Burberry|Burberry Group|Trench-coat|1856|1
+GB|Barbour|M|South Shields|John Barbour|Barbour|Veste cirée|1894|3
+GB|Fred Perry|S|Londres|Fred Perry|Hit Union|Polo à laurier|1952|2
+GB|Superdry|M|Cheltenham|Julian Dunkerton, James Holder|Superdry plc|Veste Windcheater|2003|3
+GB|Dr. Martens|S|Wollaston|Klaus Märtens|Dr. Martens plc|Boots 1460|1960|2
+CA|Canada Goose|M|Toronto|Sam Tick|Bain Capital|Parka Expedition|1957|2
+CA|Lululemon|S|Vancouver|Chip Wilson|Lululemon Athletica|Legging Align|1998|2
+AU|Quiksilver|S|Huntington Beach|Alan Green, John Law|Authentic Brands|Boardshort|1969|3
+DK|Jack & Jones|M|Brande|Troels Holch Povlsen|Bestseller|Jean|1990|3
+NL|G-Star Raw|M|Amsterdam|Jos van Tilburg|G-Star Raw|Jean Arc|1989|3
+NL|C&A|M|Vilvorde|Clemens et August Brenninkmeijer|Famille Brenninkmeijer|Mode familiale|1841|3
+DE|Hugo Boss|M|Metzingen|Hugo Boss|Hugo Boss AG|Costume|1924|2
+DE|Birkenstock|S|Linz am Rhein|Konrad Birkenstock|Birkenstock Group|Arizona|1774|3
+CN|Anta|S|Jinjiang|Ding Shizhong|Anta Sports|Chaussures KT|1991|4
+CN|Li-Ning|S|Pékin|Li Ning|Li-Ning Co.|Way of Wade|1990|4
+CN|Shein|M|Singapour|Chris Xu|Roadget Business|Mode ultra-rapide|2008|3`;
+const $=s=>document.querySelector(s),app=$('#app');
+const CN={V:'🚗 Voitures',M:'👕 Vêtements & mode',S:'👟 Sport & chaussures'},CE={V:'🚗',M:'👕',S:'👟'},CO={"FR": "France", "DE": "Allemagne", "IT": "Italie", "ES": "Espagne", "PT": "Portugal", "GB": "Royaume-Uni", "IE": "Irlande", "BE": "Belgique", "NL": "Pays-Bas", "LU": "Luxembourg", "CH": "Suisse", "AT": "Autriche", "DK": "Danemark", "SE": "Suède", "NO": "Norvège", "FI": "Finlande", "IS": "Islande", "PL": "Pologne", "CZ": "Tchéquie", "HU": "Hongrie", "RO": "Roumanie", "GR": "Grèce", "RS": "Serbie", "UA": "Ukraine", "RU": "Russie", "MC": "Monaco", "LI": "Liechtenstein", "SM": "Saint-Marin", "VA": "Vatican", "AD": "Andorre", "MT": "Malte", "MD": "Moldavie", "JP": "Japon", "CN": "Chine", "IN": "Inde", "KR": "Corée du Sud", "KP": "Corée du Nord", "TH": "Thaïlande", "VN": "Vietnam", "ID": "Indonésie", "PH": "Philippines", "MY": "Malaisie", "SG": "Singapour", "TR": "Turquie", "SA": "Arabie saoudite", "AE": "Émirats arabes unis", "IL": "Israël", "IR": "Iran", "PK": "Pakistan", "BD": "Bangladesh", "NP": "Népal", "BT": "Bhoutan", "MV": "Maldives", "QA": "Qatar", "KZ": "Kazakhstan", "JO": "Jordanie", "LB": "Liban", "BN": "Brunei", "EG": "Égypte", "MA": "Maroc", "DZ": "Algérie", "TN": "Tunisie", "SN": "Sénégal", "CI": "Côte d’Ivoire", "NG": "Nigeria", "GH": "Ghana", "ZA": "Afrique du Sud", "KE": "Kenya", "ET": "Éthiopie", "CM": "Cameroun", "CD": "RD Congo", "MG": "Madagascar", "TZ": "Tanzanie", "AO": "Angola", "LY": "Libye", "MU": "Maurice", "SC": "Seychelles", "CV": "Cap-Vert", "KM": "Comores", "ST": "Sao Tomé-et-Principe", "DJ": "Djibouti", "SZ": "Eswatini", "LS": "Lesotho", "US": "États-Unis", "CA": "Canada", "MX": "Mexique", "CU": "Cuba", "JM": "Jamaïque", "HT": "Haïti", "DO": "République dominicaine", "CR": "Costa Rica", "PA": "Panama", "BS": "Bahamas", "BB": "Barbade", "LC": "Sainte-Lucie", "TT": "Trinité-et-Tobago", "GL": "Groenland", "PR": "Porto Rico", "BR": "Brésil", "AR": "Argentine", "CL": "Chili", "CO": "Colombie", "PE": "Pérou", "VE": "Venezuela", "UY": "Uruguay", "EC": "Équateur", "BO": "Bolivie", "PY": "Paraguay", "SR": "Suriname", "GY": "Guyana", "AU": "Australie", "NZ": "Nouvelle-Zélande", "FJ": "Fidji", "PG": "Papouasie-Nouvelle-Guinée", "WS": "Samoa", "TO": "Tonga", "VU": "Vanuatu", "NR": "Nauru", "TV": "Tuvalu", "KI": "Kiribati", "PW": "Palaos", "PF": "Polynésie française", "NC": "Nouvelle-Calédonie", "AL": "Albanie", "BA": "Bosnie-Herzégovine", "BG": "Bulgarie", "BY": "Biélorussie", "HR": "Croatie", "EE": "Estonie", "LV": "Lettonie", "LT": "Lituanie", "ME": "Monténégro", "MK": "Macédoine du Nord", "SI": "Slovénie", "SK": "Slovaquie", "CY": "Chypre", "XK": "Kosovo", "FO": "Îles Féroé", "GI": "Gibraltar", "JE": "Jersey", "GG": "Guernesey", "IM": "Île de Man", "AX": "Åland", "AF": "Afghanistan", "AM": "Arménie", "AZ": "Azerbaïdjan", "GE": "Géorgie", "IQ": "Irak", "SY": "Syrie", "YE": "Yémen", "OM": "Oman", "KW": "Koweït", "BH": "Bahreïn", "LK": "Sri Lanka", "MM": "Myanmar", "KH": "Cambodge", "LA": "Laos", "MN": "Mongolie", "TL": "Timor oriental", "UZ": "Ouzbékistan", "TM": "Turkménistan", "TJ": "Tadjikistan", "KG": "Kirghizistan", "TW": "Taïwan", "PS": "Palestine", "HK": "Hong Kong", "MO": "Macao", "ML": "Mali", "BF": "Burkina Faso", "NE": "Niger", "TD": "Tchad", "MR": "Mauritanie", "GN": "Guinée", "GW": "Guinée-Bissau", "GM": "Gambie", "SL": "Sierra Leone", "LR": "Libéria", "TG": "Togo", "BJ": "Bénin", "GQ": "Guinée équatoriale", "GA": "Gabon", "CG": "Congo", "CF": "Centrafrique", "SD": "Soudan", "SS": "Soudan du Sud", "ER": "Érythrée", "SO": "Somalie", "UG": "Ouganda", "RW": "Rwanda", "BI": "Burundi", "ZM": "Zambie", "ZW": "Zimbabwe", "MW": "Malawi", "MZ": "Mozambique", "NA": "Namibie", "BW": "Botswana", "RE": "La Réunion", "YT": "Mayotte", "EH": "Sahara occidental", "SH": "Sainte-Hélène", "GT": "Guatemala", "BZ": "Belize", "HN": "Honduras", "SV": "Salvador", "NI": "Nicaragua", "AG": "Antigua-et-Barbuda", "DM": "Dominique", "GD": "Grenade", "KN": "Saint-Christophe-et-Niévès", "VC": "Saint-Vincent-et-les-Grenadines", "GP": "Guadeloupe", "MQ": "Martinique", "KY": "Îles Caïmans", "BM": "Bermudes", "VG": "Îles Vierges britanniques", "VI": "Îles Vierges américaines", "AW": "Aruba", "CW": "Curaçao", "SX": "Saint-Martin", "TC": "Îles Turques-et-Caïques", "AI": "Anguilla", "MS": "Montserrat", "BL": "Saint-Barthélemy", "MF": "Saint-Martin", "PM": "Saint-Pierre-et-Miquelon", "GF": "Guyane", "FK": "Îles Malouines", "MH": "Îles Marshall", "FM": "Micronésie", "SB": "Îles Salomon", "WF": "Wallis-et-Futuna", "GU": "Guam", "AS": "Samoa américaines", "CK": "Îles Cook", "NU": "Niue", "MP": "Mariannes du Nord", "PN": "Îles Pitcairn", "TK": "Tokelau", "NF": "Île Norfolk"},LV=['','Facile','Moyen','Difficile','Expert'],B=[3,1,1,1,1,2];
+const ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const parse=t=>t.trim().split('\n').map(l=>l.split('|')).filter(a=>a.length>=9).map(a=>({i:a[0].trim().toUpperCase(),n:a[1].trim(),c:a[2].trim(),cap:a[3].trim(),h:a[4].trim(),t:a[5].trim(),m:a[6].trim(),k:+a[7],l:Math.min(4,Math.max(1,+a[8]||1))}));
+const SP={FR:"V:00a,fff,e22",DE:"H:000,d00,fc0",IT:"V:093,fff,d22",ES:"H:c22,fc0,fc0,c22",PT:"V:060,060,d22,d22,d22/D:fc0:3:12:10",GB:"H:125/X:fff:3/X:c22:1/N:fff:6:15/N:c22:3:15",IE:"V:093,fff,f80",BE:"V:000,fd0,d22",NL:"H:a22,fff,24a",LU:"H:e22,fff,4ae",CH:"H:d22/R:fff:13:4:4:12/R:fff:9:8:12:4",AT:"H:d22,fff,d22",DK:"H:c22/N:fff:4:11",SE:"H:06a/N:fc0:4:11",NO:"H:d22/N:fff:6:11/N:124:3:11",FI:"H:fff/N:036:4:11",IS:"H:036/N:fff:5:11/N:d22:3:11",PL:"H:fff,d22",CZ:"H:fff,d22/T:14a:15",HU:"H:c43,fff,484",RO:"V:24a,fd0,d22",GR:"H:25a,fff,25a,fff,25a,fff,25a,fff,25a/R:25a:0:0:11:11/R:fff:4:0:3:11/R:fff:0:4:11:3",RS:"H:c22,24a,fff",UA:"H:25d,fd0",RU:"H:fff,24a,d22",MC:"H:d22,fff",LI:"H:24a,d22/S:fd0:5:7:5",SM:"H:fff,6bf",VA:"V:fd0,fff",AD:"V:24a,fd0,d22",MT:"V:fff,d22",MD:"V:24a,fd0,d22",JP:"H:fff/D:c02:5",CN:"H:d22/S:fd0:7:6:6",IN:"H:f93,fff,183/D:008:1.8",KR:"H:fff/D:c33:4/D:039:2:15:12",KP:"H:24a,fff,c22,c22,c22,fff,24a/D:fff:3:8:10/S:c22:5:8:10",TH:"H:a22,fff,24a,24a,fff,a22",VN:"H:d22/S:fd0:10",ID:"H:e22,fff",PH:"H:24a,d22/T:fff:12/D:fd0:2:4:10",MY:"H:c22,fff,c22,fff,c22,fff,c22,fff,c22,fff,c22,fff,c22,fff/R:136:0:0:15:10",SG:"H:e22,fff/D:fff:3:6:5",TR:"H:e22/D:fff:5:11:10/D:e22:4:12.3:10/S:fff:5:17:10",SA:"H:063/R:fff:6:13:18:2",AE:"H:0a5,fff,000/R:d22:0:0:8:20",IL:"H:fff/R:24a:0:2:30:3/R:24a:0:15:30:3/S:24a:7",IR:"H:293,fff,d22",PK:"H:063/R:fff:0:0:7:20/D:fff:4:19:10",BD:"H:063/D:d22:6:13:10",MV:"H:d22/R:063:5:4:20:12/D:fff:3.5",QA:"H:824/R:fff:0:0:8:20",KZ:"H:09b/D:fc0:4",JO:"H:000,fff,063/T:d22:15",LB:"H:d22,fff,fff,d22/S:063:6",EG:"H:d22,fff,000/D:fc0:1.5",MA:"H:c22/S:063:8",DZ:"V:063,fff/D:d22:4",TN:"H:e22/D:fff:5/D:e22:3",SN:"V:093,fd0,d22/S:093:6",CI:"V:f80,fff,093",NG:"V:093,fff,093",GH:"H:d22,fd0,063/S:000:6",ZA:"H:d22,fff,24a/T:063:10/T:000:5",KE:"H:000,d22,063",ET:"H:093,fd0,d22/D:24a:5",CM:"V:063,d22,fd0/S:fd0:6",CD:"H:3af/S:fd0:5:5:5",MG:"H:d22,063/R:fff:0:0:10:20",AO:"H:d22,000/D:fd0:3",LY:"H:d22,000,063",MU:"H:d22,24a,fd0,093",ST:"H:093,fd0,093/T:d22:10",DJ:"H:6ad,093/T:fff:14/S:d22:5:5:10",US:"H:b22,fff,b22,fff,b22,fff,b22,fff,b22,fff,b22,fff,b22/R:339:0:0:12:10.8",CA:"V:d22,fff,fff,d22/S:d22:11",MX:"V:063,fff,d22/D:a70:2",CU:"H:24a,fff,24a,fff,24a/T:d22:13/S:fff:6:4:10",JM:"H:093/X:fd0:3",HT:"H:00a,d22",DO:"H:fff/R:24a:0:0:13:8/R:d22:17:0:13:8/R:d22:0:12:13:8/R:24a:17:12:13:8",CR:"H:24a,fff,d22,d22,fff,24a",PA:"H:fff/R:d22:15:0:15:10/R:24a:0:10:15:10/S:24a:5:7.5:5/S:d22:5:22.5:15",BS:"H:3cd,fd0,3cd/T:000:12",BB:"V:025,fd0,025",GL:"H:fff,d22/D:d22:5:11:10",PR:"H:d22,fff,d22,fff,d22/T:24a:13/S:fff:7:3.5:10",BR:"H:093/L:fd0:15,2 27,10 15,18 3,10/D:24a:4",AR:"H:7bd,fff,7bd/D:fc0:2",CL:"H:fff,d22/R:24a:0:0:10:10/S:fff:6:5:5",CO:"H:fd0,fd0,24a,d22",PE:"V:d22,fff,d22",VE:"H:fd0,24a,d22",UY:"H:fff,24a,fff,24a,fff,24a,fff,24a,fff/R:fff:0:0:11:11/S:fd0:6:5:5",EC:"H:fd0,fd0,24a,d22",BO:"H:d22,fd0,063",PY:"H:d22,fff,24a",SR:"H:063,fff,b22,b22,fff,063/S:fd0:8",AU:"H:125/S:fff:9:8:14/S:fff:3:22:6",NZ:"H:125/S:d22:4:22:5/S:d22:4:25:11",WS:"H:d22/R:24a:0:0:15:11/S:fff:5:7:5",TO:"H:d22/R:fff:0:0:12:10/R:d22:5:1:2:8/R:d22:3:4:6:2",PW:"H:6af/D:fe0:6:13:10",PF:"H:d22,fff,fff,d22/D:fd0:3.5"};
+const fe=i=>String.fromCodePoint(...[...i].map(c=>127397+c.charCodeAt()));
+let EM=(()=>{try{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.font='32px sans-serif';x.textBaseline='top';x.fillText('🇫🇷',0,0);const d=x.getImageData(0,0,48,48).data;for(let i=0;i<d.length;i+=4)if(d[i+3]>100&&Math.abs(d[i]-d[i+2])>60)return 1}catch(e){}return 0})();
+function svg(s){let o='';for(const l of s.split('/')){const[t,a,b,c,d,e]=l.split(':');
+if(t=='H'||t=='V'){const k=a.split(',');o+=k.map((x,j)=>t=='H'?`<rect y="${20/k.length*j}" width="30" height="${20/k.length+.1}" fill="#${x}"/>`:`<rect x="${30/k.length*j}" width="${30/k.length+.1}" height="20" fill="#${x}"/>`).join('')}
+else if(t=='N'){const x=+(c||11),w=+b;o+=`<rect x="${x-w/2}" width="${w}" height="20" fill="#${a}"/><rect y="${10-w/2}" width="30" height="${w}" fill="#${a}"/>`}
+else if(t=='D')o+=`<circle cx="${c||15}" cy="${d||10}" r="${b}" fill="#${a}"/>`;
+else if(t=='T')o+=`<path d="M0 0L${b} 10L0 20z" fill="#${a}"/>`;
+else if(t=='S')o+=`<text x="${c||15}" y="${+(d||10)+ +b*.36}" font-size="${b}" fill="#${a}" text-anchor="middle">★</text>`;
+else if(t=='X')o+=`<path d="M0 0L30 20M30 0L0 20" stroke="#${a}" stroke-width="${b}"/>`;
+else if(t=='R')o+=`<rect x="${b}" y="${c}" width="${d}" height="${e}" fill="#${a}"/>`;
+else if(t=='L')o+=`<polygon points="${b}" fill="#${a}"/>`}
+return `<svg viewBox="0 0 30 20" style="height:.72em;width:1.08em;vertical-align:-.08em;border-radius:3px;box-shadow:0 0 0 1px #0004">${o}</svg>`}
+let cur=()=>{};try{document.fonts.load('32px "Noto Color Emoji"','\u{1F1EB}\u{1F1F7}').then(f=>{if(f.length){EM=1;cur()}})}catch(e){}
+const fl=i=>EM||!SP[i]?fe(i):svg(SP[i]);
+let LIB=parse(ld('lib_m')||DEF);if(!LIB.length)LIB=parse(DEF);
+if(ld('vm')!='5'){const D2=parse(DEF),mp=new Map(D2.map(x=>[x.i,x]));LIB.forEach(x=>{const d=mp.get(x.i);if(d)x.t=d.t});const ex=new Set(LIB.map(x=>x.i));D2.forEach(x=>{if(!ex.has(x.i))LIB.push(x)});sv('vm','5');sv('lib_m',LIB.map(x=>[x.i,x.n,x.c,x.cap,x.h,x.t,x.m,x.k,x.l].join('|')).join('\n'))}
+const nm=['Candidat 1','Candidat 2','Candidat 3','Candidat 4','Candidat 5','Candidat 6','Candidat 7','Candidat 8'],fi=['FR','CA','BE','CH','MA','SN','US','JP'];
+const A=()=>{const a=P.map((p,i)=>i).filter(i=>P[i].on!==false);return a.length?a:[0]};
+let P=nm.map((n,i)=>({n,i:fi[i],s:0,on:true})),C={c:'',l:0,n:10,t:{1:30,2:25,3:20,4:15},timer:true,mode:'ind',live:false,pause:8},G,LF={q:'',c:'',v:'p'};
+try{const z=JSON.parse(ld('cfg_m')||'{}');if(z.C)C=Object.assign(C,z.C);if(z.P)z.P.forEach((p,i)=>P[i]&&Object.assign(P[i],p))}catch(e){}
+let AX;const S=Object.assign({on:1,vol:.6,su:1},(()=>{try{return JSON.parse(ld('snd_m'))||{}}catch(e){return{}}})());
+const save=()=>{sv('cfg_m',JSON.stringify({C,P:P.map(({n,i,on})=>({n,i,on}))}));sv('snd_m',JSON.stringify(S))};
+function tone(f,d,t='sine',v=.3,w=0){if(!S.on)return;try{AX=AX||new(window.AudioContext||window.webkitAudioContext)();const o=AX.createOscillator(),g=AX.createGain(),s=AX.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v*S.vol,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AX.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+const snd={go:()=>[392,523,659,784].forEach((f,i)=>tone(f,.3,'triangle',.4,i*.12)),ok:()=>{tone(880,.2,'sine',.4);tone(1175,.4,'sine',.4,.12)},ko:()=>{tone(130,.6,'sawtooth',.35);tone(98,.8,'sawtooth',.35,.15)},tick:r=>{if(!S.su)return;const h=r<=5?.9:.6;tone(60,.2,'sine',h);tone(52,.2,'sine',h*.8,.18);if(r<=10)tone(900+(10-r)*70,.05,'square',.1,.02)},win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.35,'triangle',.4,i*.14))};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function home(){cur=home;clearInterval(G&&G.iv);const o=Object.entries(CO).sort((a,b)=>a[1].localeCompare(b[1])).map(([i,n])=>`<option value="${i}">${fe(i)} ${n}</option>`).join('');
+app.innerHTML=`<div class="brand" onclick="snd.go()"><span class="orb o1">🪙</span><span class="orb o2">🌍</span><span class="orb o3">💶</span><span class="orb o4">💴</span><div class="live">● LIVE TIKTOK</div><div class="pj">🎓 PROFESSEUR <b>J2</b></div><div class="rib">🌍 LE GRAND QUIZ DES MARQUES 🚗👕</div><div class="tag">Devine le pays d’origine de la marque !</div></div>
+<div class="card"><h2>8 candidats (cochez ceux qui jouent · nom et pays modifiables)</h2><div class="g">${P.map((p,i)=>`<div class="pl"><input type="checkbox" style="width:auto;flex:none" ${p.on!==false?'checked':''} onchange="P[${i}].on=this.checked"><span class="fl">${fl(p.i)}</span><input value="${p.n}" oninput="P[${i}].n=this.value"><select onchange="P[${i}].i=this.value;home()"><option value="${p.i}">▾</option>${o}</select></div>`).join('')}</div></div>
+<div class="card"><h2>Paramètres</h2><div class="row"><select onchange="C.c=this.value"><option value="">Toutes les catégories</option>${Object.entries(CN).map(([k,v])=>`<option value="${k}" ${C.c==k?'selected':''}>${v}</option>`).join('')}</select>
+<select onchange="C.l=+this.value"><option value="0">Tous niveaux</option>${[1,2,3,4].map(l=>`<option value="${l}" ${C.l==l?'selected':''}>${LV[l]}</option>`).join('')}</select>
+<label>Questions <input type="number" min="1" value="${C.n}" onchange="C.n=+this.value"></label></div>
+<div class="row"><select onchange="C.mode=this.value"><option value="ind" ${C.mode=='ind'?'selected':''}>👤 Individuel (un candidat par question, à tour de rôle)</option><option value="col" ${C.mode=='col'?'selected':''}>👥 Collectif (je choisis qui a trouvé)</option></select>
+<label><input type="checkbox" style="width:auto" ${C.timer||C.live?'checked':''} ${C.live?'disabled':''} onchange="C.timer=this.checked;home()"> ⏱ Gestion du temps</label></div>
+<div class="row"><label><input type="checkbox" style="width:auto" ${C.live?'checked':''} onchange="C.live=this.checked;if(C.live)C.timer=true;home()"> 📺 Live continu sans duel (à la fin du temps, toutes les réponses s’affichent seules, puis la question suivante démarre)</label>${C.live?`<label>Pause avant la suivante (s) <input type="number" min="2" value="${C.pause}" onchange="C.pause=+this.value||8"></label>`:''}</div>
+${C.timer||C.live?`<h2 style="margin-top:10px">Temps par question (secondes)</h2><div class="row">${[1,2,3,4].map(l=>`<label>${LV[l]} <input type="number" min="5" value="${C.t[l]}" onchange="C.t[${l}]=+this.value"></label>`).join('')}</div>`:'<p style="color:var(--mu)">Jeu sans limite de temps.</p>'}
+<h2 style="margin-top:10px">🔊 Sons et suspense</h2><div class="row"><label><input type="checkbox" style="width:auto" ${S.on?'checked':''} onchange="S.on=this.checked?1:0;save()"> Sons</label><label><input type="checkbox" style="width:auto" ${S.su?'checked':''} onchange="S.su=this.checked?1:0;save()"> Suspense</label><label>Volume <input type="range" min="0" max="1" step=".05" value="${S.vol}" oninput="S.vol=+this.value;save()"></label><button class="s" onclick="snd.go();setTimeout(()=>snd.tick(4),700)">🔊 Tester</button></div>
+<div class="row"><button onclick="start()">▶ Démarrer</button><button class="s" onclick="lib()">📚 Bibliothèque (${LIB.length} marques)</button></div></div>
+<p style="color:var(--mu);font-size:.85rem">Le nom de la marque apparaît seul. Le candidat devine le pays d’origine : touchez la case pour le dévoiler (3 pts), puis le siège, le fondateur, le groupe, l’année et le produit phare (×niveau).</p>`}
+function start(){let p=LIB.filter(x=>(!C.c||x.c==C.c)&&(!C.l||x.l==C.l));if(!p.length)return alert('Aucun pays pour ce filtre.');if(C.live)C.timer=true;P.forEach(x=>x.s=0);save();G={pool:p,p:[...p].sort(()=>Math.random()-.5).slice(0,C.live?999:C.n),q:0,st:[],who:null};snd.go();go(0)}
+function go(n){clearInterval(G.iv);G.q=n;if(!G.st[n]){const q=G.p[n],a=A(),T=C.t[q.l];G.st[n]={r:[0,0,0,0,0,0],d:false,t:T,T,o:C.live||C.mode!='ind'?null:a[n%a.length]}}draw();run()}
+function run(){clearInterval(G.iv);const s=G.st[G.q];if(s.d)return;G.iv=setInterval(()=>{if(C.timer){s.t--;if(s.t<=0){snd[C.live?'ok':'ko']();return end()}}snd.tick(C.timer?s.t:99);tm()},1000)}
+function tm(){const t=$('#tm');if(!t)return;const s=G.st[G.q];t.textContent=s.t+' s';$('#bar').style.width=s.t/s.T*100+'%'}
+function end(){clearInterval(G.iv);const s=G.st[G.q];s.d=true;s.r=[1,1,1,1,1,1];draw();pz()}
+function pz(){if(!C.live)return;clearInterval(G.iv);let w=C.pause;const u=()=>{const e=$('#nx');if(e)e.textContent='⏭ Question suivante dans '+w+' s'};u();G.iv=setInterval(()=>{w--;u();if(w<=0){clearInterval(G.iv);if(G.q+1>=G.p.length){G.p=[...G.pool].sort(()=>Math.random()-.5);G.st=[];go(0)}else go(G.q+1)}},1000)}
+function hit(j){const s=G.st[G.q],q=G.p[G.q];if(s.r[j])return;let o=s.o;if(!C.live&&o==null){o=G.who;if(o==null)return alert('Touchez d’abord le candidat qui a trouvé.')}s.r[j]=1;if(o!=null)P[o].s+=B[j]*q.l;snd.ok();if(s.r.every(x=>x)){s.d=true;clearInterval(G.iv)}draw();if(s.d)pz()}
+function nx(){const s=G.st[G.q];if(!s.d)return end();clearInterval(G.iv);G.q+1>=G.p.length?(C.live?(G.p=[...G.pool].sort(()=>Math.random()-.5),G.st=[],go(0)):res()):go(G.q+1)}
+function pv(){if(G.q>0)go(G.q-1)}
+function adj(d){const s=G.st[G.q],o=s.o!=null?s.o:G.who;if(o==null)return alert('Choisissez un candidat.');P[o].s=Math.max(0,P[o].s+d);draw()}
+function draw(){cur=draw;const q=G.p[G.q],s=G.st[G.q],ow=s.o!=null?P[s.o]:null,V=[fl(q.i)+' '+(CO[q.i]||q.i),q.cap,q.h,q.t,q.k,q.m],L=['Pays d’origine','Siège','Fondateur','Groupe','Création','Produit phare'];
+app.innerHTML=`<div class="brand2">🎓 PROFESSEUR <b>J2</b> · 🚗👕 Quiz des marques</div><div class="top"><span>Question ${G.q+1}/${G.p.length} · ${LV[q.l]}</span><span>${ow?`${fl(ow.i)} <b>${ow.n}</b> · ${ow.s} pts`:C.live?'📺 Live continu':'👥 Collectif'}</span></div>
+${C.mode=='col'&&!C.live?`<div class="row" style="flex-wrap:wrap">Qui a trouvé ? ${A().map(i=>`<button class="${G.who===i?'':'s'}" onclick="G.who=${i};draw()">${fl(P[i].i)} ${P[i].n} · ${P[i].s}</button>`).join('')}</div>`:''}
+<div class="big" style="font-size:clamp(34px,11vw,84px);font-family:'Lilita One',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:14px 4px;line-height:1.1;overflow-wrap:anywhere">${CE[q.c]||''} ${q.n}</div>${C.timer?`<div class="bar"><i id="bar"></i></div><div class="tm" id="tm"></div>`:''}
+<div class="g">${V.map((v,j)=>`<button class="it${j==0?' m':''}" onclick="hit(${j})" ${s.r[j]?'disabled':''}><small>${L[j]} · +${B[j]*q.l}</small><b>${s.r[j]?v:'???'}</b></button>`).join('')}</div>
+${C.live&&s.d?'<div id="nx" style="text-align:center;font-weight:700;margin:6px"></div>':''}<div class="row" style="flex-wrap:wrap"><button class="s" onclick="pv()" ${G.q?'':'disabled'}>◀ Précédent</button><button onclick="nx()">${s.d?'Suivant ▶':'Révéler tout'}</button>${C.live?'':'<button class="s" onclick="adj(-1)">−1 pt</button><button class="s" onclick="adj(1)">+1 pt</button>'}<button class="s" onclick="res()">🏁 Résultats</button><button class="s" onclick="if(confirm('Quitter la partie ?'))home()">Quitter</button></div>`;tm()}
+function res(){cur=res;clearInterval(G&&G.iv);snd.win();const r=P.filter(p=>p.on!==false).sort((a,b)=>b.s-a.s),h=[70,100,50],m=['🥈','🥇','🥉'],o=[1,0,2];
+app.innerHTML=`<div class="brand2">🎓 PROFESSEUR <b>J2</b></div><h1>🏆 Podium</h1>${r.length>=3?`<div class="pod">${o.map(k=>`<div style="height:${h[o.indexOf(k)]+60}px"><div style="border:0;padding:0;max-width:none;background:none;font-size:2rem">${fl(r[k].i)}</div>${m[o.indexOf(k)]}<br><b>${r[k].n}</b><br>${r[k].s} pts</div>`).join('')}</div>`:''}
+<div class="card">${r.slice(r.length>=3?3:0).map((p,i)=>`<div class="pl" style="justify-content:space-between"><span>${i+(r.length>=3?4:1)}. ${fl(p.i)} ${p.n}</span><b>${p.s} pts</b></div>`).join('')}</div><div class="row" style="flex-wrap:wrap">${G&&G.st.length?`<button class="s" onclick="go(Math.min(G.q,G.p.length-1))">◀ Revenir aux questions</button>`:''}<button onclick="start()">Rejouer</button><button class="s" onclick="home()">Accueil</button></div>`}
+const fmtL=t=>{const m=String(t).match(/^(.*?)\s*\((.*)\)\s*$/);return m?`<b>${m[1]}</b><br><small>${m[2]}</small>`:`<b>${t}</b>`};
+function lt(){const q=norm(LF.q),r=[...LIB].filter(x=>(!LF.c||x.c==LF.c)&&(!q||norm([x.n,CO[x.i]||'',x.cap,x.h,x.t,x.m].join(' ')).includes(q))).sort((a,b)=>a.n.localeCompare(b.n));
+if(LF.v=='m'){const g={};r.forEach(x=>(g[x.i]=g[x.i]||[]).push(x));const e=Object.entries(g).sort((a,b)=>b[1].length-a[1].length||(CO[a[0]]||a[0]).localeCompare(CO[b[0]]||b[0]));$('#lc').textContent=e.length+' pays · '+r.length+' marques';$('#lt').innerHTML=e.map(([i,a])=>`<div class="lk"><div class="lm">${fl(i)} ${CO[i]||i}</div><div><small>${a.length} marques</small></div><div>${a.map(x=>`<span style="white-space:nowrap;margin-right:8px">${CE[x.c]||''} ${x.n}</span>`).join(' ')}</div></div>`).join('');return}
+$('#lc').textContent=r.length+' marques';$('#lt').innerHTML=r.map(x=>`<div class="lk"><div class="ln"><span class="lf">${fl(x.i)}</span><span class="lv">${LV[x.l]}</span></div><div><b>${CE[x.c]||''} ${x.n}</b> · ${CO[x.i]||x.i}</div><div>🏢 <small>Siège</small>${x.cap}</div><div>👤 <small>Fondateur</small>${x.h}</div><div>🏷 <small>Groupe</small>${x.t}</div><div>📅 <small>Création</small>${x.k}</div><div>⭐ <small>Produit phare</small>${x.m}</div></div>`).join('')}
+function lib(ed){cur=lib;clearInterval(G&&G.iv);app.innerHTML=`<div class="brand2">🎓 PROFESSEUR <b>J2</b> · 📚 Bibliothèque</div><h1>📚 Toutes les réponses (<span id="lc"></span>)</h1><div class="card"><div class="row"><input id="lq" placeholder="🔎 Marque, pays, fondateur…" value="${LF.q}" oninput="LF.q=this.value;lt()"><select onchange="LF.c=this.value;lt()"><option value="">Toutes les catégories</option>${Object.entries(CN).map(([k,v])=>`<option value="${k}" ${LF.c==k?'selected':''}>${v}</option>`).join('')}</select></div><div class="row"><button class="${LF.v=='m'?'s':''}" onclick="LF.v='p';lib(${ed?1:0})">📋 Par marque</button><button class="${LF.v=='m'?'':'s'}" onclick="LF.v='m';lib(${ed?1:0})">🌍 Par pays d’origine</button></div><div id="lt" class="lg"></div></div>
+<div class="row"><button class="s" onclick="lib(${ed?0:1})">✏️ ${ed?'Masquer':'Modifier / ajouter'}</button><button class="s" onclick="G&&G.st&&G.st.length?draw():home()">◀ Retour</button></div>
+${ed?`<div class="card"><p>Une ligne par marque :<br><code>ISO pays|Marque|Catégorie(V,M,S)|Siège|Fondateur|Groupe|Produit phare|Année|Niveau(1-4)</code></p><textarea id="ta">${LIB.map(x=>[x.i,x.n,x.c,x.cap,x.h,x.t,x.m,x.k,x.l].join('|')).join('\n')}</textarea><div class="row"><button onclick="const l=parse($('#ta').value);if(l.length){LIB=l;sv('lib_m',$('#ta').value);lib(1)}else alert('Format invalide')">Enregistrer</button><button class="s" onclick="if(confirm('Réinitialiser ?')){LIB=parse(DEF);sv('lib_m',DEF);lib(1)}">Réinitialiser</button></div></div>`:''}`;lt()}
+home();
+</script><a href="../index.html#jeux" id="retour-site" style="position:fixed;left:12px;bottom:12px;z-index:99999;padding:8px 14px;border-radius:999px;background:rgba(15,15,26,.85);color:#ecd27a;border:1px solid #d4af37;font:600 13px/1 system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(4px)">← Retour au site</a>
+</body></html>

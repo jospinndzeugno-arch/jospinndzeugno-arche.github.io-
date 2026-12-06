@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<!-- © ProfesseurJ2 — Tous droits réservés. Copie, redistribution et hébergement ailleurs interdits. -->
+<script id="protection">
+(function(){
+  /* ✏️ Si tu as un jour un nom de domaine à toi, ajoute-le dans cette liste */
+  var OK=['jospinndzeugno-arch.github.io'];
+  var HOME='https://jospinndzeugno-arch.github.io/jospinndzeugno-arche.github.io-/';
+  if(OK.indexOf(location.hostname)<0){
+    try{window.stop();}catch(e){}
+    document.documentElement.style.display='none';
+    location.replace(HOME);
+    return;
+  }
+  document.addEventListener('contextmenu',function(e){e.preventDefault();});
+  document.addEventListener('dragstart',function(e){e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+    if(e.key==='F12'||(c&&(k==='u'||k==='s'))||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))){e.preventDefault();}
+  });
+})();
+</script>
+<meta charset="utf-8"><title>Quiz Informatique - PROFESSEUR J3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#070b1f;color:#fff;font-family:Arial Black,Impact,sans-serif}
+#start{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:#070b1f;text-align:center}
+#start h1{font-size:6vw;color:#ffd400}#start button{font-size:3vw;padding:2vh 4vw;border:0;border-radius:2vw;background:#00e676;font-weight:900;cursor:pointer}
+#start p{font-size:1.6vw;color:#9fb4ff;font-family:Arial}
+#stage{display:grid;grid-template-columns:1fr 26vw;grid-template-rows:6vh 1fr 6.5vh 5vh;height:100%;gap:1vh 1vw;padding:1vh 1vw;background:radial-gradient(circle at 30% 20%,#1b2a7a,#070b1f 70%)}
+#top{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;font-size:3.2vh}
+#top b{color:#ffd400}
+#main{display:flex;flex-direction:column;gap:1.5vh;min-height:0}
+#qnum{font-size:3vh;color:#00e5ff}
+#q{font-size:6.2vh;line-height:1.15;text-align:center;background:#101a55;border:.5vh solid #00e5ff;border-radius:2vh;padding:2vh 2vw;min-height:20vh;display:flex;align-items:center;justify-content:center}
+#bar{height:3.5vh;background:#1a1f45;border-radius:2vh;overflow:hidden;position:relative}
+#fill{height:100%;width:100%;background:linear-gradient(90deg,#00e676,#ffd400,#ff1744);background-size:100vw 100%}
+#sec{position:absolute;inset:0;text-align:center;font-size:3vh;line-height:3.5vh;color:#000}
+#ch{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1.5vh 1.2vw;min-height:0}
+.c{display:flex;align-items:center;gap:1vw;padding:0 1.5vw;font-size:5vh;background:#18237a;border-radius:2vh;border:.4vh solid #3b4bd1;transition:.3s}
+.c i{font-style:normal;background:#ffd400;color:#000;border-radius:50%;min-width:8vh;height:8vh;display:flex;align-items:center;justify-content:center;font-size:5.5vh}
+.c.ok{background:#00a152;border-color:#00e676;transform:scale(1.03)}.c.no{opacity:.25}
+#side{display:flex;flex-direction:column;gap:1vh;min-height:0}
+.box{background:#0d1445cc;border:.3vh solid #3b4bd1;border-radius:1.5vh;padding:1vh 1vw;overflow:hidden}
+.box h3{font-size:2.2vh;color:#ffd400;margin-bottom:.6vh}
+#lb{flex:1.3}#lb div,#t5 div{font-size:1.8vh;display:flex;justify-content:space-between;padding:.05vh 0;font-family:Arial;font-weight:bold}
+#t5{flex:0 0 auto}#feed{flex:1;min-height:0;font-family:Arial;font-size:2.2vh;display:flex;flex-direction:column;justify-content:flex-end}
+#feed div{padding:.2vh 0}#feed b{color:#00e5ff}
+#bot{grid-column:1/3;background:#d50000;border-radius:1.5vh;overflow:hidden;display:flex;align-items:center;font-size:4.4vh;white-space:nowrap}
+#bot span{display:inline-block;padding-left:100%;animation:s 14s linear infinite}@keyframes s{to{transform:translateX(-100%)}}
+#pods{grid-column:1/3;display:grid;grid-template-columns:repeat(10,1fr);gap:.6vw}
+.pod{background:#0d1445cc;border:.3vh solid #3b4bd1;border-radius:1.2vh;text-align:center;font-family:Arial;font-weight:bold;font-size:1.3vh;overflow:hidden;padding:.2vh .3vw;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:.4vw;align-items:center;line-height:1.2;min-height:0}
+.pod .f{grid-row:1/4;grid-column:1;font-size:3.2vh;line-height:3.6vh;font-family:'Noto Color Emoji','Segoe UI Emoji','Apple Color Emoji',sans-serif}.pod b{font-size:2.2vh;color:#ffd400;display:block;grid-column:2}.pod small:last-of-type{display:none}.pod .nm{grid-column:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.pod small{color:#9fb4ff;display:block;font-size:1vh;grid-column:2}.pod.lead{border-color:#ffd400;box-shadow:0 0 2vh #ffd400}
+#modal{position:fixed;inset:3vh 3vw;z-index:20;background:#0b1030;border:2px solid #00e5ff;border-radius:12px;display:none;flex-direction:column;font:14px Arial;padding:10px;gap:8px}
+#modal textarea,#modal input,#modal select{background:#fff;color:#000;font:13px Arial;padding:3px}#modal select{font-family:'Noto Color Emoji',Arial,sans-serif}#modal button{padding:6px 10px}
+#lbody{overflow:auto;flex:1}.r{display:grid;grid-template-columns:3fr repeat(4,1.2fr) 70px 90px 120px 36px;gap:4px;margin-bottom:4px}.r textarea{height:44px}
+.pod{cursor:pointer}.pod.tgt{border-color:#e040fb;box-shadow:0 0 2.5vh #e040fb;animation:pl .8s infinite alternate}@keyframes pl{to{transform:scale(1.05)}}
+#msg{position:fixed;left:0;right:0;top:40%;text-align:center;font-size:7vh;color:#ffd400;text-shadow:0 0 3vh #000,0 .5vh 0 #000;z-index:5;pointer-events:none;padding:0 4vw}
+#hq input,#hq textarea,#hq select{background:#fff;color:#000;padding:3px;margin:2px;font:13px Arial}
+#ctl{flex:0 0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:.35vh .4vw;align-content:start;overflow:auto;min-height:0;background:#0d1445cc;border:.3vh solid #e040fb;border-radius:1.5vh;padding:.8vh .6vw;font:1.5vh Arial}
+#ctl>*{grid-column:span 3}#ctl>b{grid-column:span 4;font-size:2vh}#ctl .full{grid-column:1/-1}#ctl .t3{grid-column:span 2}#ctl .s1{grid-column:span 1}#ctl input[type=number]{text-align:center}#ctl .sp4{grid-column:span 4}
+#ctl select,#ctl button,#ctl input{font-size:1.4vh;padding:.35vh .3vw;min-width:0;width:100%;box-sizing:border-box}
+#ctl input[type=checkbox]{width:auto}
+
+.r textarea.xe{grid-column:2/-1;height:38px}.xv{font:12px Arial;display:flex;align-items:center;gap:4px;color:#00e676}
+</style><link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet"></head><body>
+<div id="start"><h1>🎓 QUIZ INFORMATIQUE LIVE</h1><p>PROFESSEUR J3 — 20 s par question — 4 choix — Top 5 + classement</p>
+<button id="go">▶ LANCER LE LIVE (sans fin)</button>
+<p>Capture cette fenêtre dans TikTok LIVE Studio (Capture de fenêtre/écran) • F = plein écran • P = pause • H = cacher les commandes</p></div>
+<div id="stage">
+<div id="top"><div>🎓 <b>PROFESSEUR J3</b></div><div id="clock">⏱ 0:00:00</div><div>📱 A B C D + #1…#10 • ✅ +1 • ❌ −1 • ⏭ 0</div></div>
+<div id="main"><div id="qnum">…</div><div id="q">Prépare-toi !</div>
+<div id="bar"><div id="fill"></div><div id="sec"></div></div><div id="ch"></div></div>
+<div id="side"><div class="box" id="lb" style="display:none"><h3>🏆 CLASSEMENT</h3></div><div id="ctl"><b style="color:#ffd400" title="H = afficher le classement à la place du panneau">🎛 ANIMATEUR</b><label class="t3" style="color:#fff"><input type="checkbox" id="demo"> démo</label>
+<select id="mode" class="full"><option value="qcm">Mode : QCM 4 choix</option><option value="open">Mode : Sans choix</option><option value="host">Mode : Animateur seul</option></select>
+<select id="dom"><option value="">Domaine : Tous</option></select><select id="lvl"><option value="0">Niveau : Tous</option><option value="1">🟢 Facile</option><option value="2">🟡 Moyen</option><option value="3">🔴 Difficile</option></select>
+<select id="act" class="full"><option value="0">🎯 Cible : aucune</option></select>
+<button id="bok" style="background:#00e676">✅ Bonne +1 (G)</button><button id="bko" style="background:#ff5252">❌ Mauvaise −1 (M)</button>
+<button id="bve" style="background:#ffd400">🔍 Vérifier (V)</button><button id="bsk" style="background:#40c4ff">⏭ Passer 0 (N)</button>
+<button id="bhq" class="full" style="background:#e040fb">🎤 Poser une question (Q)</button>
+<button id="tm" class="s1" title="Moins de temps par question">−5</button><input id="tv" type="number" min="5" max="300" class="t3" title="Temps par question (secondes)"><button id="tp" class="s1" title="Plus de temps par question">+5</button><button id="tx" class="t3" title="Ajoute 10 secondes à la question en cours">⏱ +10 s</button><button id="txm" class="t3" title="Retire 10 secondes à la question en cours">⏱ −10 s</button><button id="bnl" class="t3" title="T : pas de chrono, la question reste jusqu'à Valider"></button><button id="bman" class="t3" title="A : tu lances chaque question toi-même"></button><button id="bbk" class="full" style="background:#ffd400;color:#000" title="B : revenir à la question précédente (sans points)">◀ Question précédente (B)</button><button id="bgo" class="sp4" style="background:#00e5ff;color:#000" title="Espace : pendant la question = révéler la réponse ; sinon = question suivante">▶ Valider / Suivante (Espace)</button>
+<button id="bsnd" class="t3"></button><button id="bmus" class="t3"></button><button id="bvox" class="t3"></button>
+<button id="rst" class="t3">🔄 Reset</button><button id="bl" class="sp4">📚 Bibliothèque / Podiums (L)</button>
+<input id="in" class="sp4" placeholder="pseudo:A (test)"><button id="add" class="t3">Envoyer</button></div>
+<div class="box" id="t5"><h3>⚡ TOP 5 RAPIDES</h3></div><div class="box" id="feed"></div></div>
+<div id="pods"></div>
+<div id="bot"><span>🔔 ABONNEZ-VOUS chez le PROFESSEUR J3 ! ❤️ Likez, partagez, commentez A B C ou D ! 🔔 ABONNEZ-VOUS chez le PROFESSEUR J3 !</span></div>
+</div>
+<div id="msg"></div>
+<div id="hq" style="display:none;position:fixed;left:1vw;bottom:13vh;width:44vw;z-index:15;background:#0b1030;border:2px solid #e040fb;border-radius:10px;padding:10px;font:14px Arial;color:#fff"><b>🎤 Question de l'animateur</b>
+<textarea id="hqq" rows="2" style="width:98%" placeholder="Ta question"></textarea>
+<input id="hqa" placeholder="✅ Bonne réponse" style="width:98%">
+<div>Fausses réponses — laisse vide pour une question SANS choix :</div>
+<input id="hqb" placeholder="Fausse 1"><input id="hqc" placeholder="Fausse 2"><input id="hqd" placeholder="Fausse 3"><input id="hqe" placeholder="💡 Explication (facultatif)" style="width:98%">
+<div>⏱ <input id="hqt" type="number" min="0" placeholder="temps (s)" style="width:90px"> <select id="hql"><option value="2">🟡 Moyen</option><option value="1">🟢 Facile</option><option value="3">🔴 Difficile</option></select> <select id="hqm"></select> <select id="hqp"></select> <label><input type="checkbox" id="hqs"> ajouter à la bibliothèque</label></div>
+<button id="hqgo" style="background:#e040fb;padding:6px 12px">▶ Poser maintenant</button> <button id="hqx" style="padding:6px 12px">Fermer</button></div>
+<div id="modal"><div style="display:flex;gap:8px;align-items:center"><button id="tq">📚 Questions</button><button id="tpd">🏁 Podiums &amp; temps</button><span id="lcount" style="flex:1"></span><button id="cl">✖ Fermer</button></div>
+<div id="mq" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:6px">
+<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input id="fl" placeholder="🔍 rechercher" style="flex:1"><select id="fd" title="Vérifier les questions domaine par domaine"></select><select id="fv"><option value="">Toutes</option><option value="n">À vérifier</option><option value="o">✔ Vérifiées</option><option value="w">⚠ Incomplètes</option></select><button id="vall" title="Marque comme vérifiées toutes les questions complètes du filtre en cours">✔ Tout vérifier (filtre)</button><button id="vnone" title="Décoche la vérification du filtre en cours">↺ Décocher (filtre)</button><button id="pv">◀</button><span id="pgn"></span><button id="nx">▶</button><button id="cln">🧹 Supprimer les incomplètes</button><button id="ad">➕ Ajouter</button><button id="gn">⚙️ Générer ~1000 (binaire/hexa/bits)</button><button id="pk">📥 Pack PDF « Programmation »</button><button id="pall">📚 TOUT charger (1 clic)</button><button id="pk3">📥 Pack Sécurité + Web + IA + Matériel</button><button id="pk2">📥 Pack PDF « Réseaux + Systèmes + Bases de données »</button></div>
+<div id="lbody"></div>
+<div style="display:flex;gap:6px"><textarea id="imp" rows="3" style="flex:1" placeholder="Colle ici ton PDF au format Q: … R: … (les fausses réponses sont créées automatiquement), ou une question par ligne → question;bonne;fausse1;fausse2;fausse3;temps(optionnel)  — ou un tableau JSON. La 1re réponse est toujours la bonne."></textarea><div style="display:flex;flex-direction:column;gap:4px"><button id="im">⬆ Importer</button><button id="ex">⬇ Exporter ici</button></div></div></div>
+<div id="mp" style="display:none;flex:1;overflow:auto"><p>⏱ Temps par défaut (secondes) : <input id="tg" type="number" min="5" style="width:70px"> <small>(modifiable aussi question par question)</small></p><p>Temps par niveau en secondes (0 = temps par défaut) : 🟢 <input id="t1" type="number" min="0" style="width:60px"> 🟡 <input id="t2" type="number" min="0" style="width:60px"> 🔴 <input id="t3" type="number" min="0" style="width:60px"></p><div id="pe"></div><button id="rs">🔄 Remise à zéro des scores</button> <button id="rq">📚 Recharger toutes les questions intégrées</button></div></div>
+
+<script>
+const Q0=[
+["Que signifie CPU ?","Unité centrale de traitement","Carte de périphérique unique","Processeur de page utilisateur","Contrôleur de port universel"],
+["Quelle unité mesure la fréquence d'un processeur ?","Le gigahertz","Le gigaoctet","Le watt","Le pixel"],
+["Combien de bits dans un octet ?","8","4","16","10"],
+["Que signifie RAM ?","Mémoire vive","Mémoire morte","Disque rapide","Réseau local"],
+["Que signifie HTML ?","HyperText Markup Language","High Tech Machine Language","Hyper Transfer Mode Link","Home Tool Markup Level"],
+["Quel langage donne le style aux pages web ?","CSS","SQL","C++","PHP"],
+["Quel langage est utilisé pour interroger une base de données ?","SQL","HTML","CSS","Python"],
+["Que signifie IP dans adresse IP ?","Internet Protocol","Internal Program","Input Port","Image Processing"],
+["Quel protocole sécurise les sites web ?","HTTPS","FTP","SMTP","DHCP"],
+["Que signifie WWW ?","World Wide Web","World Window Wire","Web Wide Work","Wireless World Web"],
+["Quel système d'exploitation est open source ?","Linux","Windows","macOS","iOS"],
+["Que veut dire SSD ?","Solid State Drive","Super Speed Disk","System Storage Device","Simple Sector Data"],
+["Quel composant exécute les calculs graphiques ?","Le GPU","Le BIOS","L'alimentation","Le ventilateur"],
+["Quel est le système de numération des ordinateurs ?","Le binaire","Le romain","Le décimal pur","L'alphabétique"],
+["Quel langage porte le nom d'un serpent ?","Python","Java","Ruby","Swift"],
+["Que fait un pare-feu (firewall) ?","Filtre le trafic réseau","Refroidit le processeur","Sauvegarde les fichiers","Compresse les images"],
+["Que signifie DNS ?","Domain Name System","Digital Network Service","Data Node Server","Direct Name Signal"],
+["Quelle extension désigne un fichier image compressé courant ?",".jpg",".exe",".sql",".bat"],
+["Qu'est-ce qu'un virus informatique ?","Un programme malveillant","Un composant matériel","Un navigateur web","Un câble réseau"],
+["Que signifie USB ?","Universal Serial Bus","United System Board","Ultra Speed Byte","Universal Storage Box"],
+["Quel est le rôle d'un routeur ?","Diriger les paquets entre réseaux","Stocker des fichiers","Afficher des images","Imprimer des documents"],
+["Combien font 2 puissance 10 ?","1024","1000","512","2048"],
+["Quelle structure de données fonctionne en LIFO ?","La pile (stack)","La file (queue)","Le tableau trié","L'arbre binaire"],
+["Quelle structure de données fonctionne en FIFO ?","La file (queue)","La pile (stack)","Le graphe","La table de hachage"],
+["Que signifie IA ?","Intelligence Artificielle","Interface Avancée","Internet Automatique","Instruction Analogique"],
+["Que signifie LAN ?","Réseau local","Réseau mondial","Réseau sans fil public","Réseau satellite"],
+["Quel port est utilisé par défaut par HTTP ?","80","25","443","21"],
+["Quel port est utilisé par défaut par HTTPS ?","443","80","22","3306"],
+["Que signifie PHP ?","PHP: Hypertext Preprocessor","Personal Home Program","Public Host Protocol","Private HTML Page"],
+["Quel langage est utilisé pour les applications Android natives (historique) ?","Java","Perl","COBOL","Fortran"],
+["Quelle commande Linux liste les fichiers ?","ls","cd","rm","pwd"],
+["Quelle commande Linux change de dossier ?","cd","ls","cp","cat"],
+["Qu'est-ce qu'un bug ?","Une erreur dans un programme","Un câble défectueux","Un virus matériel","Une mise à jour"],
+["Que signifie Wi-Fi ?","Technologie de réseau sans fil","Wide Fiber","Wire Fidelity","Web Filter"],
+["Quel format de fichier est un document portable ?","PDF","MP3","ISO","DLL"],
+["Quel est le rôle du BIOS ?","Démarrer et initialiser le matériel","Naviguer sur le web","Compresser des fichiers","Protéger contre les virus"],
+["Qu'est-ce que le cloud computing ?","Services accessibles via Internet","Un disque dur externe","Un type de processeur","Un écran tactile"],
+["Que fait un compilateur ?","Traduit le code source en code machine","Efface les virus","Ouvre les ports","Dessine les interfaces"],
+["Que signifie SQL ?","Structured Query Language","Simple Quick Link","System Query Logic","Stored Query List"],
+["Qu'est-ce que le phishing ?","Une arnaque par faux messages","Un type de processeur","Un langage de script","Un protocole réseau"],
+["Qu'est-ce que l'authentification à deux facteurs ?","Deux preuves d'identité","Deux mots de passe identiques","Deux écrans","Deux antivirus"],
+["Que signifie GUI ?","Interface graphique utilisateur","General User Input","Global Unit Index","Grid Utility Item"],
+["Quel est le plus grand : Mo ou Go ?","Go","Mo","Ils sont égaux","Ko"],
+["Quel langage est utilisé pour rendre les pages web interactives ?","JavaScript","SQL","Bash","Assembleur"],
+["Que signifie PC ?","Ordinateur personnel","Processeur central","Port de connexion","Programme codé"],
+["Qui est considéré comme le père du web ?","Tim Berners-Lee","Bill Gates","Steve Jobs","Alan Turing"],
+["Qui a posé les bases de l'informatique théorique avec sa machine ?","Alan Turing","Elon Musk","Mark Zuckerberg","Linus Torvalds"],
+["Qui a créé le noyau Linux ?","Linus Torvalds","Dennis Ritchie","Guido van Rossum","Bjarne Stroustrup"],
+["Qu'est-ce qu'un algorithme ?","Une suite d'instructions pour résoudre un problème","Un virus","Un écran","Un câble"]
+];
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const LIVE=4*3600*1000,L='ABCD',scores={},joinQ=[],teams={},used=new Set();
+let Q=Q0.map(r=>({q:r[0],a:r.slice(1),t:0})),T=20,TL=[0,0,0,0],pods=Array.from({length:10},(_,i)=>({n:'Podium '+(i+1),c:'',s:0}));
+try{const d=JSON.parse(localStorage.getItem('j3quiz'));if(d){if(d.Q&&d.Q.length)Q=d.Q;T=d.T||20;if(d.TL)TL=d.TL;if(d.pods)pods=d.pods}}catch(e){}
+let st;function save(){clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem('j3quiz',JSON.stringify({Q,T,TL,pods}))}catch(e){}},400)}
+let cycle=0,n=0,state='idle',ans={},t0=0,paused=false,AC,mg,t_live;
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[<>&]/g,'');
+// ---- voix
+const voice=()=>speechSynthesis.getVoices().find(v=>v.lang.startsWith('fr'));
+function say(t){if(!VOX){try{speechSynthesis.cancel()}catch(e){}return sleep(Math.min(2500,t.length*35))}return new Promise(r=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.voice=voice()||null;u.rate=1.02;u.pitch=1.1;
+let d=0;const f=()=>{if(!d){d=1;r()}};u.onend=f;u.onerror=f;setTimeout(f,Math.max(3000,t.length*95));speechSynthesis.speak(u)}catch(e){r()}})}
+// ---- sons
+function noiseBurst(t,dur,vol){const b=AC.createBuffer(1,AC.sampleRate*dur,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
+const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;const g=AC.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t)}
+function applause(sec=3){if(!SND)return;const t=AC.currentTime;for(let i=0;i<sec*14;i++)noiseBurst(t+i*(1/14)+Math.random()*.05,.08,.35)}
+function beep(f,d=.12){if(!SND)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='square';g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
+function music(){mg=AC.createGain();mg.gain.value=MUS?0.07:0;mg.connect(AC.destination);
+[55,82.4,110,130.8].forEach((f,i)=>{const o=AC.createOscillator(),l=AC.createBiquadFilter();o.type=i%2?'sawtooth':'triangle';o.frequency.value=f;l.type='lowpass';l.frequency.value=500;
+const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.05+i*.03;lg.gain.value=200;lfo.connect(lg);lg.connect(l.frequency);lfo.start();o.connect(l);l.connect(mg);o.start()});
+const seq=[110,130.8,164.8,130.8,110,98,110,146.8];let k=0;
+setInterval(()=>{if(paused)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='sine';o.frequency.value=seq[k++%8]*2;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.55)},500)}
+// ---- UI
+function flash(t,ms=2500){const m=$('msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',ms)}
+function feed(u,t){const f=$('feed');const d=document.createElement('div');d.innerHTML='<b>'+esc(u)+'</b> : '+esc(t).slice(0,40);f.appendChild(d);while(f.children.length>7)f.firstChild.remove()}
+function board(){const a=Object.entries(scores).sort((x,y)=>y[1]-x[1]).slice(0,10);$('lb').innerHTML='<h3>🏆 CLASSEMENT</h3>'+a.map((e,i)=>`<div><span>${['🥇','🥈','🥉'][i]||i+1+'.'} ${esc(e[0]).slice(0,14)}</span><span>${e[1]}</span></div>`).join('')}
+function top5(l){$('t5').innerHTML='<h3>⚡ TOP 5 RAPIDES</h3>'+l.map((e,i)=>`<div><span>${i+1}. ${esc(e[0]).slice(0,14)}</span><span>${(e[1].t/1000).toFixed(1)}s</span></div>`).join('')}
+// ---- commentaires
+function onComment(u,txt){feed(u,txt);txt=String(txt);const tm=txt.match(/[#!](\d{1,2})\b/);if(tm&&tm[1]>=1&&tm[1]<=10)teams[u]=+tm[1];txt=txt.replace(/[#!]\d{1,2}\b/,'');if(state!=='question'||ans[u])return;
+if(isOpenQ){if(match(txt,curAns))ans[u]={ok:true,t:Date.now()-t0};return}
+const m=String(txt).trim().toUpperCase().match(/^([ABCD1-4])(?![A-Z])/);if(!m)return;
+const c=isNaN(m[1])?L.indexOf(m[1]):m[1]-1;ans[u]={c,t:Date.now()-t0}}
+$('add').onclick=()=>{const v=$('in').value.split(':');if(v.length>1)onComment(v[0].trim(),v[1]);$('in').value=''};
+$('in').onkeydown=e=>{if(e.key==='Enter')$('add').click();e.stopPropagation()};
+function bridge(){try{const w=new WebSocket('ws://localhost:8765');w.onmessage=e=>{const d=JSON.parse(e.data);if(d.type==='join')joinQ.push(d.user);else onComment(d.user,d.comment)};w.onclose=()=>setTimeout(bridge,5000);w.onerror=()=>{}}catch(e){}}
+setInterval(()=>{if($('demo').checked&&state==='question'){const u='Viewer'+(Math.random()*40|0);onComment(u,'#'+(1+Math.random()*10|0)+' '+L[Math.random()*4|0])}},700);
+// ---- boucle
+let HIST=[],HI=-1,REPLAY=-1,cur_dur=0,NL=false,MAN=false,skipQ=false,early=false,LV=0,DOM='',MODE='qcm',SND=true,MUS=true,VOX=true,hq=null,isOpenQ=false,curAns='',cur=0,extra=0;
+async function wait(ms){const e=Date.now()+ms;while((Date.now()<e&&!skipQ)||paused)await sleep(100)}
+async function round(){
+if(MAN&&n>0&&!hq&&MODE!=='host'){state='idle';$('qnum').textContent='⏸ MODE MANUEL — appuie sur Espace / ▶ pour la question suivante';while((!skipQ&&!hq)||paused)await sleep(100)}
+if(!Q.length){flash('Bibliothèque vide !');await wait(2000);return}
+let q,rev=false;if(hq){q=hq;hq=null;if(REPLAY>=0){rev=true;HI=REPLAY;REPLAY=-1}}else{
+if(MODE==='host'){$('q').textContent="🎤 L'animateur prépare sa question…";$('ch').innerHTML='';state='idle';await sleep(400);return}
+const base=Q.filter(x=>okQ(x)&&(!LV||x.l===LV)&&(!DOM||x.d===DOM)&&(MODE!=='open'||x.a[0].split(/\s+/).length<=3));if(!base.length){flash('Aucune question avec ces filtres');await wait(2000);return}
+let av=base.filter(x=>!used.has(x));if(!av.length){base.forEach(x=>used.delete(x));av=base.slice();if(n>0)cycle++}
+let pl=av;if(!DOM){const ds=[...new Set(av.map(x=>x.d))];const dd=ds[Math.random()*ds.length|0];pl=av.filter(x=>x.d===dd)}
+q=pl[Math.random()*pl.length|0];used.add(q)}
+const DUR=cur_dur=q.t||TL[q.l||2]||T,isOpen=q.host?q.a.length!==4:MODE==='open';
+const ch=isOpen?[]:sh(q.a.map((t,i)=>({t,ok:i==0}))),right=ch.findIndex(x=>x.ok);if(!rev){n++;HIST.push({q:q,open:isOpen});if(HIST.length>300)HIST.shift();HI=HIST.length-1}ans={};isOpenQ=isOpen;curAns=q.a[0];
+const av2=$('act').value;if(av2==='r'||av2==='t'){const pl=pods.map((p,i)=>i).filter(i=>pods[i].n!=='Podium '+(i+1)||pods[i].c),L2=pl.length?pl:pods.map((p,i)=>i);
+if(av2==='r')cur=L2[Math.random()*L2.length|0]+1;else{const nx=L2.find(i=>i+1>cur);cur=(nx===undefined?L2[0]:nx)+1}}
+const tgn=tg(),pre=tgn?'Question pour '+(pods[tgn-1].n||'Podium '+tgn)+' ! ':'';drawPods();if(tgn)flash('🎯 '+flag(pods[tgn-1].c)+' '+(pods[tgn-1].n||'Podium '+tgn),1600);
+$('qnum').textContent='Question '+n+(cycle?' (cycle '+(cycle+1)+')':'')+' • '+['','🟢 FACILE','🟡 MOYEN','🔴 DIFFICILE'][q.l||2]+(q.d?' • 🌐 '+q.d:'')+(isOpen?' • 💬 SANS CHOIX':'')+(tgn?' • 🎯 POUR : '+flag(pods[tgn-1].c)+' '+(pods[tgn-1].n||'Podium '+tgn):'');$('q').textContent=q.q;if(rev)$('qnum').textContent='🔁 RETOUR ARRIÈRE (sans points) • '+(HI+1)+'/'+HIST.length+' • '+(q.d||'');
+$('ch').innerHTML=isOpen?'<div class="c" style="grid-column:1/3;justify-content:center;text-align:center;font-size:6.5vh">💬 Écris ta réponse dans les commentaires !</div>':ch.map((x,i)=>`<div class="c" id="c${i}"><i>${L[i]}</i>${esc(x.t)}</div>`).join('');$('t5').innerHTML='<h3>⚡ TOP 5 RAPIDES</h3>';
+if(joinQ.length){const j=[...new Set(joinQ.splice(0))].slice(0,3);say('Bienvenue '+j.join(', ')+' !');}
+state='question';t0=Date.now();skipQ=false;early=false;extra=0;
+const talk=say(pre+(isOpen?q.q+' ... Écris ta réponse dans les commentaires !':q.q+' ... A : '+ch[0].t+' ... B : '+ch[1].t+' ... C : '+ch[2].t+' ... D : '+ch[3].t));
+let last=99;while(true){if(paused){t0+=100;await sleep(100);continue}
+const el=(Date.now()-t0)/1000,rem=NL?DUR+extra:Math.max(0,DUR+extra-el);$('fill').style.width=rem/(DUR+extra)*100+'%';$('sec').textContent=NL?'∞ sans limite — Espace pour valider':Math.ceil(rem)+' s';
+if(!NL&&rem<=5&&Math.ceil(rem)!==last){last=Math.ceil(rem);if(rem>0)beep(rem<=2?900:600)}
+if(rem<=0||early||skipQ)break;await sleep(80)}
+if(skipQ){skipQ=false;state='idle';speechSynthesis.cancel();await sleep(300);return}early=false;state='reveal';speechSynthesis.cancel();beep(300,.4);
+if(isOpen)$('ch').innerHTML='<div class="c ok" style="grid-column:1/3;justify-content:center;text-align:center;font-size:6.5vh">✅ '+esc(q.a[0])+'</div>';else ch.forEach((x,i)=>$('c'+i).classList.add(x.ok?'ok':'no'));
+const good=Object.entries(ans).filter(e=>isOpen?e[1].ok:e[1].c===right).sort((a,b)=>a[1].t-b[1].t),bonus=[10,8,6,4,2];
+const pt=(u,p)=>{scores[u]=(scores[u]||0)+p;const k=teams[u];if(k&&pods[k-1])pods[k-1].s+=p};if(!rev){good.forEach(e=>pt(e[0],1));if(!isOpen)Object.entries(ans).filter(e=>e[1].c!==right).forEach(e=>pt(e[0],-1))}drawPods();save();
+top5(rev?[]:good.slice(0,5));board();if(!rev)applause(3);
+const okL=isOpen?'':L[right]+' : ',okT=isOpen?q.a[0]:ch[right].t;flash('✅ '+okL+okT,3500);
+let s='La bonne réponse est '+okL+okT+'.';
+if(rev){}else if(good.length)s+=' Bravo à '+good.slice(0,5).map(e=>e[0]).join(', ')+' ! Applaudissements !';else s+=' Personne n\'a trouvé, courage !';
+await say(s);
+if(n%5==0)await say('Si tu aimes le live, abonne-toi chez le Professeur J 3, et partage avec tes amis !');
+await wait(4000)}
+async function main(){
+await say('Bonjour et bienvenue à tous dans le live du Professeur J 3 ! Aujourd\'hui, quiz cent pour cent informatique. Écris A, B, C ou D dans les commentaires. Tape dièse un à dièse dix pour rejoindre le podium de ton choix. Bonne réponse, plus un point. Mauvaise réponse, moins un point. Les cinq plus rapides à trouver la bonne réponse seront applaudis. Abonne-toi chez le Professeur J 3, et c\'est parti !');
+flash('🔔 ABONNE-TOI chez le PROFESSEUR J3 🔔',3000);await wait(1500);
+while(true){await round()}
+state='end';const a=Object.entries(scores).sort((x,y)=>y[1]-x[1]).slice(0,3).map(e=>e[0]);
+$('q').textContent='🏆 MERCI ! FIN DU LIVE 🏆';applause(5);
+await say('Le live est terminé ! Félicitations au podium : '+a.join(', ')+'. Merci à tous, abonnez-vous chez le Professeur J 3 et à bientôt !')}
+$('go').onclick=()=>{AC=new(window.AudioContext||window.webkitAudioContext)();music();$('start').style.display='none';
+try{document.documentElement.requestFullscreen()}catch(e){}
+t_live=Date.now();setInterval(()=>{const r=(Date.now()-t_live)/1000|0;$('clock').textContent='⏱ '+(r/3600|0)+':'+String(r%3600/60|0).padStart(2,'0')+':'+String(r%60).padStart(2,'0')},1000);
+bridge();board();drawPods();main()};
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();
+if(k==='l')openM();if(k==='1')$('bsnd').click();if(k==='2')$('bmus').click();if(k==='3')$('bvox').click();if(k==='t')$('bnl').click();if(k==='b')$('bbk').click();if(k==='a')$('bman').click();if(e.code==='Space'){e.preventDefault();try{document.activeElement.blur()}catch(x){}$('bgo').click()}if(k==='q')$('bhq').click();if(k==='g')$('bok').click();if(k==='m')$('bko').click();if(k==='v')$('bve').click();if(k==='n')$('bsk').click();
+if(k==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+if(k==='p'){paused=!paused;paused?AC.suspend():AC.resume();flash(paused?'⏸ PAUSE':'▶ REPRISE',1200)}
+if(k==='h'){const hid=$('ctl').style.display==='none';$('ctl').style.display=hid?'grid':'none';$('lb').style.display=hid?'none':'block'}});
+let dn;try{dn=new Intl.DisplayNames(['fr'],{type:'region'})}catch(e){}
+const C=('AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW GP MQ GF RE YT NC PF HK MO TW PR EU').split(' ').map(c=>{let n=c;try{n=c==='EU'?'Union européenne':dn.of(c)}catch(e){}return[c,n]}).sort((a,b)=>a[1].localeCompare(b[1],'fr'));
+const flag=c=>c?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):'🏳️',ea=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const tg=()=>{const v=$('act').value;return v==='r'||v==='t'?cur:(+v||0)};
+const tOpts=()=>'<option value="0">🎯 Cible : aucune</option><option value="r">🎲 Au hasard</option><option value="t">↻ Chacun son tour</option>'+pods.map((p,i)=>`<option value="${i+1}">#${i+1} ${ea(p.n)}</option>`).join('');
+function fillAct(){const a=$('act'),v=a.value,h=$('hqp'),w=h.value;a.innerHTML=tOpts();a.value=v||'0';h.innerHTML='<option value="">Cible : inchangée</option>'+tOpts();h.value=w}
+function buzz(){if(!SND)return;const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.value=110;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.6)}
+function judge(ok){if(!AC)return;const k=tg(),m=$('msg');ok?applause(2):buzz();
+if(k&&pods[k-1]){pods[k-1].s+=ok?1:-1;drawPods();save()}
+m.style.color=ok?'#00e676':'#ff1744';flash(ok?'✅ BONNE RÉPONSE +1':'❌ MAUVAISE RÉPONSE −1',1800);setTimeout(()=>m.style.color='#ffd400',1900);
+if(VOX)try{const u=new SpeechSynthesisUtterance(ok?'Bonne réponse ! Bravo !':'Mauvaise réponse, dommage !');u.lang='fr-FR';u.voice=voice()||null;speechSynthesis.speak(u)}catch(e){}}
+$('lvl').onchange=e=>{LV=+e.target.value};$('bok').onclick=()=>judge(true);$('bko').onclick=()=>judge(false);
+$('bve').onclick=()=>{if(state==='question')early=true};
+$('bsk').onclick=()=>{skipQ=true;speechSynthesis.cancel();flash('⏭ QUESTION PASSÉE • 0 point',1500)};
+function drawPods(){fillAct();const mx=Math.max(...pods.map(p=>p.s));$('pods').innerHTML=pods.map((p,i)=>{const c=C.find(x=>x[0]===p.c);return `<div class="pod${mx>0&&p.s===mx?' lead':''}${tg()===i+1?' tgt':''}"><small>#${i+1}${tg()===i+1?' 🎯':''}</small><div class="f">${flag(p.c)}</div><span class="nm">${esc(p.n||'—').slice(0,14)}</span><small>${c?c[1]:''}</small><b>${p.s}</b></div>`}).join('')}
+let pg=0,flt='',fdom='',fver='';
+function flist(){return Q.map((x,i)=>[x,i]).filter(([x])=>(!flt||(x.q+x.a.join(' ')).toLowerCase().includes(flt))&&(!fdom||x.d===fdom)&&(fver===''||(fver==='n'?!x.v:fver==='o'?!!x.v:!okQ(x))))}
+function fillFd(){const a=$('fd');if(!a)return;a.innerHTML='<option value="">Domaine : Tous ('+Q.filter(x=>x.v).length+'/'+Q.length+' vérifiées)</option>'+DOMS.map(d=>{const l=Q.filter(x=>x.d===d),b=l.filter(x=>!okQ(x)).length;return `<option value="${d}">${d} — ${l.filter(x=>x.v).length}/${l.length} vérifiées${b?' • ⚠'+b:''}</option>`}).join('');a.value=fdom}
+function lib(){fillDom();fillFd();$('fv').value=fver;const l=flist(),pn=Math.max(1,Math.ceil(l.length/30));pg=Math.min(pg,pn-1);
+$('lbody').innerHTML=l.slice(pg*30,pg*30+30).map(([x,i])=>`<div class="r" data-i="${i}" style="${okQ(x)?(x.v?'outline:2px solid #00e676':''):'outline:2px solid #ff5252'}"><textarea data-f="q">${ea(x.q)}</textarea>`+[0,1,2,3].map(k=>`<input data-f="${k}" value="${ea(x.a[k]||'')}" placeholder="${k?'Fausse':'✅ Bonne'}">`).join('')+`<input data-f="t" type="number" min="5" value="${x.t||''}" placeholder="${T}s"><select data-f="l">${[1,2,3].map(v=>`<option value="${v}"${(x.l||2)===v?' selected':''}>${['','🟢 Facile','🟡 Moyen','🔴 Difficile'][v]}</option>`).join('')}</select><select data-f="d">${DOMS.map(d=>`<option${x.d===d?' selected':''}>${d}</option>`).join('')}</select><button data-d>🗑</button><label class="xv"><input type="checkbox" data-f="v"${x.v?' checked':''}> ✔ Vérifiée</label><textarea data-f="e" class="xe" placeholder="💡 Explication / rôle (visible uniquement ici, dans la bibliothèque)">${ea(x.e||'')}</textarea></div>`).join('');
+$('pgn').textContent=(pg+1)+'/'+pn;$('lcount').innerHTML='<b>'+Q.length+' / 4000</b> ✔'+Q.filter(x=>x.v).length+' vérifiées 🟢'+Q.filter(x=>x.l===1).length+' 🟡'+Q.filter(x=>x.l===2).length+' 🔴'+Q.filter(x=>x.l===3).length+(Q.some(x=>!okQ(x))?' ⚠ '+Q.filter(x=>!okQ(x)).length+' incomplètes (non jouées)':'')+' <span style="display:inline-block;width:200px;height:10px;background:#333;vertical-align:middle"><span style="display:block;height:10px;width:'+Math.min(100,Q.length/40)+'%;background:#00e676"></span></span>'}
+$('lbody').oninput=e=>{const r=e.target.closest('.r'),x=Q[r.dataset.i],f=e.target.dataset.f;if(f==='q')x.q=e.target.value;else if(f==='t')x.t=+e.target.value||0;else if(f==='l')x.l=+e.target.value;else if(f==='d')x.d=e.target.value;else if(f==='e')x.e=e.target.value;else if(f==='v'){x.v=e.target.checked;r.style.outline=x.v?'2px solid #00e676':'';fillFd()}else x.a[+f]=e.target.value;save()};
+$('lbody').onclick=e=>{if(e.target.dataset.d!==undefined){Q.splice(e.target.closest('.r').dataset.i,1);save();lib()}};
+$('fd').onchange=e=>{fdom=e.target.value;pg=0;lib()};$('fv').onchange=e=>{fver=e.target.value;pg=0;lib()};
+$('vall').onclick=()=>{const l=flist().filter(([x])=>okQ(x));if(!l.length){alert('Aucune question complète dans ce filtre');return}if(!confirm('Marquer '+l.length+' question(s) comme vérifiées ?'))return;l.forEach(([x])=>x.v=true);save();lib()};
+$('vnone').onclick=()=>{const l=flist();if(!l.length||!confirm('Décocher '+l.length+' question(s) ?'))return;l.forEach(([x])=>x.v=false);save();lib()};
+$('fl').oninput=e=>{flt=e.target.value.toLowerCase();pg=0;lib()};$('pv').onclick=()=>{pg=Math.max(0,pg-1);lib()};$('nx').onclick=()=>{pg++;lib()};
+$('cln').onclick=()=>{const n0=Q.length;Q=Q.filter(okQ);save();lib();alert((n0-Q.length)+' question(s) incomplète(s) supprimée(s)')};
+$('ad').onclick=()=>{Q.unshift({q:'',a:['','','',''],t:0,l:2,d:'Général'});flt='';fdom='';fver='';$('fl').value='';pg=0;save();lib()};
+const norm=t=>String(t).toLowerCase().replace(/["«»“”?]/g,'').replace(/\s+/g,' ').trim();
+const SKIP=/open source|le plus utilisé|utilisé par (macos|windows)|commerciale|utilise rpm|commande (top|ps)$|wi-fi|bssid|^que signifie table$|tuple|^que signifie (record|field)$|(ligne|colonne) en bdd|service en os|vitesse|unité de bande|formes normales|types de join|couches dans le modèle tcp|matlab|r en data|remplace c\+\+|quel langage utilise|quel langage compile|index en bdd|master-slave|premier langage/;
+const EASY=/^(html|css|js|sql|cpu|ram|ssd|hdd|usb|pc|ip|http|https|url|vpn|gpu|bios|os|lan|dns|php|ai|ia|gui|api|pdf|gps|led|lcd|hdmi|ftp|ssh|wan|json|xml)$/;
+function lvl(x){const q=norm(x.q),a=x.a[0],aw=a.split(/\s+/).length,t=(q.match(/^que signifie (.+)$/)||[])[1];
+if(/^combien de bits dans \d+ octets/.test(q))return 1;if(/valeurs différentes/.test(q))return 2;
+let m=q.match(/^convertir (\w+) \(?(binaire|hexadécimal)?\)? ?en décimal$/)||q.match(/^convertir (\d+) en (binaire|hexadécimal)$/);
+if(/^convertir/.test(q)){const mb=q.match(/^convertir ([01]+) \(binaire\)/),mh=q.match(/^convertir ([0-9a-f]+) \(hexadécimal\)/),v=mb?parseInt(mb[1],2):mh?parseInt(mh[1],16):+q.match(/\d+/)[0];return /hexa/.test(q)?(v<64?2:3):(v<48?1:v<128?2:3)}
+if(q.startsWith('quel port utilise'))return ['80','443','22','21'].includes(a)?1:['25','53','110','143'].includes(a)?2:3;
+if(q.startsWith('que fait la commande')){const c=q.split(' ').pop();return ['ls','cd','pwd','mkdir','rm','cp','mv','cat'].includes(c)?1:['chown','scp','rsync','cron','curl'].includes(c)?3:2}
+if(t&&EASY.test(t))return 1;if(t)return aw>=4?3:aw===3?2:1;
+return a.length>45?3:2}
+const DOMS=['Programmation','Réseaux','Systèmes','Bases de données','Sécurité','Web','IA','Matériel','Numération','Général'];
+function dom(x){const t=norm(x.q+' '+x.a[0]);
+if(/convertir|binaire|bits|octets|numération/.test(t))return'Numération';
+if(/sql|base de donn|sgbd|nosql/.test(t))return'Bases de données';
+if(/virus|pare-feu|firewall|phishing|chiffr|authentification|malveill|sécur|piratage|rançon/.test(t))return'Sécurité';
+if(/\b(ip|dns|http|https|ftp|ssh|tcp|udp|lan|wan|wifi|wi-fi|routeur|port|réseau|dhcp|vpn|smtp)\b/.test(t))return'Réseaux';
+if(/linux|windows|macos|commande|noyau|shell|ubuntu|bash|système d'exploitation/.test(t))return'Systèmes';
+if(/html|css|web|navigateur|www|site|javascript|php/.test(t))return'Web';
+if(/intelligence artificielle|\bia\b|machine learning|chatbot/.test(t))return'IA';
+if(/cpu|ram|gpu|ssd|hdd|usb|bios|carte|processeur|alimentation|écran|disque|mémoire/.test(t))return'Matériel';
+if(/langage|python|java|compilateur|algorithme|bug|code|variable|boucle|git|pile|file|programm/.test(t))return'Programmation';
+return'Général'}
+const cd=c=>{c=norm(c);return/réseau/.test(c)?'Réseaux':/système/.test(c)?'Systèmes':/base/.test(c)?'Bases de données':/sécur/.test(c)?'Sécurité':/web/.test(c)?'Web':/intelligence/.test(c)?'IA':/matériel/.test(c)?'Matériel':''};
+function fillDom(){const a=$('dom');if(!a)return;const v=a.value;a.innerHTML='<option value="">Domaine : Tous</option>'+DOMS.map(d=>`<option value="${d}">${d} (${Q.filter(x=>x.d===d).length})</option>`).join('');a.value=v}
+const fold=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9+#.]+/g,' ').trim();
+function match(t,a){const x=fold(t),y=fold(a);if(!x||!y)return false;if(x===y)return true;const xs=' '+x+' ',ys=' '+y+' ';if(y.length<=3)return xs.includes(ys);return xs.includes(ys)||(x.length>=4&&ys.includes(xs)&&x.length>=y.length*.6)}
+const okQ=x=>!!(x&&x.q&&String(x.q).trim()&&x.q!=='Nouvelle question'&&Array.isArray(x.a)&&x.a.length===4&&x.a.every(a=>a&&String(a).trim()&&!/^fausse \d$/i.test(String(a).trim())&&String(a).trim()!=='Bonne réponse')&&new Set(x.a.map(a=>String(a).trim().toLowerCase())).size===4);
+function addQ(add){const mp=new Map(Q.map(x=>[norm(x.q),x]));let k=0;add.forEach(x=>{if(!okQ(x))return;const e=mp.get(norm(x.q));if(e){if(x.d)e.d=x.d;return}const it={q:x.q,a:x.a,t:x.t||0,l:x.l||lvl(x),d:x.d||dom(x),e:x.e||autoExp(x)};Q.push(it);mp.set(norm(x.q),it);k++});save();lib();return k}
+function qr(raw){const rows=[],hasCat=/CAT[ÉE]GORIE/i.test(raw);let cat='';
+raw.split('\n').forEach(l=>{l=l.trim();const c=l.match(/CAT[ÉE]GORIE\s*\d*\s*:?\s*([^(]*)/i);if(c&&!/^Q:/.test(l)){cat=c[1].trim();return}
+const m=l.match(/^Q:\s*(.+?)\s+R:\s*(.+)$/);if(!m)return;
+const q=m[1].replace(/"/g,'').trim(),a=m[2].replace(/"/g,'').trim();
+if(a.length>=4&&q.toLowerCase().includes(a.toLowerCase()))return;
+if(SKIP.test(norm(q))||(hasCat&&cat===''))return;
+const qt=m[1],i=qt.indexOf('"'),j=qt.lastIndexOf('"');
+const key=cat+'|'+(i>=0&&j>i?qt.slice(0,i)+'§'+qt.slice(j+1):qt.replace(/\s*\?\s*$/,'').split(' ').slice(0,-1).join(' ')).toLowerCase();
+rows.push({q,a,cat,key,sh:/^\d+$/.test(a)?'n':/^[\d.]+$/.test(a)?'ip':'w'+Math.min(3,a.split(/\s+/).length)+(a.split(/\s+/).every(w=>/^[A-ZÀ-Ý0-9]/.test(w)||/^(and|of|to|from|for|in|on|the|de|la|le|les|du|des|sur|en|et|à|l'.*)$/i.test(w))?'T':'l')})});
+const pick=r=>{const seen=new Set([r.a.toLowerCase()]),out=[];
+const qw=norm(r.q).split(' '),tiers=[];for(let n=Math.min(qw.length-1,5);n>=2;n--){const p=qw.slice(0,n).join(' ')+' ';tiers.push(rows.filter(x=>x!==r&&x.cat===r.cat&&x.sh===r.sh&&(norm(x.q)+' ').startsWith(p)))}
+if(/^\d+$/.test(r.a)){const v=+r.a,pw=v>1&&(v&(v-1))===0,g=(pw?[v*2,v/2,v*4,v/4,v*8]:(v>=1900&&v<2100?[v-1,v+1,v-2,v+2,v+4,v-4]:[v+1,v-1,v*2,v+2,v-2,v+4])).filter(d=>d>=1&&Number.isInteger(d)).map(d=>({a:''+d}));tiers.push(g)}
+tiers.push(rows.filter(x=>x!==r&&x.cat===r.cat&&x.sh===r.sh),rows.filter(x=>x!==r&&x.sh===r.sh),rows.filter(x=>x!==r));
+for(const t of tiers){for(const x of sh(t.slice())){if(out.length>=3)break;const k=x.a.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x.a)}}if(out.length>=3)break}
+return out};
+return rows.map(r=>({q:r.q,a:[r.a,...(EX[r.q]||pick(r))],t:0,d:cd(r.cat)}))}
+$('im').onclick=()=>{const raw=$('imp').value.trim();let add;try{add=/^\s*Q:/m.test(raw)?qr(raw):raw[0]==='['?JSON.parse(raw).map(o=>Array.isArray(o)?{q:o[0],a:o.slice(1,5),t:+o[5]||0}:{q:o.q,a:o.a,t:+o.t||0}):raw.split('\n').map(l=>{const p=l.split(/\t|;|\|/).map(s=>s.trim());return{q:p[0],a:p.slice(1,5),t:+p[5]||0}})}catch(e){alert('Format invalide');return}
+const k=addQ(add);$('imp').value='';alert(k+' ajoutées, '+(add.length-k)+' ignorées (doublons ou incomplètes)')};
+$('ex').onclick=()=>{$('imp').value=Q.map(x=>[x.q,...x.a,x.t||''].join(';')).join('\n')};
+function genQ(){const seen=new Set(Q.map(x=>x.q)),out=[],mk=(q,ok,wr)=>{wr=[...new Set(wr.map(String))].filter(w=>w!==ok);if(wr.length<3||seen.has(q))return;seen.add(q);out.push({q,a:[ok,...sh(wr).slice(0,3)],t:0,d:'Numération'})},H=x=>x.toString(16).toUpperCase();
+for(let v=17;v<256;v++){const b=v.toString(2);mk('Convertir '+v+' en binaire',b,[(v+1).toString(2),(v-1).toString(2),(v^2).toString(2),(v^4).toString(2)]);
+mk('Convertir '+b+' (binaire) en décimal',''+v,[v+1,v-1,v+2,v-2,v^1]);mk('Convertir '+v+' en hexadécimal',H(v),[H(v+1),H(v-1),H(v+16),H(v^8),H(v^1)]);mk('Convertir '+H(v)+' (hexadécimal) en décimal',''+v,[v+1,v-1,v+16,v-16,v+10])}
+for(let k=2;k<=20;k++)mk('Combien de valeurs différentes peut-on coder avec '+k+' bits ?',''+2**k,[2**(k+1),2**(k-1),2**k+2,2**k-2]);
+for(let k=2;k<=64;k++)mk('Combien de bits dans '+k+' octets ?',''+k*8,[k*4,k*16,k*10,k*8+8]);
+return addQ(out)}
+$('gn').onclick=()=>alert(genQ()+' questions générées');
+function openM(){$('modal').style.display='flex';lib();pe()}
+function pe(){$('tg').value=T;[1,2,3].forEach(i=>$('t'+i).value=TL[i]);$('pe').innerHTML=pods.map((p,i)=>`<div style="margin:4px 0">#${i+1} <input data-p="${i}" data-f="n" value="${ea(p.n)}" placeholder="Nom"> <select data-p="${i}" data-f="c"><option value="">🏳️ —</option>${C.map(([c,n])=>`<option value="${c}"${p.c===c?' selected':''}>${flag(c)} ${n} (${c})</option>`).join('')}</select> score <input data-p="${i}" data-f="s" type="number" value="${p.s}" style="width:70px"></div>`).join('')}
+$('pe').oninput=e=>{const p=pods[e.target.dataset.p],f=e.target.dataset.f;p[f]=f==='s'?+e.target.value||0:e.target.value;drawPods();save()};
+[1,2,3].forEach(i=>$('t'+i).oninput=e=>{TL[i]=Math.max(0,+e.target.value||0);save()});
+$('tg').oninput=e=>{T=Math.max(5,+e.target.value||20);$('tv').value=T;save()};
+$('rs').onclick=()=>{pods.forEach(p=>p.s=0);for(const k in scores)delete scores[k];for(const k in teams)delete teams[k];drawPods();board();pe();save()};
+$('bl').onclick=openM;$('cl').onclick=()=>$('modal').style.display='none';
+$('tq').onclick=()=>{$('mq').style.display='flex';$('mp').style.display='none'};$('tpd').onclick=()=>{$('mq').style.display='none';$('mp').style.display='block'};
+const EX={};
+const E0=["Le CPU est le « cerveau » de l'ordinateur : il exécute les instructions des programmes et réalise les calculs.", "La fréquence indique combien de cycles le processeur exécute par seconde : 1 GHz = 1 milliard de cycles par seconde.", "Un octet regroupe 8 bits ; c'est l'unité de base pour mesurer la taille des données (Ko, Mo, Go).", "La RAM stocke temporairement les programmes et les données en cours d'utilisation ; elle s'efface quand on éteint l'ordinateur.", "Le HTML structure le contenu d'une page web grâce à des balises : titres, paragraphes, liens, images.", "Le CSS décrit l'apparence d'une page : couleurs, polices, tailles et mise en page.", "Le SQL permet de créer, lire, modifier et supprimer des données dans une base de données relationnelle.", "Le protocole IP donne une adresse à chaque appareil et achemine les paquets de données à travers les réseaux.", "HTTPS ajoute le chiffrement (TLS) à HTTP : les échanges avec le site ne peuvent pas être lus en route.", "Le World Wide Web est l'ensemble des pages reliées par des liens et accessibles via Internet ; ce n'est pas Internet lui-même.", "Le code de Linux est public : chacun peut le lire, le modifier et le redistribuer, contrairement à Windows ou macOS.", "Un SSD stocke les données dans des puces flash, sans pièce mécanique : il est plus rapide et plus résistant qu'un disque dur classique.", "Le GPU est spécialisé dans les calculs en parallèle : affichage 3D, jeux vidéo et aujourd'hui intelligence artificielle.", "Les circuits électroniques n'ont que deux états (courant ou pas de courant), notés 1 et 0 : c'est le binaire.", "Python est représenté par un serpent, mais son nom vient en réalité de la troupe comique Monty Python. C'est un langage simple et très répandu.", "Le pare-feu analyse les connexions entrantes et sortantes et bloque celles qui ne respectent pas ses règles de sécurité.", "Le DNS est l'annuaire d'Internet : il traduit un nom de site (exemple.com) en adresse IP.", "L'extension .jpg correspond au format JPEG, qui compresse les photos. Un .exe est un programme, un .sql une base de données, un .bat un script.", "Un virus est un logiciel conçu pour nuire ou se propager : il peut voler, détruire ou bloquer des données.", "L'USB est une norme de connexion qui permet de brancher clavier, clé, souris ou téléphone, et de les alimenter.", "Le routeur relie plusieurs réseaux (ton réseau local et Internet, par exemple) et choisit le chemin que prennent les paquets.", "2^10 = 2×2×…×2 (10 fois) = 1024. C'est pourquoi 1 Kio vaut 1024 octets.", "LIFO = Last In, First Out : le dernier élément posé est le premier retiré, comme une pile d'assiettes.", "FIFO = First In, First Out : le premier arrivé est le premier servi, comme une file d'attente.", "L'IA regroupe les techniques qui permettent à une machine d'accomplir des tâches demandant normalement de l'intelligence : comprendre, apprendre, décider.", "Un LAN (Local Area Network) relie des appareils proches les uns des autres : maison, bureau, école.", "Le port 80 est le port standard du web non chiffré (HTTP). Le 25 sert au courrier (SMTP), le 443 à HTTPS, le 21 au FTP.", "Le port 443 est celui de HTTPS, le web chiffré. Le 80 sert à HTTP, le 22 à SSH, le 3306 à MySQL.", "PHP s'exécute sur le serveur pour générer des pages web dynamiques ; son nom est un acronyme récursif : PHP: Hypertext Preprocessor.", "Java a longtemps été le langage officiel d'Android ; aujourd'hui Kotlin est aussi recommandé.", "ls vient de « list » : elle affiche le contenu d'un dossier. cd change de dossier, rm supprime, pwd affiche le dossier courant.", "cd = change directory : elle permet de se déplacer dans l'arborescence des dossiers.", "Un bug est une erreur de conception ou de code qui provoque un comportement inattendu du programme.", "Le Wi-Fi transmet les données par ondes radio, sans câble, entre un appareil et une borne (box ou routeur).", "Le PDF (Portable Document Format) conserve la même mise en page quel que soit l'appareil ou le logiciel utilisé.", "Au démarrage, le BIOS teste et initialise le matériel (processeur, mémoire, disques) puis lance le système d'exploitation.", "Le cloud fournit du stockage et des services hébergés sur des serveurs distants, accessibles par Internet depuis n'importe où.", "Le compilateur traduit le code source écrit par le programmeur en langage machine que le processeur peut exécuter.", "SQL = Structured Query Language, le « langage de requêtes structuré » utilisé pour les bases de données.", "Le phishing (hameçonnage) imite un message de confiance pour te faire donner mots de passe ou données bancaires. Ne clique pas sur les liens suspects.", "Elle combine deux preuves différentes (par exemple mot de passe + code reçu par SMS) : un mot de passe volé ne suffit plus.", "Une interface graphique (fenêtres, icônes, souris) rend l'ordinateur utilisable sans taper de commandes.", "1 Go = 1000 Mo : le gigaoctet est donc plus grand que le mégaoctet. L'ordre croissant est Ko, Mo, Go, To.", "JavaScript s'exécute dans le navigateur et rend les pages dynamiques : menus, animations, formulaires, jeux.", "PC = Personal Computer : un ordinateur conçu pour un usage individuel.", "Tim Berners-Lee a inventé le Web en 1989 au CERN, avec le HTML, le HTTP et les URL.", "Alan Turing a imaginé en 1936 la machine de Turing, modèle théorique de tout ordinateur, et a joué un rôle clé pour déchiffrer Enigma.", "Linus Torvalds a créé le noyau Linux en 1991 ; il est aujourd'hui utilisé dans Android, les serveurs et les supercalculateurs.", "Un algorithme est une recette : des étapes précises et ordonnées qui mènent à un résultat (tri, recherche, calcul)."];
+const EM={};Q0.forEach((r,i)=>{EM[norm(r[0])]=E0[i]});
+const bn=v=>v.toString(2).split('').reverse().map((b,i)=>b==='1'?2**i:0).filter(Boolean).reverse();
+function autoExp(x){const q=norm(x.q),a=String(x.a[0]),T=x.q.replace(/\s*\?\s*$/,'');if(EM[q])return EM[q];let m2;
+if(m2=q.match(/^convertir (\d+) en binaire$/)){const v=+m2[1];return v+' = '+bn(v).join(' + ')+' : on met un 1 pour chaque puissance de 2 utilisée et un 0 sinon, donc '+v+' s\'écrit '+a+' en binaire.'}
+if(m2=q.match(/^convertir ([01]+) \(binaire\) en décimal$/))return 'Chaque bit à 1 vaut une puissance de 2 selon sa position : '+bn(parseInt(m2[1],2)).join(' + ')+' = '+a+'.';
+if(m2=q.match(/^convertir (\d+) en hexadécimal$/)){const v=+m2[1];return v+' ÷ 16 = '+(v>>4)+' reste '+(v&15)+'. En hexadécimal, 10 = A, 11 = B … 15 = F. Donc '+v+' = '+a+'.'}
+if(m2=q.match(/^convertir ([0-9a-f]+) \(hexadécimal\) en décimal$/)){const h=m2[1].toUpperCase();return h+' = '+h.split('').map((c,i)=>parseInt(c,16)+'×'+16**(h.length-1-i)).join(' + ')+' = '+a+'.'}
+if(m2=q.match(/coder avec (\d+) bits/))return 'Chaque bit a 2 états (0 ou 1) : avec '+m2[1]+' bits on obtient 2^'+m2[1]+' = '+a+' combinaisons différentes.';
+if(m2=q.match(/^combien de bits dans (\d+) octets/))return '1 octet = 8 bits, donc '+m2[1]+' × 8 = '+a+' bits.';
+if(m2=q.match(/^quel port utilise (.+)$/))return 'Par défaut, '+T.replace(/^.*utilise\s+/i,'')+' utilise le port '+a+'. Les ports 0 à 1023 sont réservés aux services standards, ce qui permet aux clients de les trouver sans configuration.';
+if(m2=q.match(/^que fait la commande (.+)$/))return 'La commande '+T.replace(/^.*commande\s+/i,'')+' permet de : '+a+'.';
+if(m2=q.match(/^que signifie (.+)$/))return '« '+T.replace(/^que signifie\s+/i,'').replace(/["«»“”]/g,'')+' » signifie « '+a+' ». Connaître la forme complète aide à comprendre le rôle de cette technologie.';
+if(m2=q.match(/^qu['’]est-ce qu(?:e|['’]) ?(.+)$/))return 'Définition : '+T.replace(/^qu['’]est-ce qu(?:e|['’]) ?/i,'')+' → '+a+'.';
+if(m2=q.match(/^quel est le rôle (?:de |d['’]|du |des )?(.+)$/))return 'Rôle de '+T.replace(/^quel est le rôle (?:de |d['’]|du |des )?/i,'')+' : '+a+'.';
+return 'Bonne réponse : « '+a+' ».'+(x.a.length>1?' Les autres propositions ('+x.a.slice(1).join(' ; ')+') sont des erreurs fréquentes.':'')}
+
+const PACK2=`#RÉSEAUX
+IP§Internet Protocol
+TCP§Transmission Control Protocol
+UDP§User Datagram Protocol
+HTTP§HyperText Transfer Protocol
+HTTPS§HTTP Secure
+FTP§File Transfer Protocol
+SSH§Secure Shell
+DNS§Domain Name System
+DHCP§Dynamic Host Configuration Protocol
+LAN§Local Area Network
+WAN§Wide Area Network
+MAN§Metropolitan Area Network
+VPN§Virtual Private Network
+NAT§Network Address Translation
+!Que signifie MAC en réseau ?§Media Access Control
+DMZ§Demilitarized Zone
+IDS§Intrusion Detection System
+IPS§Intrusion Prevention System
+DDoS§Distributed Denial of Service
+DoS§Denial of Service
+MITM§Man In The Middle
+SSL§Secure Sockets Layer
+TLS§Transport Layer Security
+QoS§Quality of Service
+VoIP§Voice over IP
+SIP§Session Initiation Protocol
+RTP§Real-time Transport Protocol
+WPA§Wi-Fi Protected Access
+WEP§Wired Equivalent Privacy
+SSID§Service Set Identifier
+!Que signifie AP en Wi-Fi ?§Access Point
+ADSL§Asymmetric Digital Subscriber Line
+FTTH§Fiber To The Home
+LTE§Long Term Evolution
+GSM§Global System for Mobile
+SIM§Subscriber Identity Module
+IMEI§International Mobile Equipment Identity
+CDN§Content Delivery Network
+CIDR§Classless Inter-Domain Routing
+VLAN§Virtual LAN
+STP§Spanning Tree Protocol
+OSPF§Open Shortest Path First
+BGP§Border Gateway Protocol
+ICMP§Internet Control Message Protocol
+!Que signifie DNS en français ?§Système de noms de domaine§Réseau de noms dynamiques§Service de numéros distants§Protocole de nom direct
+ping§Test de connectivité
+bande passante§Débit max
+latence§Délai de transmission
+jitter§Variation de latence
+packet loss§Perte de paquets
+Ethernet§Technologie réseau filaire
+RJ45§Connecteur réseau
+fibre optique§Transmission par lumière
+Load Balancer§Répartiteur de charge
+Proxy§Intermédiaire réseau
+Reverse Proxy§Proxy inverse
+Subnet§Sous-réseau
+4G§4ème génération mobile
+5G§5ème génération mobile
+%HTTP§80
+%HTTPS§443
+%FTP§21
+%SSH§22
+%SMTP§25
+%DNS§53
+%POP3§110
+%IMAP§143
+%RDP§3389
+%MySQL§3306
+%PostgreSQL§5432
+%MongoDB§27017
+%Redis§6379
+!Combien de bits dans une adresse IPv4 ?§32
+!Combien de bits dans une adresse IPv6 ?§128
+!Combien d'octets dans une adresse IPv4 ?§4
+!Combien de broches possède un connecteur RJ45 ?§8
+!Quelle est l'adresse localhost ?§127.0.0.1
+!Quelle est l'adresse broadcast IPv4 ?§255.255.255.255
+!Quel est le DNS de Google ?§8.8.8.8
+!Quel est le DNS de Cloudflare ?§1.1.1.1
+!Combien de couches dans le modèle OSI ?§7
+!Quelle couche OSI est la 1ère ?§Physique
+!Quelle couche OSI est la 7ème ?§Application
+!Quelle couche OSI gère le routage ?§Réseau
+!Quelle couche OSI gère le transport ?§Transport
+!Que fait un routeur ?§Relie des réseaux
+!Que fait un switch ?§Relie des appareils d'un réseau
+!Que fait un hub ?§Diffuse à tous les ports
+!Que fait un pare-feu ?§Filtre le trafic
+$tracert§Trace la route
+$ipconfig§Affiche la config IP
+$ifconfig§Config interface réseau
+$netstat§Affiche les connexions
+#SYSTÈMES D'EXPLOITATION
+OS§Operating System
+GNU§GNU's Not Unix
+FOSS§Free and Open Source Software
+BIOS§Basic Input Output System
+UEFI§Unified Extensible Firmware Interface
+MBR§Master Boot Record
+GPT§GUID Partition Table
+RAM§Random Access Memory
+ROM§Read Only Memory
+SSD§Solid State Drive
+HDD§Hard Disk Drive
+CPU§Central Processing Unit
+GPU§Graphics Processing Unit
+TPU§Tensor Processing Unit
+NPU§Neural Processing Unit
+SoC§System on Chip
+PCB§Printed Circuit Board
+bash§Bourne Again Shell
+sudo§SuperUser DO
+su§Switch User
+PID§Process ID
+PPID§Parent PID
+VM§Virtual Machine
+cmd§Command Prompt
+Kernel§Noyau
+Shell§Interpréteur de commandes
+root§Superutilisateur
+daemon§Processus en arrière-plan
+systemd§Gestionnaire de services Linux
+init§Premier processus
+TTY§Terminal
+swap§Mémoire virtuelle
+cache§Mémoire rapide
+buffer§Zone tampon
+thread§Fil d'exécution
+process§Programme en exécution
+multi-threading§Plusieurs threads
+multi-processing§Plusieurs processus
+virtualisation§Créer des machines virtuelles
+hyperviseur§Gestionnaire de VM
+container§Environnement isolé
+Docker§Plateforme de conteneurs
+Kubernetes§Orchestrateur de conteneurs
+cluster§Groupe de machines
+node§Nœud
+orchestration§Gestion automatisée
+!Que signifie K8s ?§Kubernetes§Kernel 8 Standard§Kit 8 Services§Kilo 8 Systems
+!Que signifie GUI en système d'exploitation ?§Interface graphique§Interface en ligne de commande§Gestionnaire de fichiers§Pilote de périphérique
+!Que signifie CLI en système d'exploitation ?§Interface en ligne de commande§Interface graphique§Compilateur de code§Pilote réseau
+!Que signifie Pod en K8s ?§Groupe de conteneurs§Groupe de machines§Base de données§Système de fichiers
+!Que signifie master en K8s ?§Nœud principal§Nœud de travail§Groupe de conteneurs§Langage de script
+!Que signifie worker en K8s ?§Nœud de travail§Nœud principal§Groupe de conteneurs§Pare-feu
+!Que signifie page en mémoire ?§Bloc mémoire§Fichier temporaire§Processus en pause§Écran virtuel
+!Quel est le créateur de Windows ?§Microsoft§Apple§Google§Oracle
+!Quel est le créateur de macOS ?§Apple§Microsoft§Google§IBM
+!Quel est le créateur de Linux ?§Linus Torvalds§Bill Gates§Steve Jobs§Tim Berners-Lee
+!En quelle année Linux a-t-il été créé ?§1991
+!Qui a fondé le projet GNU ?§Richard Stallman§Linus Torvalds§Dennis Ritchie§Ken Thompson
+!Quelle distribution Linux est basée sur Debian ?§Ubuntu§Fedora§Red Hat§Arch Linux
+!Quel est le gestionnaire de paquets d'Ubuntu ?§apt
+!Quel est le gestionnaire de paquets de Fedora ?§dnf
+!Quel est le gestionnaire de paquets d'Arch Linux ?§pacman
+!Quel est le noyau de Linux ?§Linux
+!Quel est le noyau de Windows ?§NT
+!Quel est le noyau de macOS ?§XNU
+!Quel est le shell par défaut de Linux ?§Bash§PowerShell§Command Prompt§Finder
+!Quel outil de conteneurs est le plus connu ?§Docker§Photoshop§WordPress§Chrome
+$ls§Liste les fichiers
+$cd§Change de répertoire
+$pwd§Affiche le répertoire courant
+$mkdir§Crée un dossier
+$rm§Supprime
+$cp§Copie
+$mv§Déplace/renomme
+$cat§Affiche le contenu
+$grep§Recherche un motif
+$chmod§Change les permissions
+$chown§Change le propriétaire
+$sudo§Exécute en superutilisateur
+$kill§Tue un processus
+$df§Affiche l'espace disque
+$du§Taille des dossiers
+$tar§Archive
+$zip§Compresse
+$unzip§Décompresse
+$wget§Télécharge
+$curl§Transfert URL
+$ssh§Connexion sécurisée
+$scp§Copie sécurisée
+$rsync§Synchronise
+$cron§Planifie des tâches
+#BASES DE DONNÉES
+SGBD§Système de Gestion de Base de Données
+DBMS§Database Management System
+SQL§Structured Query Language
+NoSQL§Not Only SQL
+CRUD§Create Read Update Delete
+ACID§Atomicité Cohérence Isolation Durabilité
+CAP§Consistency Availability Partition tolerance
+ORM§Object Relational Mapping
+ETL§Extract Transform Load
+ELT§Extract Load Transform
+OLTP§Online Transaction Processing
+OLAP§Online Analytical Processing
+BI§Business Intelligence
+KPI§Key Performance Indicator
+HDFS§Hadoop Distributed File System
+WHERE§Filtre
+ORDER BY§Trie
+GROUP BY§Groupe
+JOIN§Jointure
+INNER JOIN§Jointure interne
+LEFT JOIN§Jointure gauche
+RIGHT JOIN§Jointure droite
+FULL JOIN§Jointure complète
+PRIMARY KEY§Clé primaire
+FOREIGN KEY§Clé étrangère
+UNIQUE§Valeur unique
+VIEW§Vue
+TRIGGER§Déclencheur
+PROCEDURE§Procédure stockée
+TRANSACTION§Ensemble d'opérations
+COMMIT§Valide une transaction
+ROLLBACK§Annule une transaction
+sharding§Partitionnement horizontal
+replication§Duplication
+failover§Basculement
+backup§Sauvegarde
+restore§Restauration
+dump§Export de base
+migration§Changement de schéma
+schéma§Structure de la base
+relation§Lien entre tables
+cardinalité§Nombre de relations
+1:1§Un à un
+1:N§Un à plusieurs
+N:N§Plusieurs à plusieurs
+normalisation§Organisation des données
+1NF§Première forme normale
+2NF§Deuxième forme normale
+3NF§Troisième forme normale
+BCNF§Boyce-Codd NF
+dénormalisation§Réduire les jointures
+data warehouse§Entrepôt de données
+data lake§Lac de données
+Big Data§Données massives
+MapReduce§Modèle de calcul distribué
+Spark§Moteur de calcul distribué
+Kafka§Plateforme de streaming
+streaming§Traitement en flux
+batch§Traitement par lots
+clustered index§Index ordonné
+non-clustered index§Index séparé
+full-text search§Recherche textuelle
+Elasticsearch§Moteur de recherche
+Lucene§Bibliothèque de recherche
+Redis§Base clé-valeur en mémoire
+Memcached§Cache distribué
+!Que signifie BASE en NoSQL ?§Basically Available Soft state Eventually consistent
+!Quel SGBD appartient à Oracle ?§MySQL§PostgreSQL§MongoDB§Redis
+!Quel SGBD appartient à Microsoft ?§SQL Server§PostgreSQL§MongoDB§Redis
+!Quel SGBD est orienté documents ?§MongoDB
+!Quel SGBD est orienté clé-valeur ?§Redis
+!Quel SGBD est orienté colonnes ?§Cassandra
+!Quel SGBD est orienté graphes ?§Neo4j
+!Quelle commande SQL crée une table ?§CREATE TABLE§DROP TABLE§SELECT TABLE§MAKE TABLE
+!Quelle commande SQL insère des données ?§INSERT
+!Quelle commande SQL lit des données ?§SELECT
+!Quelle commande SQL modifie des données ?§UPDATE
+!Quelle commande SQL supprime des lignes ?§DELETE
+!Quelle commande SQL supprime une table ?§DROP TABLE§DELETE TABLE§REMOVE TABLE§CLEAR TABLE
+!Quel ORM pour Python ?§SQLAlchemy
+!Quel ORM pour Java ?§Hibernate
+!Quel ORM pour Node.js ?§Sequelize
+!Quel ORM pour .NET ?§Entity Framework§Hibernate§SQLAlchemy§Sequelize
+!Quels sont les 3V du Big Data ?§Volume Vélocité Variété§Version Validation Vérification§Vitesse Vérité Visuel§Valeur Vente Visite`;
+const mk=l=>{if(l[0]==='#')return 'CATÉGORIE : '+l.slice(1);const[q,r,...w]=l.split('§');let t;if(l[0]==='!')t=q.slice(1);else if(l[0]==='$')t='Que fait la commande '+q.slice(1)+' ?';else if(l[0]==='%')t='Quel port utilise '+q.slice(1)+' ?';else t='Que signifie "'+q+'" ?';if(w.length)EX[t.replace(/"/g,'').trim()]=w;return 'Q: '+t+' R: '+r};
+$('pk2').onclick=()=>{$('imp').value=PACK2.split('\n').map(mk).join('\n');$('im').click()};
+const PACK3=`#SÉCURITÉ
+CIA§Confidentialité Intégrité Disponibilité
+MFA§Multi-Factor Authentication
+SSO§Single Sign-On
+IAM§Identity and Access Management
+PKI§Public Key Infrastructure
+CSRF§Cross-Site Request Forgery
+XSS§Cross-Site Scripting
+SIEM§Security Information and Event Management
+SOC§Security Operations Center
+CVE§Common Vulnerabilities and Exposures
+OWASP§Open Web Application Security Project
+APT§Advanced Persistent Threat
+RAT§Remote Access Trojan
+WAF§Web Application Firewall
+HSM§Hardware Security Module
+AES§Advanced Encryption Standard
+RSA§Rivest Shamir Adleman
+SHA§Secure Hash Algorithm
+MD5§Message Digest 5
+DES§Data Encryption Standard
+PGP§Pretty Good Privacy
+OTP§One-Time Password
+DLP§Data Loss Prevention
+EDR§Endpoint Detection and Response
+BYOD§Bring Your Own Device
+!Que signifie RGPD ?§Règlement Général sur la Protection des Données§Réseau Global de Protection Digitale§Registre Général des Postes Distants§Règle Générale de Partage des Données
+!Que signifie CNIL ?§Commission Nationale de l'Informatique et des Libertés§Centre National de l'Information en Ligne§Comité National des Infrastructures Légales§Conseil National de l'Internet et des Logiciels
+phishing§Arnaque par faux messages
+ransomware§Logiciel de rançon
+spyware§Logiciel espion
+trojan§Cheval de Troie
+worm§Ver informatique
+botnet§Réseau d'ordinateurs infectés
+keylogger§Enregistreur de frappes
+brute force§Essai de toutes les combinaisons
+SQL injection§Injection de code dans une requête
+zero-day§Faille inconnue de l'éditeur
+pentest§Test d'intrusion
+hashing§Empreinte irréversible
+antivirus§Détecte les logiciels malveillants
+sandbox§Environnement d'exécution isolé
+honeypot§Piège pour attirer les pirates
+deepfake§Contenu truqué par IA
+sniffing§Écoute du trafic réseau
+backdoor§Porte dérobée
+exploit§Code qui exploite une faille
+patch§Correctif de sécurité
+white hat§Hacker éthique
+black hat§Pirate malveillant
+red team§Équipe d'attaque simulée
+blue team§Équipe de défense
+!Quel protocole sécurise la navigation web ?§HTTPS§FTP§Telnet§SMTP
+!Quel protocole remplace Telnet de façon sécurisée ?§SSH§FTP§HTTP§SMTP
+!Que signifie le cadenas dans le navigateur ?§Connexion chiffrée§Site sans publicité§Antivirus actif§Site officiel garanti
+!Que faire d'une pièce jointe suspecte ?§La supprimer sans l'ouvrir§L'ouvrir pour vérifier§La transférer à tous§L'enregistrer sur le bureau
+!Quel mot de passe est le plus sûr ?§Une phrase longue avec symboles§123456§Le prénom§Azerty
+!Quelle norme concerne le management de la sécurité de l'information ?§ISO 27001§ISO 9001§ISO 14001§ISO 8601
+!Quelle attaque exploite un formulaire pour exécuter du SQL ?§Injection SQL§Phishing§Brute force§Keylogger
+#WEB
+URL§Uniform Resource Locator
+URI§Uniform Resource Identifier
+SEO§Search Engine Optimization
+SEA§Search Engine Advertising
+UX§User Experience
+UI§User Interface
+SPA§Single Page Application
+PWA§Progressive Web App
+SSR§Server-Side Rendering
+CSR§Client-Side Rendering
+CMS§Content Management System
+AJAX§Asynchronous JavaScript and XML
+CORS§Cross-Origin Resource Sharing
+JWT§JSON Web Token
+OAuth§Open Authorization
+XHR§XMLHttpRequest
+SVG§Scalable Vector Graphics
+PNG§Portable Network Graphics
+GIF§Graphics Interchange Format
+JPEG§Joint Photographic Experts Group
+MIME§Multipurpose Internet Mail Extensions
+SMTP§Simple Mail Transfer Protocol
+IMAP§Internet Message Access Protocol
+W3C§World Wide Web Consortium
+ARIA§Accessible Rich Internet Applications
+SASS§Syntactically Awesome Style Sheets
+NPM§Node Package Manager
+SSG§Static Site Generator
+WASM§WebAssembly
+cookie§Petit fichier stocké par le navigateur
+responsive design§Adaptation à tous les écrans
+front-end§Partie visible d'un site
+back-end§Partie serveur d'un site
+full-stack§Front-end et back-end
+hébergement§Stockage d'un site sur un serveur
+nom de domaine§Adresse d'un site
+favicon§Petite icône d'onglet
+Bootstrap§Framework CSS populaire
+Node.js§JavaScript côté serveur
+Express§Framework web pour Node.js
+Django§Framework web Python
+Laravel§Framework web PHP
+WordPress§CMS le plus répandu
+flexbox§Mise en page CSS en ligne ou colonne
+media query§Règle CSS selon la taille d'écran
+viewport§Zone visible du navigateur
+lazy loading§Chargement différé
+minification§Réduction de la taille du code
+localStorage§Stockage local du navigateur
+endpoint§URL d'accès à une API
+webhook§Notification automatique entre services
+WebSocket§Communication bidirectionnelle en temps réel
+!Quel code HTTP signifie page non trouvée ?§404§200§500§301
+!Quel code HTTP signifie succès ?§200§404§500§301
+!Quel code HTTP signifie erreur serveur ?§500§404§200§301
+!Quelle méthode HTTP envoie des données à créer ?§POST§GET§HEAD§OPTIONS
+!Quelle propriété CSS change la couleur du texte ?§color§font-size§margin§display
+!Quelle balise HTML crée le titre principal d'une page ?§h1§p§div§span
+#INTELLIGENCE ARTIFICIELLE
+LLM§Large Language Model
+GPT§Generative Pre-trained Transformer
+RNN§Recurrent Neural Network
+CNN§Convolutional Neural Network
+GAN§Generative Adversarial Network
+RL§Reinforcement Learning
+RLHF§Reinforcement Learning from Human Feedback
+AGI§Artificial General Intelligence
+OCR§Optical Character Recognition
+TTS§Text To Speech
+STT§Speech To Text
+RAG§Retrieval-Augmented Generation
+BERT§Bidirectional Encoder Representations from Transformers
+SVM§Support Vector Machine
+PCA§Principal Component Analysis
+KNN§K-Nearest Neighbors
+MLP§Multi-Layer Perceptron
+ReLU§Rectified Linear Unit
+SGD§Stochastic Gradient Descent
+MLOps§Machine Learning Operations
+XAI§Explainable AI
+réseau de neurones§Modèle inspiré du cerveau
+apprentissage supervisé§Apprentissage avec données étiquetées
+apprentissage non supervisé§Apprentissage sans étiquettes
+overfitting§Sur-apprentissage
+underfitting§Sous-apprentissage
+dataset§Jeu de données
+inférence§Utilisation du modèle entraîné
+prompt§Instruction donnée à l'IA
+token§Unité de texte traitée par un LLM
+hallucination§Réponse inventée mais plausible
+fine-tuning§Réglage d'un modèle déjà entraîné
+embedding§Représentation numérique d'un texte
+transformer§Architecture à base d'attention
+chatbot§Agent de conversation
+epoch§Passage complet sur les données
+backpropagation§Propagation de l'erreur en arrière
+test de Turing§Test d'imitation de l'humain
+!Quelle entreprise a créé ChatGPT ?§OpenAI§Google§Meta§Apple
+!Quelle entreprise a créé Claude ?§Anthropic§OpenAI§Meta§Mistral
+!Quelle entreprise a créé Gemini ?§Google§OpenAI§Meta§Anthropic
+!Quel framework d'IA a été créé par Meta ?§PyTorch§TensorFlow§Keras§Pandas
+#MATÉRIEL
+PSU§Power Supply Unit
+NVMe§Non-Volatile Memory Express
+SATA§Serial ATA
+PCIe§Peripheral Component Interconnect Express
+DDR§Double Data Rate
+ECC§Error-Correcting Code
+RAID§Redundant Array of Independent Disks
+NAS§Network Attached Storage
+SAN§Storage Area Network
+HDMI§High-Definition Multimedia Interface
+DVI§Digital Visual Interface
+VGA§Video Graphics Array
+DPI§Dots Per Inch
+FPS§Frames Per Second
+LCD§Liquid Crystal Display
+LED§Light Emitting Diode
+OLED§Organic Light Emitting Diode
+TDP§Thermal Design Power
+ALU§Arithmetic Logic Unit
+CISC§Complex Instruction Set Computer
+RISC§Reduced Instruction Set Computer
+FPGA§Field-Programmable Gate Array
+ASIC§Application-Specific Integrated Circuit
+IoT§Internet of Things
+NFC§Near Field Communication
+RFID§Radio Frequency Identification
+GPS§Global Positioning System
+CMOS§Complementary Metal-Oxide-Semiconductor
+NIC§Network Interface Card
+POST§Power-On Self-Test
+DIMM§Dual In-line Memory Module
+CRT§Cathode Ray Tube
+carte mère§Circuit principal reliant les composants
+processeur§Cerveau de l'ordinateur
+barrette de RAM§Module de mémoire vive
+pâte thermique§Améliore le transfert de chaleur
+alimentation§Fournit le courant au PC
+overclocking§Augmenter la fréquence au-delà du standard
+hyper-threading§Deux threads par cœur
+carte graphique§Calcul et affichage des images
+firmware§Logiciel intégré à un matériel
+driver§Pilote de périphérique
+plug and play§Branchement et reconnaissance automatique
+benchmark§Test de performances
+!Quel composant stocke temporairement les données en cours d'utilisation ?§La RAM§Le disque dur§Le BIOS§L'alimentation
+!Quelle unité mesure la capacité de stockage ?§L'octet§Le hertz§Le watt§Le pixel
+!Quel connecteur transporte image et son ?§HDMI§RJ45§VGA§Jack
+!Quel type de mémoire est volatile ?§La RAM§Le SSD§Le disque dur§La ROM`;
+$('pk3').onclick=()=>{$('imp').value=PACK3.split('\n').map(mk).join('\n');$('im').click()};
+function resetAll(){if(!confirm('Remettre à zéro le classement, les podiums et la liste des questions déjà posées ?'))return;pods.forEach(p=>p.s=0);for(const k in scores)delete scores[k];for(const k in teams)delete teams[k];used.clear();n=0;cycle=0;$('t5').innerHTML='<h3>⚡ TOP 5 RAPIDES</h3>';drawPods();board();pe();save()}
+$('rst').onclick=resetAll;
+$('rq').onclick=()=>alert(loadAll()+' questions rechargées (doublons ignorés)');
+const PACK=`Que signifie CSS ?;Cascading Style Sheets;Computer Style System;Creative Style Syntax;Coded Style Sheets
+Que signifie JS ?;JavaScript;JavaServer;JavaScript Studio;Just Script
+Quel langage est utilisé pour le style web ?;CSS;SQL;PHP;Python
+Quel langage permet la logique côté client dans un navigateur ?;JavaScript;PHP;SQL;COBOL
+Quel langage est connu pour sa mascotte serpent ?;Python;Java;Ruby;Swift
+Qui a créé le langage Java ?;James Gosling;Brendan Eich;Guido van Rossum;Dennis Ritchie
+Qui a créé JavaScript ?;Brendan Eich;James Gosling;Bjarne Stroustrup;Tim Berners-Lee
+Qui a créé Python ?;Guido van Rossum;Linus Torvalds;James Gosling;Larry Wall
+Que signifie IDE ?;Integrated Development Environment;Internet Data Exchange;Internal Debug Engine;Interactive Design Editor
+Quel est le premier langage de haut niveau largement utilisé ?;Fortran;Python;Java;C#
+En Ruby, quelle instruction affiche du texte ?;puts;echo;println;console.log
+Que signifie OOP ?;Object Oriented Programming;Online Operating Process;Optimized Output Protocol;Open Object Platform
+Que signifie POO ?;Programmation Orientée Objet;Programme Optimisé en Ordre;Processus Ouvert Opérationnel;Protocole Orienté Octets
+Combien de types primitifs existe-t-il en Java ?;8;4;6;12
+Que renvoie typeof null en JavaScript ?;object;null;undefined;number
+Que signifie API ?;Application Programming Interface;Applied Program Integration;Automatic Process Input;Advanced Protocol Internet
+Que signifie SDK ?;Software Development Kit;System Data Key;Secure Device Kernel;Source Deployment Kit
+Que signifie JSON ?;JavaScript Object Notation;Java Source Object Network;JavaScript Online Node;Joint Standard Object Naming
+Quel symbole commence un commentaire en Python ?;#;//;<!--;/*
+Quel symbole termine une instruction en C ?;Le point-virgule;Les deux-points;Le point;La virgule
+Que signifie XML ?;eXtensible Markup Language;eXecutable Machine Language;eXtended Memory Library;eXternal Module Loader
+Quel langage côté serveur est le plus répandu sur le web ?;PHP;Rust;Haskell;Swift
+Que signifie DOM ?;Document Object Model;Data Object Management;Digital Output Mode;Distributed Online Memory
+Quelle méthode JavaScript ajoute un élément à la fin d'un tableau ?;push();pop();shift();unshift()
+Quelle méthode JavaScript retire le dernier élément d'un tableau ?;pop();push();concat();slice()
+Quelle fonction affiche un message dans la console JavaScript ?;console.log();print();echo();System.out()
+Que signifie NaN ?;Not a Number;No assigned Name;Null and Negative;New Array Node
+Que signifie REST ?;Representational State Transfer;Remote Execution Standard Table;Real-time Event Streaming Tool;Resource Encoding Secure Transfer
+Que signifie CRUD ?;Create Read Update Delete;Copy Run Upload Download;Compile Review Update Deploy;Connect Read Use Disconnect
+Que signifie MVC ?;Model View Controller;Main Virtual Console;Memory Video Card;Module Version Control
+Quel framework JavaScript a été créé par Facebook ?;React;Angular;Vue.js;Django
+Quel framework JavaScript a été créé par Google ?;Angular;React;Laravel;Flask
+Qui a créé Vue.js ?;Evan You;Jordan Walke;Rasmus Lerdorf;Ryan Dahl
+Quel langage de Microsoft compile vers JavaScript ?;TypeScript;Swift;Go;Rust
+Qui a créé TypeScript ?;Microsoft;Google;Apple;Oracle
+Quel opérateur JavaScript compare la valeur ET le type ?;===;==;=;!=
+Que renvoie 0.1 + 0.2 === 0.3 en JavaScript ?;false;true;undefined;error
+Quel mot-clé déclare une constante en JavaScript ?;const;let;static;final
+Quel mot-clé déclare une variable modifiable en JavaScript ?;let;const;final;def
+Comment appelle-t-on une structure qui répète du code ?;Une boucle;Une classe;Une variable;Un module
+Quel mot-clé sort immédiatement d'une boucle ?;break;continue;next;goto
+Quel mot-clé passe à l'itération suivante d'une boucle ?;continue;break;stop;exit
+Qu'est-ce que Git ?;Un système de contrôle de version;Un langage de programmation;Un système d'exploitation;Un navigateur
+Qui a créé Git ?;Linus Torvalds;Bill Gates;Mark Zuckerberg;Tim Berners-Lee
+Que fait git clone ?;Copie un dépôt;Supprime un dépôt;Fusionne deux branches;Annule un commit
+Que fait git commit ?;Enregistre les modifications;Envoie vers le dépôt distant;Copie un dépôt;Supprime une branche
+Que fait git push ?;Envoie vers le dépôt distant;Récupère les modifications;Crée un dépôt;Efface l'historique
+Que fait git pull ?;Récupère et fusionne les modifications;Envoie les modifications;Supprime une branche;Crée un commit vide
+Quelle plateforme populaire héberge du code Git ?;GitHub;Spotify;Netflix;WhatsApp
+Que signifie CI/CD ?;Continuous Integration / Continuous Deployment;Code Inspection / Code Debugging;Central Interface / Central Database;Compile Input / Compile Data
+Que signifie TDD ?;Test Driven Development;Total Data Design;Technical Deployment Document;Typed Data Definition
+Quel langage Google recommande-t-il en priorité pour Android ?;Kotlin;Swift;C#;Ruby
+Quel langage Apple a créé pour iOS ?;Swift;Kotlin;Go;Rust
+Qui a créé Swift ?;Apple;Google;Microsoft;Oracle
+Que signifie C# ?;C Sharp;C Hash;C Square;C Sound
+Qui a créé C# ?;Microsoft;Apple;Oracle;Google
+Quel langage de JetBrains fonctionne sur la JVM ?;Kotlin;Swift;Go;Ruby
+Que signifie JVM ?;Java Virtual Machine;Java Video Module;Joint Vector Memory;JavaScript Version Manager
+Que signifie JRE ?;Java Runtime Environment;Java Remote Engine;Joint Resource Editor;Java Rapid Execution
+Que signifie JDK ?;Java Development Kit;Java Data Key;Joint Debug Kernel;Java Debug Kit
+Que signifie CLI ?;Command Line Interface;Central Logic Interface;Compiled Library Index;Client Local Instance
+Que signifie REPL ?;Read Eval Print Loop;Run Execute Parse Load;Remote Edit Process Log;Read Encode Pack Link
+Quel langage impose l'indentation pour structurer le code ?;Python;Java;C;PHP
+Quel mot-clé définit une fonction en Python ?;def;func;function;fn
+Quel mot-clé définit une fonction en Go ?;func;def;function;sub
+Quel mot-clé définit une fonction en JavaScript ?;function;def;func;sub
+Quelle entreprise a créé le langage Go ?;Google;Apple;Microsoft;IBM
+Quelle organisation a lancé le langage Rust ?;Mozilla;Oracle;Adobe;Intel
+Rust est surtout réputé pour quel atout ?;Un langage système sûr;Un langage de pages web;Une base de données;Un tableur
+Que signifie LISP ?;LISt Processing;Logical Input Syntax Program;Language for Internet Server Pages;Linear Instruction Set Protocol
+Quel langage est le plus utilisé en intelligence artificielle ?;Python;COBOL;HTML;Assembleur
+Quelle bibliothèque Python sert à l'intelligence artificielle ?;TensorFlow;Bootstrap;jQuery;Laravel
+Quelle bibliothèque Python sert à analyser des données ?;Pandas;React;Express;Symfony
+Quelle bibliothèque Python sert au calcul numérique ?;NumPy;Django;Bootstrap;Node
+Que signifie ML ?;Machine Learning;Markup Language;Memory Load;Multi Link
+Que signifie AI ?;Artificial Intelligence;Automatic Input;Applied Internet;Advanced Interface
+Que signifie DL en intelligence artificielle ?;Deep Learning;Data Library;Digital Logic;Dynamic Language
+Que signifie NLP en IA ?;Natural Language Processing;Network Layer Protocol;New Logic Programming;Numeric Level Pattern
+Que signifie CV en IA ?;Computer Vision;Code Verification;Core Virtualization;Cloud Version
+Quel langage est populaire pour le Big Data avec Spark ?;Scala;Pascal;Delphi;Perl
+Quel framework Big Data est écrit en Scala ?;Apache Spark;Bootstrap;Flask;WordPress
+Qu'est-ce que Hadoop ?;Un framework Big Data;Un navigateur web;Un langage de style;Un antivirus
+Quel langage est très utilisé pour les statistiques ?;R;HTML;Bash;CSS
+Qu'est-ce qu'une classe en programmation objet ?;Un moule pour créer des objets;Une boucle;Un type de fichier;Un réseau
+Qu'est-ce qu'un objet en programmation objet ?;Une instance d'une classe;Un câble;Un compilateur;Une boucle
+Qu'est-ce que l'héritage en programmation objet ?;La transmission de propriétés d'une classe à une autre;La copie d'un fichier;La suppression d'une variable;Le chiffrement des données
+Qu'est-ce que le polymorphisme ?;La capacité d'avoir plusieurs formes;Le cryptage des données;La répétition d'une boucle;La compilation du code
+Qu'est-ce que l'encapsulation ?;Cacher les données internes d'un objet;Compresser un fichier;Dupliquer une classe;Supprimer un objet
+Qu'est-ce que l'abstraction ?;Simplifier la complexité en cachant les détails;Répéter du code;Effacer la mémoire;Accélérer le processeur
+Que signifie DRY ?;Don't Repeat Yourself;Do Run Yearly;Data Reuse Yield;Direct Read Yield
+Que signifie KISS en programmation ?;Keep It Simple, Stupid;Keep Input Safe and Secure;Kernel Interface Shell System;Key Index Sorting Scheme
+SOLID désigne combien de principes de conception objet ?;5;3;7;10`;
+$('pk').onclick=()=>{$('imp').value=PACK;$('im').click()};
+function loadAll(){let k=addQ(Q0.map(r=>({q:r[0],a:r.slice(1),t:0})));k+=addQ(PACK.split('\n').map(l=>{const p=l.split(';').map(s=>s.trim());return{q:p[0],a:p.slice(1,5),t:0,d:'Programmation'}}));
+k+=addQ(qr(PACK2.split('\n').map(mk).join('\n')));k+=addQ(qr(PACK3.split('\n').map(mk).join('\n')));k+=genQ();return k}
+$('pall').onclick=()=>alert(loadAll()+' questions ajoutées (doublons ignorés)');
+try{if(localStorage.getItem('j3all')!=='3'){loadAll();localStorage.setItem('j3all','3')}}catch(e){}
+Q=Q.filter(okQ);Q.forEach(x=>{if(!x.l)x.l=lvl(x);if(!x.d)x.d=dom(x);if(!x.e)x.e=autoExp(x)});save();fillDom();
+const TG={bnl:['Sans limite',()=>NL,v=>{NL=v;if(!v&&state==='question'){t0=Date.now();extra=0}}],bman:['Manuel',()=>MAN,v=>{MAN=v;if(!v)skipQ=true}],bsnd:['Sons',()=>SND,v=>{SND=v}],bmus:['Musique',()=>MUS,v=>{MUS=v;if(mg)mg.gain.value=v?0.07:0}],bvox:['Voix',()=>VOX,v=>{VOX=v;if(!v)try{speechSynthesis.cancel()}catch(e){}}]};
+Object.entries(TG).forEach(([id,[nm,g,st]])=>{const b=$(id),u=()=>{b.textContent=(g()?'🟢 ':'🔴 ')+nm+(g()?' ON':' OFF');b.style.background=g()?'#00e676':'#ff5252'};b.onclick=()=>{st(!g());u()};u()});
+const setT=v=>{T=Math.max(5,Math.min(300,v||20));TL=[0,0,0,0];$('tv').value=T;$('tg').value=T;[1,2,3].forEach(i=>$('t'+i).value=0);save()};
+$('tm').onclick=()=>setT(T-5);$('tp').onclick=()=>setT(T+5);$('tv').onchange=e=>setT(+e.target.value);$('tv').value=T;
+$('tx').onclick=()=>{if(state==='question'){extra+=10;flash('⏱ +10 secondes',900)}};$('txm').onclick=()=>{if(state==='question'){extra=Math.max(extra-10,1-(cur_dur||T));flash('⏱ −10 secondes',900)}};
+$('bbk').onclick=()=>{const t=HI-1;if(t<0||!HIST[t]){flash('Aucune question précédente',1400);return}const x=HIST[t];REPLAY=t;hq={...x.q,host:true,a:x.open?[x.q.a[0]]:x.q.a.slice()};skipQ=true;try{speechSynthesis.cancel()}catch(e){}flash('◀ Retour : question '+(t+1)+'/'+HIST.length,1500)};
+$('bgo').onclick=()=>{if(state==='question')early=true;else skipQ=true};
+$('mode').onchange=e=>{MODE=e.target.value};$('act').onchange=()=>drawPods();
+$('pods').onclick=e=>{const c=e.target.closest('.pod');if(!c)return;const i=[...$('pods').children].indexOf(c)+1,a=$('act');a.value=a.value==i?'0':''+i;drawPods()};$('dom').onchange=e=>{DOM=e.target.value};
+$('hqm').innerHTML='<option value="">Domaine : aucun</option>'+DOMS.map(d=>'<option>'+d+'</option>').join('');
+$('bhq').onclick=()=>{$('hq').style.display=$('hq').style.display==='none'?'block':'none'};$('hqx').onclick=()=>{$('hq').style.display='none'};
+$('hqgo').onclick=()=>{const g=i=>$(i).value.trim(),w=[g('hqb'),g('hqc'),g('hqd')],qt=g('hqq'),ok=g('hqa');
+if(!qt||!ok){alert('Écris la question et la bonne réponse');return}
+if(w.some(Boolean)&&!w.every(Boolean)){alert('Remplis les 3 fausses réponses, ou aucune pour une question sans choix');return}
+const q={q:qt,a:w[0]?[ok,...w]:[ok],t:+$('hqt').value||0,l:+$('hql').value,d:$('hqm').value,host:true,e:g('hqe')};
+if($('hqs').checked&&q.a.length===4)addQ([{q:q.q,a:q.a,t:q.t,l:q.l,d:q.d,e:q.e}]);
+if($('hqp').value!=='')$('act').value=$('hqp').value;drawPods();hq=q;skipQ=true;try{speechSynthesis.cancel()}catch(e){}$('hq').style.display='none';['hqq','hqa','hqb','hqc','hqd','hqe','hqt'].forEach(i=>$(i).value='')};
+speechSynthesis.getVoices();
+drawPods();
+</script><a href="../index.html#jeux" id="retour-site" style="position:fixed;left:12px;bottom:12px;z-index:99999;padding:8px 14px;border-radius:999px;background:rgba(15,15,26,.85);color:#ecd27a;border:1px solid #d4af37;font:600 13px/1 system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(4px)">← Retour au site</a>
+</body></html>
