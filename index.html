@@ -319,6 +319,9 @@
       * { animation: none !important; }
     }
   
+    /* Boutons « contour » : fond transparent (sinon gris clair illisible sur <button>) */
+    button.btn-outline { background: transparent; cursor: pointer; font-family: inherit; }
+
     /* Services : 5 cartes, la dernière centrée */
     @media (min-width: 1000px) {
       #services .grid-4 { display: flex; flex-wrap: wrap; justify-content: center; }
@@ -823,6 +826,49 @@
     </section>
 
     <!-- ============================================================
+         SOUTENIR — dons financiers et dons de livres
+         ✏️ L'adresse PayPal des dons est ici (2 endroits : texte + data-copy)
+         ============================================================ -->
+    <section id="soutien">
+      <div class="container">
+        <h2 class="section-title reveal">Soutenir le projet</h2>
+        <p class="section-intro reveal">Vous voulez aider ? Nous recevons avec reconnaissance les dons financiers et les livres.</p>
+
+        <div class="grid-4" style="max-width:880px;margin-inline:auto;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">💛</div>
+            <h3>Dons financiers</h3>
+            <p>Un don, petit ou grand, nous aide à continuer. Vous pouvez l'envoyer par PayPal à cette adresse :</p>
+            <p><strong>jprofesseur3@gmail.com</strong></p>
+            <button type="button" class="btn btn-outline copy-don" data-copy="jprofesseur3@gmail.com">Copier l'adresse PayPal</button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">📖</div>
+            <h3>Dons de livres</h3>
+            <p>Vous avez des livres à offrir ? Contactez-nous pour convenir de la remise, à Laval ou à distance.</p>
+            <p><a href="tel:+14388550993">+1 438 855 0993</a></p>
+            <a href="#contact" class="btn btn-gold" data-service="Je ne sais pas encore">Nous écrire</a>
+          </article>
+        </div>
+      </div>
+      <script>
+        // Bouton « Copier l'adresse PayPal » de la section Soutenir
+        document.querySelectorAll('.copy-don').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            var text = btn.dataset.copy;
+            try { await navigator.clipboard.writeText(text); btn.textContent = 'Adresse copiée ✓'; }
+            catch (err) {
+              var tmp = document.createElement('input'); tmp.value = text; document.body.appendChild(tmp); tmp.select();
+              try { document.execCommand('copy'); btn.textContent = 'Adresse copiée ✓'; } catch (e2) { btn.textContent = text; }
+              document.body.removeChild(tmp);
+            }
+          });
+        });
+      </script>
+    </section>
+
+    <!-- ============================================================
          7. CONTACT
          ✏️ Remplace TON_ID_FORMSPREE par ton identifiant (voir étape 5 des explications)
          ============================================================ -->
@@ -873,8 +919,8 @@
         <div class="pay reveal">
           <h3>Mode de paiement : PayPal</h3>
           <p>Envoyez le paiement à l'adresse PayPal suivante, après confirmation de votre réservation :</p>
-          <p><strong>delbertjospin@yahoo.com</strong></p>
-          <button type="button" class="btn btn-outline" id="copy-paypal" data-copy="delbertjospin@yahoo.com">Copier l'adresse PayPal</button>
+          <p><strong>jprofesseur3@gmail.com</strong></p>
+          <button type="button" class="btn btn-outline" id="copy-paypal" data-copy="jprofesseur3@gmail.com">Copier l'adresse PayPal</button>
         </div>
       </div>
     </section>
