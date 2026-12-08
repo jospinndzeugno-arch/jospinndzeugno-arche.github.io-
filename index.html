@@ -8,7 +8,7 @@
        ✏️ SEO — MODIFIE CES TEXTES
        ============================================================ -->
   <title>ProfesseurJ2 — Conférencier culture générale &amp; humoriste à Laval | Tech, Mythes &amp; Rires</title>
-  <meta name="description" content="ProfesseurJ2, conférencier en culture générale et humoriste à Laval : jeux de culture générale projetés sur écran pour anniversaires et soirées entre amis, quiz sur les capitales, humour et animation. Aussi électricien et administrateur réseau. À Laval (Québec) et partout en ligne.">
+  <meta name="description" content="ProfesseurJ2, conférencier en culture générale et humoriste à Laval : jeux de culture générale projetés sur écran pour anniversaires et soirées entre amis, quiz sur les capitales, humour et animation. Tutorat en mathématiques, physique, chimie et français. Aussi électrotechnicien et administrateur réseau. À Laval (Québec) et partout en ligne.">
   <meta name="theme-color" content="#0f0f1a">
 
   <!-- Aperçu lors d'un partage (WhatsApp, Facebook, etc.) -->
@@ -33,7 +33,7 @@
     "@type": "Person",
     "name": "ProfesseurJ2",
     "alternateName": ["Professeur J2", "Le Professeur", "Professeur Tech Solutions"],
-    "jobTitle": "Conférencier en culture générale, humoriste, électricien et administrateur réseau",
+    "jobTitle": "Conférencier en culture générale, humoriste, tuteur (mathématiques, physique, chimie, français), électrotechnicien et administrateur réseau",
     "url": "https://TON-PSEUDO.github.io/",
     "email": "jprofesseur3@gmail.com",
     "telephone": "+1-438-855-0993",
@@ -319,6 +319,11 @@
       * { animation: none !important; }
     }
   
+    /* Services : 5 cartes, la dernière centrée */
+    @media (min-width: 1000px) {
+      #services .grid-4 { display: flex; flex-wrap: wrap; justify-content: center; }
+      #services .grid-4 > .card { flex: 0 0 calc(25% - 18px); }
+    }
     /* ===== JEUX & QUIZ ===== */
     .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 40px; }
     .app-card { display: flex; flex-direction: column; }
@@ -388,13 +393,21 @@
           <h2>Plusieurs talents, une seule scène</h2>
           <!-- ✏️ Modifie cette bio -->
           <p>Passionné de culture générale (histoire, sciences, philosophie, actualité, société, développement personnel), je suis conférencier. J'anime des jeux de culture générale projetés sur écran plat lors d'anniversaires et de soirées en famille, entre amis ou avec les jeunes : du divertissement où tout le monde participe. Je présente aussi mes soirées de culture générale et d'humour devant le public, et mes propres lives en ligne. Je connais toutes les capitales du monde, et j'en fais des quiz et des défis qui rendent le public accro. Sur scène comme en ligne, je fais rire et je fais réfléchir.</p>
-          <p>Côté technique, je suis électricien et administrateur réseau : je dépanne, je sécurise et je fais circuler le courant comme l'information. Le reste du temps, je lis Platon, Homère et les mythes du monde entier, et je les partage avec humour.</p>
+          <p>Je suis aussi professeur-tuteur : j'accompagne des élèves dans les matières scientifiques (mathématiques, physique, chimie) et en français, en expliquant les notions difficiles simplement.</p>
+          <p>Côté technique, je suis électrotechnicien et administrateur réseau : je dépanne, je sécurise et je fais circuler le courant comme l'information.</p>
+          <p>Sur scène, mon style, c'est la satire intellectuelle, la bouffonnerie, les jeux de mots, les anecdotes, l'humour absurde, l'humour noir et l'humour d'observation. Je fais beaucoup de rodage dans des open mics à Montréal, et j'aime parler d'immigration et du Québec. Le reste du temps, je lis, j'écoute des livres audio, je joue au soccer (football) et je raconte les histoires de la mythologie, avec humour. J'aime aussi partager des citations pour déranger : des phrases qui secouent les idées reçues.</p>
           <ul class="talents">
             <li>Conférencier en culture générale</li>
             <li>Jeux de culture générale sur écran</li>
             <li>Toutes les capitales du monde</li>
+            <li>Tutorat : maths, physique, chimie, français</li>
             <li>Humour</li>
-            <li>Électricité</li>
+            <li>Satire intellectuelle</li>
+            <li>Humour absurde, noir et d'observation</li>
+            <li>Open mics à Montréal</li>
+            <li>Citations pour déranger</li>
+            <li>Soccer / football</li>
+            <li>Électrotechnique</li>
             <li>Réseau informatique</li>
             <li>Philosophie &amp; mythologie</li>
           </ul>
@@ -442,6 +455,19 @@
           </article>
 
           <article class="card reveal">
+            <div class="icon" aria-hidden="true">📐</div>
+            <h3>Tutorat scientifique &amp; français</h3>
+            <p>De l'aide claire et patiente pour comprendre, progresser et réussir.</p>
+            <ul>
+              <li>Mathématiques</li>
+              <li>Physique et chimie</li>
+              <li>Français</li>
+            </ul>
+            <p class="price">Tarif sur demande</p>  <!-- ✏️ prix : remplace par ex. « À partir de 30 $ / heure » -->
+            <a href="#contact" class="btn btn-gold" data-service="Tutorat">Réserver</a>
+          </article>
+
+          <article class="card reveal">
             <div class="icon" aria-hidden="true">⚡</div>
             <h3>Électricité</h3>
             <p>Des installations sûres, propres et conformes.</p>
@@ -465,6 +491,67 @@
             </ul>
             <p class="price">À partir de 40 $ <small>/ heure</small></p>  <!-- ✏️ prix -->
             <a href="#contact" class="btn btn-gold" data-service="Réseau & informatique">Réserver</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HUMOUR & PASSIONS — ✏️ Modifie les textes ou copie un bloc <article class="card">
+         ============================================================ -->
+    <section id="passions">
+      <div class="container">
+        <h2 class="section-title reveal">Mon humour &amp; mes passions</h2>
+        <p class="section-intro reveal">Faire rire, faire réfléchir et raconter des histoires.</p>
+
+        <div class="grid-4">
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🎤</div>
+            <h3>Mon style d'humour</h3>
+            <p>Rire intelligent, mais sans se prendre au sérieux.</p>
+            <ul>
+              <li>Satire intellectuelle</li>
+              <li>Bouffonnerie</li>
+              <li>Jeux de mots</li>
+              <li>Anecdotes</li>
+              <li>Humour absurde</li>
+              <li>Humour noir</li>
+              <li>Humour d'observation</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🍁</div>
+            <h3>Sur scène à Montréal</h3>
+            <p>Je rode mes textes dans des open mics à Montréal, devant un vrai public.</p>
+            <ul>
+              <li>Rodage régulier en open mic</li>
+              <li>L'immigration, racontée avec humour</li>
+              <li>Le Québec, ses mots et ses habitudes</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">📚</div>
+            <h3>Mes passions</h3>
+            <p>Les histoires m'accompagnent partout.</p>
+            <ul>
+              <li>Lecture</li>
+              <li>Livres audio</li>
+              <li>Raconter les histoires de la mythologie</li>
+              <li>Soccer (football)</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">💬</div>
+            <h3>Citations pour déranger</h3>
+            <p>Des phrases qui secouent les idées reçues et donnent à réfléchir.</p>
+            <ul>
+              <li>Bousculer les certitudes</li>
+              <li>Faire réfléchir</li>
+              <li>Toujours avec une pointe d'humour</li>
+            </ul>
           </article>
         </div>
       </div>
@@ -759,6 +846,7 @@
               <option value="Je ne sais pas encore">Je ne sais pas encore</option>
               <option value="Culture générale & jeux sur écran">Culture générale &amp; jeux sur écran</option>
               <option value="Humour & Animation">Humour &amp; Animation</option>
+              <option value="Tutorat">Tutorat (maths, physique, chimie, français)</option>
               <option value="Électricité">Électricité</option>
               <option value="Réseau & informatique">Réseau &amp; informatique</option>
             </select>
